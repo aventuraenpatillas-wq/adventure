@@ -3,6 +3,7 @@ const { put, list, get } = require('@vercel/blob');
 const { readJson } = require('../lib/store');
 const catalog = require('../data/tours-catalog.json');
 const coupons = require('../lib/coupons');
+const { whatsapp } = require('../lib/notify');
 const { limited } = require('../lib/ratelimit');
 const { runFlow } = require('../lib/mail');
 const { tokenFor, code } = require('../lib/clientlink');
@@ -87,5 +88,6 @@ module.exports = async (req, res) => {
   for (const flow of ['recibida', 'aviso_admin']) {
     try { await runFlow(flow, item); } catch (e) { console.error('mail', flow, e && e.message); }
   }
+  await whatsapp('🆕 Nueva solicitud: ' + item.tour + ' · ' + item.date + ' · ' + item.guests + ' pers. · ' + item.name + ' · ' + item.phone + ' — adventureandwatersports.com/admin.html');
   res.status(200).json({ ok: true, id, code: code(id), link: '/mi-reserva.html?r=' + id + '&t=' + tokenFor(id) });
 };

@@ -85,6 +85,7 @@ module.exports = async (req, res) => {
     it.clientRequest = { type: b.action === 'cancel' ? 'cancelación' : 'cambio', message: msg, at: new Date().toISOString() };
     it.updatedAt = it.clientRequest.at;
     await put('requests/' + r + '.json', JSON.stringify(it), { access: 'private', contentType: 'application/json', allowOverwrite: true });
+    try { await require('../../lib/notify').whatsapp('💬 ' + it.name + ' pidió ' + it.clientRequest.type + ' de ' + it.tour + ' (' + it.date + '): ' + (msg || '')); } catch (e) { /* opcional */ }
     try {
       await runFlow('aviso_admin', { ...it, notes: 'PEDIDO DEL CLIENTE (' + it.clientRequest.type + '): ' + (msg || '—') }, { force: true });
     } catch (e) { console.error('mail', e && e.message); }

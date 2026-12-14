@@ -350,6 +350,12 @@
   .gx-form{display:grid;grid-template-columns:150px 150px 120px 1fr auto;gap:8px;margin-bottom:12px}
   .mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.03em}
   @media (max-width:800px){.gx-form{grid-template-columns:1fr 1fr}}
+  .navgrp{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:#5C6570;padding:14px 12px 4px;font-weight:700}
+  .navgrp:first-child{padding-top:2px}
+  aside .nav{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2A2F37 transparent}
+  aside{overflow:hidden}
+  .nav a,.nav button{padding:8px 12px}
+  @media (max-width:800px){.navgrp{display:none}}
   .modal{position:fixed;inset:0;z-index:50;background:rgba(11,13,16,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
   .modal-card{background:#FFFFFF;border-radius:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3)}
   .modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
@@ -371,7 +377,8 @@
   <div class="login-art"><img src="/img/logo.webp" alt="Adventure and Water Sports" style="width:220px;height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))"><div><h2>Tus reservas, ventas y clientes en un solo lugar.</h2><p>Aprueba solicitudes, edita tours y sigue tus ventas.</p></div><p style="font-size:12px">Patillas, Puerto Rico</p></div>
   <section class="login"><img class="login-logo" src="/img/logo.webp" alt="Adventure and Water Sports">
   <h1>Panel de reservas</h1>
-  <p class="muted" style="margin:0">Entra con la contraseña del panel.</p>
+  <p class="muted" style="margin:0">Dueño: deja el usuario vacío y usa la contraseña del panel. Equipo: usa tu usuario.</p>
+  <input id="login-user" type="text" placeholder="Usuario (vacío si eres el dueño)" autocomplete="username" autocapitalize="none" spellcheck="false">
   <input id="pass" type="password" placeholder="Contraseña" autocomplete="current-password">
   <button id="login-btn" class="btn ok" type="button">Entrar</button>
   <div id="login-err" class="err"></div>
@@ -858,9 +865,9 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
 
   $('login-btn').onclick=function(){
     $('login-err').textContent='';
-    fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pass').value})})
+    fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('login-user').value,password:$('pass').value})})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
-      .then(function(x){if(!x.ok){$('login-err').textContent=x.j.error||'Error';return}$('pass').value='';load()});
+      .then(function(x){if(!x.ok){$('login-err').textContent=x.j.error||'Error';return}$('pass').value='';location.reload()});
   };
   $('pass').addEventListener('keydown',function(e){if(e.key==='Enter')$('login-btn').click()});
   $('logout').onclick=function(){fetch('/api/admin/logout',{method:'POST',credentials:'same-origin'}).finally(function(){location.reload()})};
@@ -1613,5 +1620,6 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
 <script src="/admin/ops.js"></script>
 <script src="/admin/money.js"></script>
 <script src="/admin/clients.js"></script>
+<script src="/admin/system.js"></script>
 </body>
 </html>

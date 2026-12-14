@@ -234,6 +234,89 @@
   .aibox{display:flex;gap:8px;background:#FFF8E6;border-radius:12px;padding:10px}
   .aibox input{flex:1;min-width:0}
   @media (max-width:1100px){.board{grid-template-columns:1fr}.stage-arrow{transform:rotate(90deg);justify-self:center}}
+  .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .tcard{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s}
+  .tcard:hover{border-color:#DDE1E7;box-shadow:0 10px 28px rgba(15,23,42,.07)}
+  .tcard.off{opacity:.6}
+  .tc-img{position:relative;height:150px;background:var(--soft);cursor:pointer}
+  .tc-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .tc-chip{position:absolute;top:10px;left:10px;background:rgba(11,13,16,.75);color:#FFFFFF;border-radius:999px;font-size:11px;font-weight:700;padding:3px 9px}
+  .tc-chip.feat{left:auto;right:10px;background:var(--acc);color:#0B0D10}
+  .tc-hidden{position:absolute;inset:auto 0 0 0;background:rgba(229,72,77,.9);color:#FFFFFF;font-size:12px;font-weight:700;padding:4px 10px}
+  .tc-price{position:absolute;bottom:10px;right:10px;background:#0B2530;color:var(--acc);border-radius:10px;padding:4px 10px;font-weight:800}
+  .tc-body{padding:12px 14px;flex:1}
+  .tc-num{font-size:12px;color:var(--mut);margin-bottom:4px}
+  .tc-body strong{display:block;font-size:15px;line-height:1.25}
+  .tc-body p{margin:6px 0 0;font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tc-actions{display:flex;gap:6px;padding:10px 14px;border-top:1px solid var(--line)}
+  .tc-actions .btn{flex:1;justify-content:center}
+  .ib{border:1px solid var(--line);background:#FFFFFF;border-radius:10px;width:38px;font-size:15px;cursor:pointer}
+  .ib:hover{background:var(--soft)}
+  .modal-card.xl{max-width:980px}
+  .te-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;padding:18px 20px}
+  .te-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+  .te-fields label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--mut)}
+  .te-fields .full,.te-photo,.te-toggles{grid-column:1/-1}
+  .te-photo{display:grid;gap:6px}
+  .lbl{font-size:12px;font-weight:700;color:var(--mut)}
+  .te-toggles{display:flex;gap:18px;flex-wrap:wrap}
+  .te-fields .te-toggles label{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
+  .te-side{display:grid;gap:10px;align-content:start;position:sticky;top:0}
+  .pv-card{background:#FFFFFF;border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(11,37,48,.06),0 12px 32px rgba(11,37,48,.1);font-family:Inter,system-ui,sans-serif}
+  .pv-card.off{opacity:.5}
+  .pv-img{position:relative;height:200px;background:var(--soft)}
+  .pv-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .pv-tag{position:absolute;top:12px;left:12px;background:#DDF3F2;color:#0A5A5E;border-radius:999px;padding:3px 11px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .pv-feat{position:absolute;top:12px;right:12px;background:var(--acc);color:#0B2530;border-radius:999px;padding:3px 11px;font-size:11px;font-weight:800}
+  .pv-price{position:absolute;bottom:38px;right:12px;background:#0B2530;color:#FFFFFF;border-radius:12px;padding:6px 12px;font-size:12px;font-weight:700;line-height:1.15;text-align:right}
+  .pv-price b{font-size:20px;color:var(--acc)}.pv-price small{font-size:10px;color:#E3EEEF}
+  .pv-ai{position:absolute;bottom:0;left:0;right:0;background:rgba(11,37,48,.8);color:#FFFFFF;font-size:11px;padding:5px 10px}
+  .pv-body{padding:16px 18px;display:grid;gap:8px}
+  .pv-body h4{margin:0;font-size:19px;color:#0B2530;line-height:1.2}
+  .pv-body p{margin:0;color:#4A6570;font-size:14px}
+  .pv-dur{font-size:13px;color:#4A6570}
+  .pv-btn{display:flex;justify-content:center;align-items:center;min-height:40px;border-radius:999px;font-weight:700;font-size:13px;color:#F7B733}
+  .pv-btn.g{background:#145A34}.pv-btn.d{background:#0B2530}
+  @media (max-width:860px){.te-grid{grid-template-columns:1fr}.te-side{position:static}}
+  .formgrid.two{grid-template-columns:1fr 1fr}
+  .formgrid .full{grid-column:1/-1}
+  details.panel summary{list-style:none}
+  details.panel summary::-webkit-details-marker{display:none}
+  .iv-body{padding:18px 20px;display:grid;gap:4px}
+  .ivl{display:grid;grid-template-columns:1fr 70px 110px 100px 34px;gap:8px;align-items:center;margin-bottom:6px}
+  .ivl.head{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+  .ivl-amt{text-align:right;font-weight:700;font-size:14px}
+  .ivl .ib{height:36px}
+  .iv-bottom{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;border-top:1px solid var(--line);padding-top:14px}
+  .iv-tots{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-content:start;background:var(--soft);border-radius:14px;padding:16px;font-size:14px}
+  .iv-tots span{color:var(--mut)}.iv-tots b{text-align:right}
+  .iv-tots .g{font-size:19px;color:var(--ink);font-weight:800;border-top:2px solid var(--ink);padding-top:8px}
+  @media (max-width:700px){.formgrid.two,.iv-bottom{grid-template-columns:1fr}.ivl{grid-template-columns:1fr 54px 84px 30px}.ivl-amt,.ivl.head span:nth-child(4){display:none}}
+  .tbl.crm .crow{cursor:pointer}
+  .cl{display:flex;gap:10px;align-items:center}
+  .cst{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+  .vip{background:var(--acc);color:#0B0D10;border-radius:6px;font-size:10px;font-weight:800;padding:1px 6px;vertical-align:2px}
+  .tagrow{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+  .tagrow .tagc{font-size:11px;padding:2px 8px}
+  .tagrow.edit{align-items:center;margin-top:8px}
+  .tagrow.edit .tagc{font-size:12px;padding:4px 6px 4px 10px;gap:4px}
+  .tagrow.edit .tagc button{border:0;background:transparent;cursor:pointer;font-size:14px;color:var(--mut)}
+  .tagrow.edit input{width:130px;padding:6px 10px;font-size:13px}
+  .drawer{position:fixed;inset:0;z-index:45;background:rgba(11,13,16,.4);display:flex;justify-content:flex-end}
+  .drawer-card{position:relative;color:var(--ink);width:min(520px,100%);height:100%;background:#FFFFFF;overflow:auto;padding:22px;box-shadow:-20px 0 60px rgba(0,0,0,.2);animation:slin .2s ease}
+  @keyframes slin{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+  .cl-head{display:flex;gap:14px;align-items:center;padding-right:40px}
+  .cl-head h3{margin:0;font-size:20px}
+  .av2.big{width:56px;height:56px;font-size:22px}
+  .cl-acts{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+  .cl-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
+  .cl-stats div{background:var(--soft);border-radius:12px;padding:10px;text-align:center}
+  .cl-stats b{display:block;font-size:16px}.cl-stats span{font-size:11px;color:var(--mut)}
+  .cl-sec{border-top:1px solid var(--line);padding:14px 0}
+  .tl{display:grid;gap:12px;margin-top:10px}
+  .tl-i{display:flex;gap:10px}
+  .tl-ic{width:30px;height:30px;border-radius:50%;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:14px}
+  .linkbtn{border:0;background:none;color:var(--red);cursor:pointer;font:inherit;padding:0}
   .modal{position:fixed;inset:0;z-index:50;background:rgba(11,13,16,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
   .modal-card{background:#FFFFFF;border-radius:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3)}
   .modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
@@ -271,6 +354,7 @@
       <button type="button" data-view="reservas"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>Reservas<span class="cnt hidden" id="nav-pend">0</span></button>
       <button type="button" data-view="calendario"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Calendario</button>
       <button type="button" data-view="ventas"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Ventas</button>
+      <button type="button" data-view="facturas"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15l-3-2-3 2-3-2-3 2-2-1.5z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>Facturas</button>
       <button type="button" data-view="correos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Correos y flujos<span class="cnt hidden" id="nav-drafts">0</span></button>
       <button type="button" data-view="crm"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>Clientes (CRM)</button>
       <button type="button" data-view="inventario"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Inventario</button>
@@ -348,10 +432,37 @@
     </section>
 
     <section id="v-crm" class="hidden">
-      <h1>CRM</h1>
-      <p class="sub">Clientes agrupados por correo, con su estado, sus reservas y notas.</p>
-      <div class="toolbar"><input id="crm-search" type="search" placeholder="Buscar cliente por nombre, correo o teléfono"></div>
+      <div class="pagehead"><div><h1>Clientes</h1>
+      <p class="sub">Todos tus clientes con su historial: reservas, pagos, facturas, correos y notas. Toca uno para ver su ficha.</p></div>
+      <div class="acts"><button class="btn no" id="crm-export" type="button">⇩ Exportar CSV</button></div></div>
+      <div class="stats" id="crm-kpis"></div>
+      <div class="toolbar"><input id="crm-search" type="search" placeholder="Buscar por nombre, correo, teléfono o etiqueta">
+        <select id="crm-sort"><option value="reciente">Actividad reciente</option><option value="gasto">Más cobrado</option><option value="reservas">Más reservas</option><option value="proxima">Próxima salida</option><option value="nombre">Nombre</option></select></div>
+      <div class="chips" id="crm-segs"><button type="button" data-seg="todos" class="on">Todos</button><button type="button" data-seg="seguimiento">Seguimiento hoy</button><button type="button" data-seg="proxima">Con próxima salida</button><button type="button" data-seg="recurrentes">Recurrentes</button><button type="button" data-seg="vip">VIP</button><button type="button" data-seg="nuevo">Nuevos</button><button type="button" data-seg="contactado">Contactados</button><button type="button" data-seg="cliente">Clientes</button><button type="button" data-seg="inactivo">Inactivos</button><span class="muted" id="crm-count" style="margin-left:auto;align-self:center;font-size:13px"></span></div>
       <div id="crm-list"></div>
+    </section>
+
+    <section id="v-facturas" class="hidden">
+      <div class="pagehead"><div><h1>Facturas</h1>
+      <p class="sub">Facturas con tu logo. Se crean solas al marcar una reserva como pagada, o las haces a mano.</p></div>
+      <div class="acts"><button class="btn ok" id="fx-new" type="button">＋ Nueva factura</button></div></div>
+      <div class="stats" id="fx-kpis"></div>
+      <div class="toolbar"><input id="fx-search" type="search" placeholder="Buscar por número, cliente o tour"></div>
+      <div class="chips" id="fx-filters"><button type="button" data-ivf="todas" class="on">Todas</button><button type="button" data-ivf="pendientes">Por cobrar</button><button type="button" data-ivf="pagada">Pagadas</button><button type="button" data-ivf="borrador">Borradores</button><button type="button" data-ivf="anulada">Anuladas</button></div>
+      <div id="fx-list" style="margin-bottom:16px"></div>
+      <details class="panel"><summary class="ph" style="cursor:pointer;margin:0"><h3>Ajustes de factura</h3><span class="muted">Datos del negocio, numeración, IVU y automáticas</span></summary>
+        <form id="is-form" class="formgrid two" style="margin-top:14px">
+          <label>Nombre del negocio<input id="is-name" maxlength="200"></label>
+          <label>Teléfono<input id="is-phone" maxlength="200"></label>
+          <label class="full">Dirección<input id="is-addr" maxlength="200"></label>
+          <label>Correo en la factura<input id="is-email" type="email" maxlength="120" placeholder="tu correo"></label>
+          <label>Registro de comerciante (opcional)<input id="is-tax" maxlength="200"></label>
+          <label>Prefijo de número<input id="is-prefix" maxlength="10"></label>
+          <label>IVU (%)<input id="is-ivu" type="number" min="0" max="30" step="0.1"></label>
+          <label class="full">Mensaje al pie<input id="is-foot" maxlength="400"></label>
+          <label class="full"><span class="switch"><input id="is-auto" type="checkbox"> Crear factura automática al marcar una reserva como pagada</span></label>
+          <div class="full"><button class="btn ok" type="submit">Guardar ajustes</button></div>
+        </form></details>
     </section>
 
     <section id="v-correos" class="hidden">
@@ -384,10 +495,13 @@
     </section>
 
     <section id="v-tours" class="hidden">
-      <h1>Tours</h1>
-      <p class="sub">Cambia el nombre o el precio, u oculta un tour del sitio. Los cambios se ven en la web en pocos minutos.</p>
-      <div class="toolbar"><input id="tour-search" type="search" placeholder="Buscar tour"></div>
-      <div id="tours-list"></div>
+      <div class="pagehead"><div><h1>Tours</h1>
+      <p class="sub">Edita foto, nombre, precio, descripción y orden de cada tour. Lo que guardes se ve en la web en un minuto.</p></div>
+      <div class="acts"><a class="btn no" href="/#tours" target="_blank" rel="noopener">↗ Ver tours en la web</a></div></div>
+      <div class="stats" id="tours-stats"></div>
+      <div class="toolbar"><input id="tour-search" type="search" placeholder="Buscar por nombre, descripción o categoría"></div>
+      <div class="chips" id="tour-filters"><button type="button" data-tf="todos" class="on">Todos</button><button type="button" data-tf="visibles">Visibles</button><button type="button" data-tf="ocultos">Ocultos</button><button type="button" data-tf="destacados">Destacados</button><button type="button" data-tf="sinprecio">Sin precio</button></div>
+      <div class="tgrid" id="tours-list"></div>
     </section>
 
     <section id="v-salud" class="hidden">
@@ -468,6 +582,59 @@
     <div class="modal-body one"><p class="muted" id="cm-who" style="margin:0"></p><label>Tipo de correo<select id="cm-flow"></select></label></div>
     <div class="modal-foot"><span></span><div style="display:flex;gap:8px"><button class="btn no" type="button" id="cm-ai">✨ Con IA</button><button class="btn ok" type="button" id="cm-go">Crear borrador</button></div></div>
   </div>
+</div>
+<div id="te-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="te-title">
+  <form class="modal-card xl" id="te-form">
+    <div class="modal-head"><div><h3 id="te-title">Tour</h3><span class="muted" id="te-orig" style="font-size:12px"></span></div><button class="x" type="button" id="te-close" aria-label="Cerrar">×</button></div>
+    <div class="te-grid">
+      <div class="te-fields">
+        <div class="te-photo"><span class="lbl">Foto</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn no" type="button" id="te-pick">📷 Cambiar foto</button><button class="btn no hidden" type="button" id="te-resetphoto">↺ Foto original</button></div><input id="te-file" type="file" accept="image/*" class="hidden"><span class="muted" style="font-size:12px">JPG o PNG. Se ajusta sola a buen tamaño.</span></div>
+        <label class="full">Nombre<input id="te-name" type="text" maxlength="120" required></label>
+        <label>Precio ($)<input id="te-price" type="number" min="0" max="5000" step="1" placeholder="Vacío = sin precio"></label>
+        <label>Nota del precio<input id="te-pnote" type="text" maxlength="40" placeholder="+ IVU 11.5%"></label>
+        <label class="full">Descripción <span class="muted" id="te-count" style="float:right;font-weight:500"></span><textarea id="te-desc" rows="4" maxlength="600"></textarea></label>
+        <label>Duración<input id="te-dur" type="text" maxlength="40" placeholder="2 h"></label>
+        <label>Categoría<input id="te-cat" type="text" maxlength="30" list="te-cats" placeholder="Agua"><datalist id="te-cats"><option>Agua</option><option>Islas</option><option>Tierra</option><option>Noche</option><option>Privado</option></datalist></label>
+        <label>Orden en la web<input id="te-order" type="number" min="1" max="999"></label>
+        <div class="te-toggles"><label class="switch"><input id="te-vis" type="checkbox"> Visible en la web</label><label class="switch"><input id="te-feat" type="checkbox"> ★ Destacado</label></div>
+      </div>
+      <div class="te-side"><span class="lbl">Vista previa</span><div id="te-preview"></div><a class="muted" id="te-fh" target="_blank" rel="noopener" style="font-size:13px">Ver este tour en FareHarbor ↗</a></div>
+    </div>
+    <div class="modal-foot"><button class="btn no" type="button" id="te-reset" style="color:var(--red)">Restablecer</button><span class="err" id="te-err"></span><button class="btn ok" id="te-save" type="submit">Guardar cambios</button></div>
+  </form>
+</div>
+<div id="fx-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="fx-title">
+  <form class="modal-card xl" id="fx-form">
+    <div class="modal-head"><h3 id="fx-title">Nueva factura</h3><button class="x" type="button" id="fx-close" aria-label="Cerrar">×</button></div>
+    <div class="iv-body">
+      <div class="formgrid two">
+        <label>Cliente<input id="fx-cname" list="fx-clients" required maxlength="120" placeholder="Nombre"><datalist id="fx-clients"></datalist></label>
+        <label>Correo<input id="fx-cemail" type="email" maxlength="120"></label>
+        <label>Teléfono<input id="fx-cphone" maxlength="40"></label>
+        <label>Dirección (opcional)<input id="fx-caddr" maxlength="200"></label>
+        <label>Fecha<input id="fx-date" type="date" required></label>
+        <label>Vence (opcional)<input id="fx-due" type="date"></label>
+      </div>
+      <div class="ivl head"><span>Descripción</span><span>Cant.</span><span>Precio</span><span>Importe</span><span></span></div>
+      <div id="fx-lines"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px"><button class="btn no" type="button" id="fx-addline">＋ Línea</button><select id="fx-tourpick" style="max-width:320px"></select></div>
+      <div class="iv-bottom">
+        <div class="formgrid two" style="align-content:start">
+          <label>Descuento ($)<input id="fx-disc" type="number" min="0" step="0.01" placeholder="0.00"></label>
+          <label style="align-content:end"><span class="switch"><input id="fx-tax" type="checkbox" checked><span>Cobrar IVU (<span id="fx-rate"></span>%)</span></span></label>
+          <label>Estado<select id="fx-status"><option value="borrador">Borrador</option><option value="enviada">Enviada</option><option value="pagada">Pagada</option></select></label>
+          <label>Método de pago<select id="fx-method"></select></label>
+          <label class="full">Notas para el cliente<textarea id="fx-notes" rows="2" maxlength="800"></textarea></label>
+          <input type="hidden" id="fx-req">
+        </div>
+        <div class="iv-tots" id="fx-tots"></div>
+      </div>
+    </div>
+    <div class="modal-foot"><span class="err" id="fx-err"></span><button class="btn ok" id="fx-save" type="submit">Guardar factura</button></div>
+  </form>
+</div>
+<div id="cl-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-label="Ficha del cliente">
+  <div class="drawer-card"><button class="x" type="button" id="cl-close" aria-label="Cerrar" style="position:absolute;top:14px;right:14px">×</button><div id="cl-body"></div></div>
 </div>
 <div id="toast" role="status"></div>
 
@@ -561,7 +728,7 @@
         (it.status==='aprobada'?'<div class="paybox"><span class="muted" style="font-size:13px;font-weight:600">Pago</span><input class="amt" type="number" min="0" step="0.01" placeholder="Monto $" data-amt="'+esc(it.id)+'" value="'+(it.amount!=null?esc(it.amount):'')+'"><button class="btn '+(it.paid?'no':'ok')+'" data-paid="'+esc(it.id)+'" data-val="'+(it.paid?'0':'1')+'" type="button">'+(it.paid?'Desmarcar pago':'💵 Marcar pagada')+'</button></div>':'')+
         '<div class="res-actions"><div class="grp">'+actions+'<button class="btn no" data-edit="'+esc(it.id)+'" type="button">✎ Editar</button></div>'+
         '<div class="grp"><a class="btn no" href="tel:'+esc(String(it.phone||'').replace(/[^\d+]/g,''))+'">📞 Llamar</a>'+(it.email?'<a class="btn no" href="mailto:'+esc(it.email)+'?subject='+encodeURIComponent('Tu reserva: '+it.tour)+'">✉ Correo</a>':'')+
-        '<button class="btn no" data-mail="'+esc(it.id)+'" type="button">✉ Preparar correo</button><button class="btn no" data-copy="'+esc(it.id)+'" type="button">⧉ Copiar</button><button class="btn no" data-link="'+esc(it.id)+'" type="button">🔗 Enlace cliente</button><a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a></div></div></article>';
+        '<button class="btn no" data-mail="'+esc(it.id)+'" type="button">✉ Preparar correo</button><button class="btn no" data-invoice="'+esc(it.id)+'" type="button">🧾 '+(it.invoiceId?'Ver factura':'Factura')+'</button><button class="btn no" data-copy="'+esc(it.id)+'" type="button">⧉ Copiar</button><button class="btn no" data-link="'+esc(it.id)+'" type="button">🔗 Enlace cliente</button><a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a></div></div></article>';
     }).join('');
   }
 
@@ -663,8 +830,8 @@
 
   function setView(v){
     [].forEach.call($('nav').querySelectorAll('button[data-view]'),function(b){b.classList.toggle('on',b.getAttribute('data-view')===v)});
-    var names={correos:'Correos y flujos',inventario:'Inventario',resumen:'Resumen',reservas:'Reservas',calendario:'Calendario',ventas:'Ventas',crm:'Clientes (CRM)',tours:'Tours',salud:'Salud'};$('crumb').textContent=names[v]||v;
-    show($('v-resumen'),v==='resumen');show($('v-inventario'),v==='inventario');show($('v-correos'),v==='correos');if(v==='correos')loadMail();if(v==='inventario')loadInv();show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');show($('v-ventas'),v==='ventas');show($('v-tours'),v==='tours');show($('v-calendario'),v==='calendario');show($('v-crm'),v==='crm');
+    var names={facturas:'Facturas',correos:'Correos y flujos',inventario:'Inventario',resumen:'Resumen',reservas:'Reservas',calendario:'Calendario',ventas:'Ventas',crm:'Clientes',tours:'Tours',salud:'Salud'};$('crumb').textContent=names[v]||v;
+    show($('v-resumen'),v==='resumen');show($('v-inventario'),v==='inventario');show($('v-correos'),v==='correos');show($('v-facturas'),v==='facturas');if(v==='facturas')loadInvoices();if(v==='correos')loadMail();if(v==='inventario')loadInv();show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');show($('v-ventas'),v==='ventas');show($('v-tours'),v==='tours');show($('v-calendario'),v==='calendario');show($('v-crm'),v==='crm');
     if(v==='resumen')renderResumen();
     window.scrollTo(0,0);
     if(v==='calendario')renderCal();
@@ -759,87 +926,192 @@
     calSel=b.getAttribute('data-day');renderCal();
   });
 
-  var crmData={}, crmQ='';
+  /* ---------- Clientes / CRM ---------- */
+  var crmData={}, crmQ='', crmSeg='todos', crmSort='reciente', crmKey=null, clients=[];
   function clientKey(it){return String(it.email||'').trim().toLowerCase()}
   function loadCrm(){
-    fetch('/api/admin/crm',{credentials:'same-origin'}).then(function(r){if(r.status===401){showLogin();return null}return r.json()}).then(function(d){
-      if(!d)return;crmData=d.crm||{};renderCrm();
-    });
+    var need=[api('/api/admin/crm')];if(!invs.length)need.push(api('/api/admin/invoices').catch(function(){return null}));if(!outbox.length)need.push(api('/api/admin/outbox').catch(function(){return null}));
+    Promise.all(need).then(function(r){crmData=r[0].crm||{};r.slice(1).forEach(function(x){if(!x)return;if(x.settings){invs=x.items||[];invSet=x.settings;invMethods=x.methods||[]}else if(x.items)outbox=x.items});renderCrm();if(crmKey)renderClient()}).catch(function(e){toast(e.message)});
   }
-  function renderCrm(){
-    var map={};
+  function buildClients(){
+    var map={},tk=todayKey();
     items.forEach(function(it){
       var k=clientKey(it);if(!k)return;
-      var c=map[k]||(map[k]={key:k,name:it.name,phone:it.phone,reqs:0,paid:0,last:'',lastTour:''});
-      c.reqs++;if(it.paid&&it.amount!=null)c.paid+=Number(it.amount);
-      if((it.createdAt||'')>c.last){c.last=it.createdAt||'';c.name=it.name;c.phone=it.phone;c.lastTour=it.tour}
+      var c=map[k]||(map[k]={key:k,name:it.name,phone:it.phone,reqs:[],paid:0,guests:0,first:it.createdAt||'',last:'',next:''});
+      c.reqs.push(it);if(it.paid&&it.amount!=null)c.paid+=Number(it.amount);if(it.status==='aprobada')c.guests+=Number(it.guests)||0;
+      if((it.createdAt||'')<c.first)c.first=it.createdAt;
+      if((it.createdAt||'')>c.last){c.last=it.createdAt||'';c.name=it.name;c.phone=it.phone}
+      if(it.status==='aprobada'&&it.date>=tk&&(!c.next||it.date<c.next))c.next=it.date;
     });
-    var list=Object.keys(map).map(function(k){return map[k]}).filter(function(c){
-      if(!crmQ)return true;
-      return (c.name+' '+c.key+' '+c.phone).toLowerCase().indexOf(crmQ)!==-1;
-    }).sort(function(a,b){return b.last.localeCompare(a.last)});
-    $('crm-list').innerHTML=list.map(function(c){
-      var cr=crmData[c.key]||{status:'nuevo',notes:[]};
-      var digits=String(c.phone||'').replace(/\D/g,'');
-      return '<article class="crm-card" data-key="'+esc(c.key)+'">'+
-        '<div class="crm-top"><div><strong style="font-size:17px">'+esc(c.name)+'</strong>'+
-        '<div class="muted" style="font-size:13px">'+esc(c.key)+' · '+esc(c.phone)+'</div>'+
-        '<div class="muted" style="font-size:13px;margin-top:4px">'+c.reqs+' solicitud(es) · $'+c.paid.toFixed(2)+' cobrado · último: '+esc(c.lastTour)+'</div></div>'+
-        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select data-st>'+
-        ['nuevo','contactado','cliente','inactivo'].map(function(s){return '<option value="'+s+'"'+(s===cr.status?' selected':'')+'>'+s.charAt(0).toUpperCase()+s.slice(1)+'</option>'}).join('')+
-        '</select><a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/'+esc(digits)+'">WhatsApp</a></div></div>'+
-        '<div style="margin-top:10px">'+(cr.notes&&cr.notes.length?cr.notes.slice(0,5).map(function(n){return '<div class="note">'+esc(n.text)+'<div class="muted" style="font-size:11px">'+esc(new Date(n.at).toLocaleString('es-PR'))+'</div></div>'}).join(''):'<p class="muted" style="font-size:13px;margin:4px 0">Sin notas todavía.</p>')+
-        '<div class="noteform"><input type="text" placeholder="Agregar nota (llamada, acuerdo, recordatorio)" data-note-input maxlength="500"><button class="btn" type="button" data-addnote>Agregar</button></div></div>'+
-        '</article>';
-    }).join('')||'<div class="empty">Aún no hay clientes.</div>';
+    clients=Object.keys(map).map(function(k){var c=map[k],cr=crmData[k]||{};c.status=cr.status||'nuevo';c.tags=cr.tags||[];c.notes=cr.notes||[];c.followUp=cr.followUp||'';c.count=c.reqs.length;return c});
+    var spends=clients.map(function(c){return c.paid}).sort(function(a,b){return b-a}),vipMin=spends.length>=5?spends[Math.floor(spends.length*0.1)]:Infinity;
+    clients.forEach(function(c){c.vip=c.paid>0&&c.paid>=vipMin});
+  }
+  var CST={nuevo:['Nuevo','#3B82F6','#EAF2FF'],contactado:['Contactado','#8A6100','#FFF6DD'],cliente:['Cliente','#14703A','#E3F6EA'],inactivo:['Inactivo','#64748B','#F1F3F6']};
+  function renderCrm(){
+    buildClients();var tk=todayKey(),m0=tk.slice(0,7);
+    var rec=clients.filter(function(c){return c.count>1}).length,fut=clients.filter(function(c){return c.next}).length,newM=clients.filter(function(c){return String(c.first).slice(0,7)===m0}).length;
+    var payers=clients.filter(function(c){return c.paid>0}),avg=payers.length?payers.reduce(function(a,c){return a+c.paid},0)/payers.length:0;
+    var due=clients.filter(function(c){return c.followUp&&c.followUp<=tk}).length;
+    $('crm-kpis').innerHTML='<div class="stat"><b>'+clients.length+'</b><span>Clientes</span></div><div class="stat"><b>'+newM+'</b><span>Nuevos este mes</span></div><div class="stat"><b>'+rec+'</b><span>Recurrentes</span></div><div class="stat"><b>'+fut+'</b><span>Con próxima salida</span></div><div class="stat"><b>'+money(avg)+'</b><span>Valor promedio</span></div>'+(due?'<div class="stat" style="border-color:#F1C7C6"><b style="color:var(--red)">'+due+'</b><span>Seguimientos para hoy</span></div>':'');
+    var list=clients.filter(function(c){
+      if(crmSeg==='recurrentes'&&c.count<2)return false;if(crmSeg==='proxima'&&!c.next)return false;if(crmSeg==='vip'&&!c.vip)return false;
+      if(crmSeg==='seguimiento'&&!(c.followUp&&c.followUp<=tk))return false;
+      if(['nuevo','contactado','cliente','inactivo'].indexOf(crmSeg)>=0&&c.status!==crmSeg)return false;
+      return !crmQ||(c.name+' '+c.key+' '+c.phone+' '+c.tags.join(' ')).toLowerCase().indexOf(crmQ)!==-1;
+    }).sort(function(a,b){
+      if(crmSort==='gasto')return b.paid-a.paid;if(crmSort==='reservas')return b.count-a.count;if(crmSort==='nombre')return String(a.name).localeCompare(String(b.name));
+      if(crmSort==='proxima')return (a.next||'9999').localeCompare(b.next||'9999');return b.last.localeCompare(a.last);
+    });
+    $('crm-count').textContent=list.length+' de '+clients.length;
+    $('crm-list').innerHTML=list.length?'<div class="tablewrap"><table class="tbl crm"><thead><tr><th>Cliente</th><th>Estado</th><th>Reservas</th><th>Cobrado</th><th>Próxima salida</th><th>Última actividad</th></tr></thead><tbody>'+list.map(function(c){
+      var st=CST[c.status]||CST.nuevo;
+      return '<tr data-ckey="'+esc(c.key)+'" class="crow"><td><div class="cl"><span class="av2" style="background:'+st[1]+'">'+esc(String(c.name||'?').charAt(0).toUpperCase())+'</span><div><strong>'+esc(c.name)+(c.vip?' <span class="vip">VIP</span>':'')+'</strong><div class="muted" style="font-size:12px">'+esc(c.key)+' · '+esc(c.phone)+'</div>'+
+        (c.tags.length?'<div class="tagrow">'+c.tags.map(function(t){return '<span class="tagc">'+esc(t)+'</span>'}).join('')+'</div>':'')+'</div></div></td>'+
+        '<td><span class="cst" style="color:'+st[1]+';background:'+st[2]+'">'+st[0]+'</span>'+(c.followUp?'<div class="muted" style="font-size:11px;margin-top:4px'+(c.followUp<=tk?';color:var(--red);font-weight:700':'')+'">Seguimiento '+esc(c.followUp)+'</div>':'')+'</td>'+
+        '<td><b>'+c.count+'</b>'+(c.count>1?' <span class="muted" style="font-size:12px">recurrente</span>':'')+'</td><td><b>'+money(c.paid)+'</b></td>'+
+        '<td>'+(c.next?esc(c.next):'<span class="muted">—</span>')+'</td><td class="muted">'+esc(new Date(c.last).toLocaleDateString('es-PR',{day:'numeric',month:'short',year:'numeric'}))+'</td></tr>';
+    }).join('')+'</tbody></table></div>':'<div class="empty">'+(clients.length?'No hay clientes con ese filtro.':'Aún no hay clientes. Aparecen aquí cuando llegan reservas con correo.')+'</div>';
   }
   $('crm-search').addEventListener('input',function(e){crmQ=e.target.value.trim().toLowerCase();renderCrm()});
-  $('crm-list').addEventListener('change',function(e){
-    var sel=e.target.closest('select[data-st]');if(!sel)return;
-    var key=sel.closest('[data-key]').getAttribute('data-key');
-    fetch('/api/admin/crm',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({key:key,status:sel.value})})
-      .then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(d){crmData[key]=d.client;})
-      .catch(function(){alert('No se pudo guardar el estado.')});
-  });
-  $('crm-list').addEventListener('click',function(e){
-    var b=e.target.closest('button[data-addnote]');if(!b)return;
-    var card=b.closest('[data-key]'),key=card.getAttribute('data-key'),inp=card.querySelector('[data-note-input]');
-    var txt=inp.value.trim();if(!txt)return;
-    b.disabled=true;
-    fetch('/api/admin/crm',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({key:key,note:txt})})
-      .then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(d){crmData[key]=d.client;renderCrm();})
-      .catch(function(){b.disabled=false;alert('No se pudo guardar la nota.')});
+  $('crm-sort').addEventListener('change',function(e){crmSort=e.target.value;renderCrm()});
+  $('crm-segs').addEventListener('click',function(e){var b=e.target.closest('button[data-seg]');if(!b)return;crmSeg=b.getAttribute('data-seg');[].forEach.call($('crm-segs').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});renderCrm()});
+  $('crm-list').addEventListener('click',function(e){var r=e.target.closest('tr[data-ckey]');if(!r)return;crmKey=r.getAttribute('data-ckey');renderClient();$('cl-drawer').classList.remove('hidden')});
+  $('crm-export').addEventListener('click',function(){
+    buildClients();var rows=[['Nombre','Correo','Teléfono','Estado','Etiquetas','Reservas','Cobrado','Próxima salida','Primera reserva','Última actividad']];
+    clients.forEach(function(c){rows.push([c.name,c.key,c.phone,c.status,c.tags.join(' | '),c.count,c.paid.toFixed(2),c.next,String(c.first).slice(0,10),String(c.last).slice(0,10)])});
+    var blob=new Blob(['﻿'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\n')],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='clientes-'+todayKey()+'.csv';document.body.appendChild(a);a.click();a.remove();toast('CSV de clientes descargado');
   });
 
-  var tours=[], tourQ='';
+  function crmPost(body,msg){body.key=crmKey;return api('/api/admin/crm',body).then(function(d){crmData[crmKey]=d.client;renderCrm();renderClient();if(msg)toast(msg)}).catch(function(e){toast(e.message)})}
+  function renderClient(){
+    buildClients();var c=clients.filter(function(x){return x.key===crmKey})[0];if(!c){$('cl-drawer').classList.add('hidden');return}
+    var st=CST[c.status]||CST.nuevo,digits=String(c.phone||'').replace(/\D/g,''),tk=todayKey();
+    var ev=[];
+    c.reqs.forEach(function(it){ev.push({at:it.createdAt,ic:'📅',t:'Reserva: '+it.tour,s:it.date+' · '+it.guests+' persona(s) · '+cap(it.status)+(it.paid?' · pagada '+money(it.amount):''),go:it.id});
+      if(it.clientRequest)ev.push({at:it.clientRequest.at,ic:'💬',t:'Pidió '+it.clientRequest.type,s:it.clientRequest.message||''})});
+    c.notes.forEach(function(n){ev.push({at:n.at,ic:'📝',t:'Nota',s:n.text,note:n.at})});
+    outbox.filter(function(m){return String(m.to).toLowerCase()===c.key}).forEach(function(m){ev.push({at:m.sentAt||m.createdAt,ic:'✉',t:'Correo '+(m.status==='enviado'?'enviado':m.status),s:m.subject})});
+    invs.filter(function(x){return x.client&&String(x.client.email).toLowerCase()===c.key}).forEach(function(x){ev.push({at:x.createdAt,ic:'🧾',t:'Factura '+x.number,s:money(x.total)+' · '+cap(x.status),link:x.link})});
+    ev.sort(function(a,b){return String(b.at).localeCompare(String(a.at))});
+    $('cl-body').innerHTML=
+      '<div class="cl-head"><span class="av2 big" style="background:'+st[1]+'">'+esc(String(c.name||'?').charAt(0).toUpperCase())+'</span><div><h3>'+esc(c.name)+(c.vip?' <span class="vip">VIP</span>':'')+'</h3><div class="muted" style="font-size:13px">'+esc(c.key)+'<br>'+esc(c.phone)+'</div></div></div>'+
+      '<div class="cl-acts"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+esc(digits)+'">WhatsApp</a><a class="btn no" href="tel:'+esc(digits)+'">📞 Llamar</a><a class="btn no" href="mailto:'+esc(c.key)+'">✉ Correo</a><button class="btn no" type="button" data-cl="book">＋ Reserva</button><button class="btn no" type="button" data-cl="inv">🧾 Factura</button></div>'+
+      '<div class="cl-stats"><div><b>'+c.count+'</b><span>Reservas</span></div><div><b>'+money(c.paid)+'</b><span>Cobrado</span></div><div><b>'+c.guests+'</b><span>Personas</span></div><div><b>'+(c.next||'—')+'</b><span>Próxima</span></div></div>'+
+      '<div class="cl-sec"><div class="formgrid two"><label>Estado<select data-cl="status">'+['nuevo','contactado','cliente','inactivo'].map(function(s){return '<option value="'+s+'"'+(s===c.status?' selected':'')+'>'+CST[s][0]+'</option>'}).join('')+'</select></label>'+
+        '<label>Recordarme hacer seguimiento<input type="date" data-cl="follow" value="'+esc(c.followUp)+'"></label></div></div>'+
+      '<div class="cl-sec"><span class="lbl">Etiquetas</span><div class="tagrow edit">'+c.tags.map(function(t){return '<span class="tagc">'+esc(t)+' <button type="button" data-untag="'+esc(t)+'" aria-label="Quitar">×</button></span>'}).join('')+
+        '<input type="text" data-cl="tag" list="cl-tagsug" placeholder="+ etiqueta" maxlength="30"><datalist id="cl-tagsug"><option>Familia</option><option>Grupo</option><option>Turista</option><option>Local</option><option>Repite</option><option>Cumpleaños</option><option>Corporativo</option></datalist></div></div>'+
+      '<div class="cl-sec"><span class="lbl">Nueva nota</span><div class="noteform"><input type="text" data-cl="note" placeholder="Llamada, acuerdo, preferencia…" maxlength="500"><button class="btn ok" type="button" data-cl="addnote">Agregar</button></div></div>'+
+      '<div class="cl-sec"><span class="lbl">Historial</span><div class="tl">'+(ev.length?ev.map(function(x){return '<div class="tl-i"><span class="tl-ic">'+x.ic+'</span><div><strong>'+esc(x.t)+'</strong>'+(x.s?'<div class="muted" style="font-size:13px">'+esc(x.s)+'</div>':'')+'<div class="muted" style="font-size:11px">'+esc(x.at?new Date(x.at).toLocaleString('es-PR',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'')+
+        (x.link?' · <a href="'+esc(x.link)+'" target="_blank" rel="noopener">ver</a>':'')+(x.note?' · <button type="button" class="linkbtn" data-delnote="'+esc(x.note)+'">borrar</button>':'')+'</div></div></div>'}).join(''):'<p class="muted">Sin actividad.</p>')+'</div></div>';
+  }
+  $('cl-close').addEventListener('click',function(){$('cl-drawer').classList.add('hidden');crmKey=null});
+  $('cl-drawer').addEventListener('click',function(e){if(e.target===$('cl-drawer')){$('cl-drawer').classList.add('hidden');crmKey=null}});
+  $('cl-body').addEventListener('change',function(e){
+    if(e.target.matches('[data-cl=status]'))crmPost({status:e.target.value},'Estado guardado');
+    if(e.target.matches('[data-cl=follow]'))crmPost({followUp:e.target.value},e.target.value?'Seguimiento: '+e.target.value:'Seguimiento quitado');
+  });
+  $('cl-body').addEventListener('keydown',function(e){
+    if(e.key!=='Enter')return;
+    if(e.target.matches('[data-cl=tag]')){e.preventDefault();var v=e.target.value.trim();if(!v)return;var c=crmData[crmKey]||{};crmPost({tags:(c.tags||[]).concat([v])},'Etiqueta agregada')}
+    if(e.target.matches('[data-cl=note]')){e.preventDefault();$('cl-body').querySelector('[data-cl=addnote]').click()}
+  });
+  $('cl-body').addEventListener('click',function(e){
+    var ut=e.target.closest('[data-untag]');if(ut){var c=crmData[crmKey]||{};crmPost({tags:(c.tags||[]).filter(function(t){return t!==ut.getAttribute('data-untag')})});return}
+    var dn=e.target.closest('[data-delnote]');if(dn){if(confirm('¿Borrar esta nota?'))crmPost({deleteNote:dn.getAttribute('data-delnote')},'Nota borrada');return}
+    var b=e.target.closest('[data-cl]');if(!b||b.tagName==='SELECT'||b.tagName==='INPUT')return;var a=b.getAttribute('data-cl');
+    var cl=clients.filter(function(x){return x.key===crmKey})[0];if(!cl)return;
+    if(a==='addnote'){var inp=$('cl-body').querySelector('[data-cl=note]'),t=inp.value.trim();if(t)crmPost({note:t},'Nota guardada')}
+    if(a==='book'){$('cl-drawer').classList.add('hidden');setView('reservas');openBk(null);$('bk-name').value=cl.name;$('bk-phone').value=cl.phone||'';$('bk-email').value=cl.key}
+    if(a==='inv'){$('cl-drawer').classList.add('hidden');var go=function(){openInvEditor(null,{client:{name:cl.name,email:cl.key,phone:cl.phone}})};if(invSet)go();else api('/api/admin/invoices').then(function(d){invSet=d.settings;invMethods=d.methods;invs=d.items;go()})}
+  });
+
+  /* ---------- Tours: editor completo ---------- */
+  var tours=[], tourQ='', tourF='todos', teCur=null, tePhoto=null;
   function loadTours(){
-    fetch('/api/admin/tours',{credentials:'same-origin'}).then(function(r){if(r.status===401){showLogin();return null}return r.json()}).then(function(d){
-      if(!d)return;tours=d.tours||[];renderTours();
-    });
+    api('/api/admin/tours').then(function(d){tours=d.tours||[];tourNames=tours.map(function(t){return t.name});renderTours()}).catch(function(e){toast(e.message)});
   }
   function renderTours(){
-    var list=tours.filter(function(t){return !tourQ||(t.name||'').toLowerCase().indexOf(tourQ)!==-1});
-    $('tours-list').innerHTML=list.map(function(t){
-      return '<article class="card tour-row" data-pk="'+esc(t.pk)+'">'+
-        '<div><strong>'+esc(t.name)+'</strong><div class="muted" style="font-size:13px">'+esc(t.duration||'')+' · FareHarbor '+esc(t.pk)+'</div></div>'+
-        '<label class="muted" style="font-size:13px">Precio<br><input class="amt" type="number" min="0" step="1" value="'+(t.price!=null?t.price:'')+'" data-price></label>'+
-        '<label class="switch"><input type="checkbox" data-hide '+(t.hidden?'':'checked')+'> Visible</label>'+
-        '<div style="display:flex;gap:8px"><input type="text" value="'+esc(t.name)+'" data-name style="min-width:0;flex:1"><button class="btn ok" data-save type="button">Guardar</button></div>'+
-        '</article>';
-    }).join('')||'<div class="empty">No hay tours con ese nombre.</div>';
+    var vis=tours.filter(function(t){return !t.hidden}).length,feat=tours.filter(function(t){return t.featured}).length,priced=tours.filter(function(t){return t.price!=null}).length;
+    $('tours-stats').innerHTML='<div class="stat"><b>'+tours.length+'</b><span>Tours</span></div><div class="stat"><b style="color:var(--grn)">'+vis+'</b><span>Visibles en la web</span></div><div class="stat"><b>'+(tours.length-vis)+'</b><span>Ocultos</span></div><div class="stat"><b>'+feat+'</b><span>Destacados</span></div><div class="stat"><b>'+priced+'</b><span>Con precio visible</span></div>';
+    var list=tours.filter(function(t){
+      if(tourF==='visibles'&&t.hidden)return false;if(tourF==='ocultos'&&!t.hidden)return false;if(tourF==='destacados'&&!t.featured)return false;if(tourF==='sinprecio'&&t.price!=null)return false;
+      return !tourQ||(t.name+' '+(t.description||'')+' '+(t.category||'')).toLowerCase().indexOf(tourQ)!==-1;
+    });
+    $('tours-list').innerHTML=list.length?list.map(function(t,i){
+      return '<article class="tcard'+(t.hidden?' off':'')+'" data-pk="'+esc(t.pk)+'">'+
+        '<div class="tc-img"><img src="'+esc(t.photoUrl)+'" alt="" loading="lazy">'+
+          (t.aiImage?'<span class="tc-chip">Foto IA</span>':'')+(t.featured?'<span class="tc-chip feat">★ Destacado</span>':'')+
+          (t.hidden?'<span class="tc-hidden">Oculto en la web</span>':'')+
+          (t.price!=null?'<span class="tc-price">$'+esc(t.price)+'</span>':'')+'</div>'+
+        '<div class="tc-body"><div class="tc-num">#'+esc(t.order||i+1)+(t.category?' · '+esc(t.category):'')+(t.duration?' · '+esc(t.duration):'')+'</div>'+
+          '<strong>'+esc(t.name)+'</strong><p>'+esc(t.description||'')+'</p></div>'+
+        '<div class="tc-actions"><button class="btn ok" type="button" data-tedit>✎ Editar</button>'+
+          '<button class="ib" type="button" data-tvis title="'+(t.hidden?'Mostrar en la web':'Ocultar de la web')+'">'+(t.hidden?'👁‍🗨':'👁')+'</button>'+
+          '<button class="ib" type="button" data-tmove="-1" title="Subir">↑</button><button class="ib" type="button" data-tmove="1" title="Bajar">↓</button></div>'+
+      '</article>';
+    }).join(''):'<div class="empty">No hay tours con ese filtro.</div>';
   }
-  function saveTour(card){
-    var pk=card.getAttribute('data-pk');
-    var body={pk:pk,price:card.querySelector('[data-price]').value,name:card.querySelector('[data-name]').value,hidden:!card.querySelector('[data-hide]').checked};
-    return fetch('/api/admin/tours',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error('x');return r});
-  }
+  function tourPost(body,msg){return api('/api/admin/tours',body).then(function(d){tours=d.tours||tours;renderTours();if(msg)toast(msg);return d})}
   $('tours-list').addEventListener('click',function(e){
-    var b=e.target.closest('button[data-save]');if(!b)return;
-    var card=b.closest('[data-pk]');b.disabled=true;b.textContent='Guardando…';
-    saveTour(card).then(function(){b.textContent='Guardado ✓';setTimeout(function(){b.textContent='Guardar';b.disabled=false},1200)})
-      .catch(function(){b.textContent='Error';b.disabled=false});
+    var card=e.target.closest('[data-pk]');if(!card)return;var pk=card.getAttribute('data-pk'),t=tours.filter(function(x){return x.pk===pk})[0];if(!t)return;
+    if(e.target.closest('[data-tedit]')||e.target.closest('.tc-img')){openTourEditor(t);return}
+    if(e.target.closest('[data-tvis]')){tourPost({pk:pk,hidden:!t.hidden},t.hidden?'Ahora se ve en la web':'Oculto de la web').catch(function(er){toast(er.message)});return}
+    var mv=e.target.closest('[data-tmove]');
+    if(mv){var ids=tours.map(function(x){return x.pk}),i=ids.indexOf(pk),j=i+Number(mv.getAttribute('data-tmove'));if(j<0||j>=ids.length)return;
+      ids.splice(i,1);ids.splice(j,0,pk);tourPost({pk:pk,action:'reorder',order:ids},'Orden guardado').catch(function(er){toast(er.message)})}
   });
   $('tour-search').addEventListener('input',function(e){tourQ=e.target.value.trim().toLowerCase();renderTours()});
+  $('tour-filters').addEventListener('click',function(e){var b=e.target.closest('button[data-tf]');if(!b)return;tourF=b.getAttribute('data-tf');[].forEach.call($('tour-filters').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});renderTours()});
+
+  function teVal(){return {name:$('te-name').value,price:$('te-price').value,priceNote:$('te-pnote').value,description:$('te-desc').value,duration:$('te-dur').value,category:$('te-cat').value,order:$('te-order').value,hidden:!$('te-vis').checked,featured:$('te-feat').checked}}
+  function tePreview(){
+    var v=teVal(),img=tePhoto||teCur.photoUrl;
+    $('te-count').textContent=v.description.length+'/600';
+    $('te-preview').innerHTML='<div class="pv-card'+(v.hidden?' off':'')+'"><div class="pv-img"><img src="'+esc(img)+'" alt="">'+
+      (v.category?'<span class="pv-tag">'+esc(v.category)+'</span>':'')+(v.featured?'<span class="pv-feat">★ Destacado</span>':'')+
+      (v.price!==''?'<span class="pv-price">desde<br><b>$'+esc(v.price)+'</b><br><small>'+esc(v.priceNote||'+ IVU 11.5%')+'</small></span>':'')+
+      (teCur.aiImage&&!tePhoto?'<span class="pv-ai">Imagen referencial generada con IA</span>':'')+'</div>'+
+      '<div class="pv-body"><h4>'+esc(v.name||'Nombre del tour')+'</h4><p>'+esc(v.description||'Descripción del tour…')+'</p>'+
+      (v.duration?'<span class="pv-dur">🕑 '+esc(v.duration)+'</span>':'')+
+      '<span class="pv-btn g">Reservar con FareHarbor</span><span class="pv-btn d">Reservar directo</span></div></div>'+
+      (v.hidden?'<p class="muted" style="text-align:center;font-size:13px">Este tour está oculto: no se ve en la web.</p>':'');
+  }
+  function openTourEditor(t){
+    teCur=t;tePhoto=null;$('te-err').textContent='';$('te-file').value='';
+    $('te-title').textContent=t.name;$('te-fh').href='https://fareharbor.com/embeds/book/adventureandwatersports-patillas/items/'+t.pk+'/?full-items=yes';
+    $('te-name').value=t.name||'';$('te-price').value=t.price!=null?t.price:'';$('te-pnote').value=t.priceNote||'';$('te-desc').value=t.description||'';
+    $('te-dur').value=t.duration||'';$('te-cat').value=t.category||'';$('te-order').value=t.order||'';$('te-vis').checked=!t.hidden;$('te-feat').checked=!!t.featured;
+    $('te-orig').textContent='Original: '+t.original.name+(t.original.price!=null?' · $'+t.original.price:'');
+    $('te-resetphoto').classList.toggle('hidden',!t.photoV);
+    tePreview();$('te-modal').classList.remove('hidden');
+  }
+  ['te-name','te-price','te-pnote','te-desc','te-dur','te-cat','te-order','te-vis','te-feat'].forEach(function(id){$(id).addEventListener('input',tePreview);$(id).addEventListener('change',tePreview)});
+  function shrink(file){
+    return new Promise(function(ok,bad){
+      if(!/^image\//.test(file.type))return bad(new Error('Escoge un archivo de imagen'));
+      var url=URL.createObjectURL(file),im=new Image();
+      im.onload=function(){var max=1400,w=im.naturalWidth,h=im.naturalHeight,r=Math.min(1,max/Math.max(w,h));
+        var c=document.createElement('canvas');c.width=Math.round(w*r);c.height=Math.round(h*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',0.84))};
+      im.onerror=function(){bad(new Error('No se pudo leer la imagen'))};im.src=url;
+    });
+  }
+  $('te-file').addEventListener('change',function(){var f=this.files[0];if(!f)return;shrink(f).then(function(d){tePhoto=d;tePreview();toast('Foto lista: toca Guardar para subirla')}).catch(function(e){$('te-err').textContent=e.message})});
+  $('te-pick').addEventListener('click',function(){$('te-file').click()});
+  $('te-resetphoto').addEventListener('click',function(){if(!confirm('¿Volver a la foto original de este tour?'))return;tourPost({pk:teCur.pk,action:'resetPhoto'},'Foto original restaurada').then(function(){teCur=tours.filter(function(x){return x.pk===teCur.pk})[0];openTourEditor(teCur)})});
+  $('te-reset').addEventListener('click',function(){if(!confirm('¿Borrar todos tus cambios de este tour y volver a como estaba en FareHarbor y el sitio?'))return;tourPost({pk:teCur.pk,action:'reset'},'Tour restablecido').then(function(){$('te-modal').classList.add('hidden')})});
+  $('te-close').addEventListener('click',function(){$('te-modal').classList.add('hidden')});
+  $('te-modal').addEventListener('click',function(e){if(e.target===$('te-modal'))$('te-modal').classList.add('hidden')});
+  $('te-form').addEventListener('submit',function(e){
+    e.preventDefault();$('te-err').textContent='';var b=$('te-save');b.disabled=true;b.textContent='Guardando…';
+    var body=teVal();body.pk=teCur.pk;
+    var step=tePhoto?api('/api/admin/tours',{pk:teCur.pk,action:'photo',image:tePhoto}):Promise.resolve();
+    step.then(function(){return tourPost(body,'Tour guardado. En la web en 1 minuto.')}).then(function(){$('te-modal').classList.add('hidden')})
+      .catch(function(er){$('te-err').textContent=er.message}).finally(function(){b.disabled=false;b.textContent='Guardar cambios'});
+  });
+
 
   $('list').addEventListener('click',function(e){
     var b=e.target.closest('button[data-paid]');if(!b)return;
@@ -1156,7 +1428,8 @@
       .catch(function(e){$('dr-err').textContent=e.message}).finally(function(){b.disabled=false;b.textContent='✨ Reescribir con IA'});
   });
   [['tp-modal','tp-close'],['dr-modal','dr-close'],['cm-modal','cm-close']].forEach(function(p){$(p[1]).addEventListener('click',function(){$(p[0]).classList.add('hidden')});$(p[0]).addEventListener('click',function(e){if(e.target===$(p[0]))$(p[0]).classList.add('hidden')})});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')['tp-modal','dr-modal','cm-modal'].forEach(function(i){$(i).classList.add('hidden')})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var dr=document.getElementById('cl-drawer');if(dr)dr.classList.add('hidden')}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')['tp-modal','dr-modal','cm-modal','te-modal','fx-modal'].forEach(function(i){$(i).classList.add('hidden')})});
 
   /* Preparar correo desde una reserva */
   var cmReq=null;
@@ -1176,6 +1449,111 @@
   }
   $('cm-go').addEventListener('click',function(){compose(false)});
   $('cm-ai').addEventListener('click',function(){compose(true)});
+
+  /* ---------- Facturas ---------- */
+  var invs=[], invSet=null, invMethods=[], invF='todas', invQ='', ivEdit=null;
+  function m2(n){return '$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function loadInvoices(){
+    api('/api/admin/invoices').then(function(d){invs=d.items||[];invSet=d.settings;invMethods=d.methods||[];renderInvoices();fillInvSettings()}).catch(function(e){toast(e.message)});
+  }
+  var INV_ST={borrador:['Borrador','pendiente'],enviada:['Enviada','pendiente'],pagada:['Pagada','aprobada'],anulada:['Anulada','rechazada']};
+  function renderInvoices(){
+    var live=invs.filter(function(x){return x.status!=='anulada'}),paid=live.filter(function(x){return x.status==='pagada'});
+    var m0=new Date().toISOString().slice(0,7);
+    var sum=function(a){return a.reduce(function(s,x){return s+Number(x.total||0)},0)};
+    $('fx-kpis').innerHTML='<div class="stat"><b>'+m2(sum(live))+'</b><span>Facturado</span></div><div class="stat"><b style="color:var(--grn)">'+m2(sum(paid))+'</b><span>Cobrado</span></div>'+
+      '<div class="stat"><b style="color:#B7791F">'+m2(sum(live.filter(function(x){return x.status!=='pagada'})))+'</b><span>Por cobrar</span></div>'+
+      '<div class="stat"><b>'+m2(sum(paid.filter(function(x){return String(x.paidAt||x.date).slice(0,7)===m0})))+'</b><span>Cobrado este mes</span></div>'+
+      '<div class="stat"><b>'+m2(sum(live.map(function(x){return {total:x.ivu}})))+'</b><span>IVU facturado</span></div>';
+    var list=invs.filter(function(x){
+      if(invF==='pendientes'){if(x.status==='pagada'||x.status==='anulada')return false}else if(invF!=='todas'&&x.status!==invF)return false;
+      return !invQ||(x.number+' '+(x.client&&x.client.name)+' '+(x.client&&x.client.email)+' '+(x.items||[]).map(function(i){return i.desc}).join(' ')).toLowerCase().indexOf(invQ)!==-1;
+    });
+    if(!list.length){$('fx-list').innerHTML='<div class="empty">'+(invs.length?'No hay facturas con ese filtro.':'Aún no hay facturas. Crea una con “Nueva factura” o márcala pagada en una reserva y se crea sola.')+'</div>';return}
+    $('fx-list').innerHTML='<div class="tablewrap"><table class="tbl"><thead><tr><th>Número</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody>'+list.map(function(x){
+      var st=INV_ST[x.status]||[x.status,''];
+      return '<tr data-inv-id="'+esc(x.id)+'"><td style="white-space:nowrap"><strong>'+esc(x.number)+'</strong>'+(x.auto?'<div class="muted" style="font-size:11px">Automática</div>':'')+'</td>'+
+        '<td>'+esc(x.client&&x.client.name)+'<div class="muted" style="font-size:12px">'+esc((x.items&&x.items[0]&&x.items[0].desc)||'')+'</div></td>'+
+        '<td style="white-space:nowrap">'+esc(x.date)+'</td><td style="white-space:nowrap"><strong>'+m2(x.total)+'</strong></td><td><span class="badge '+st[1]+'">'+st[0]+'</span>'+(x.sentAt?'<div class="muted" style="font-size:11px">Enviada por correo</div>':'')+'</td>'+
+        '<td style="text-align:right;white-space:nowrap"><a class="btn no" href="'+esc(x.link||'#')+'" target="_blank" rel="noopener">👁 Ver</a> '+
+        (x.status!=='anulada'?'<button class="btn no" type="button" data-iv="edit">✎</button> ':'')+
+        (x.status!=='anulada'?'<button class="btn no" type="button" data-iv="send">✉ Enviar</button> ':'')+
+        (x.status!=='pagada'&&x.status!=='anulada'?'<button class="btn ok" type="button" data-iv="paid">✓ Pagada</button> ':'')+
+        '<button class="btn no" type="button" data-iv="copy" title="Copiar enlace">🔗</button>'+
+        (x.status!=='anulada'?' <button class="btn no" type="button" data-iv="void" title="Anular" style="color:var(--red)">⊘</button>':'')+'</td></tr>';
+    }).join('')+'</tbody></table></div>';
+  }
+  function invPost(body,msg){return api('/api/admin/invoices',body).then(function(d){if(d.item){var i=invs.map(function(x){return x.id}).indexOf(d.item.id);if(i>=0)invs[i]=d.item;else invs.unshift(d.item)}renderInvoices();if(msg)toast(msg);return d})}
+  $('fx-list').addEventListener('click',function(e){
+    var b=e.target.closest('[data-iv]');if(!b)return;var id=b.closest('[data-inv-id]').getAttribute('data-inv-id'),x=invs.filter(function(i){return i.id===id})[0];if(!x)return;var a=b.getAttribute('data-iv');
+    if(a==='edit')return openInvEditor(x);
+    if(a==='copy'){(navigator.clipboard?navigator.clipboard.writeText(x.link):Promise.reject()).then(function(){toast('Enlace copiado')}).catch(function(){prompt('Copia el enlace:',x.link)});return}
+    if(a==='paid'){var mth=prompt('¿Cómo pagó? (efectivo, tarjeta, paypal, zelle, venmo, ath movil, transferencia, fareharbor, otro)',x.method||'');if(mth===null)return;mth=mth.trim().toLowerCase();if(invMethods.indexOf(mth)===-1)mth='otro';invPost({action:'status',id:id,status:'pagada',method:mth},'Factura pagada').catch(function(er){toast(er.message)});return}
+    if(a==='void'){if(!confirm('¿Anular la factura '+x.number+'? Queda guardada como anulada y no se puede editar.'))return;invPost({action:'status',id:id,status:'anulada'},'Factura anulada').catch(function(er){toast(er.message)});return}
+    if(a==='send'){var to=prompt('Enviar la factura '+x.number+' a:',(x.client&&x.client.email)||'');if(!to)return;b.disabled=true;
+      invPost({action:'send',id:id,to:to.trim()}).then(function(d){toast(d.mail.status==='enviado'?'Factura enviada a '+to:'Quedó como borrador en Correos'+(d.mail.error?': '+d.mail.error:''))}).catch(function(er){toast(er.message)}).finally(function(){b.disabled=false})}
+  });
+  $('fx-filters').addEventListener('click',function(e){var b=e.target.closest('button[data-ivf]');if(!b)return;invF=b.getAttribute('data-ivf');[].forEach.call($('fx-filters').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});renderInvoices()});
+  $('fx-search').addEventListener('input',function(e){invQ=e.target.value.trim().toLowerCase();renderInvoices()});
+
+  function lineRow(it){return '<div class="ivl"><input data-l="desc" type="text" maxlength="200" placeholder="Descripción" value="'+esc(it.desc||'')+'"><input data-l="qty" type="number" min="0" step="1" value="'+esc(it.qty==null?1:it.qty)+'"><input data-l="price" type="number" min="0" step="0.01" placeholder="0.00" value="'+esc(it.price==null?'':it.price)+'"><span class="ivl-amt"></span><button type="button" class="ib" data-ldel title="Quitar">×</button></div>'}
+  function ivData(){
+    var items=[].map.call($('fx-lines').querySelectorAll('.ivl'),function(r){return {desc:r.querySelector('[data-l=desc]').value,qty:r.querySelector('[data-l=qty]').value,price:r.querySelector('[data-l=price]').value}});
+    return {client:{name:$('fx-cname').value,email:$('fx-cemail').value,phone:$('fx-cphone').value,address:$('fx-caddr').value},items:items,date:$('fx-date').value,dueDate:$('fx-due').value,
+      discount:$('fx-disc').value||0,taxable:$('fx-tax').checked,method:$('fx-method').value,status:$('fx-status').value,notes:$('fx-notes').value,requestId:$('fx-req').value};
+  }
+  function ivCalc(){
+    var d=ivData(),rate=(ivEdit&&ivEdit.ivuRate!=null)?ivEdit.ivuRate:(invSet?invSet.ivuRate:11.5);
+    var sub=0;[].forEach.call($('fx-lines').querySelectorAll('.ivl'),function(r){var a=(Number(r.querySelector('[data-l=qty]').value)||0)*(Number(r.querySelector('[data-l=price]').value)||0);sub+=a;r.querySelector('.ivl-amt').textContent=m2(a)});
+    var disc=Math.min(Number(d.discount)||0,sub),base=sub-disc,ivu=d.taxable?Math.round(base*rate)/100:0;
+    $('fx-rate').textContent=rate;
+    $('fx-tots').innerHTML='<span>Subtotal</span><b>'+m2(sub)+'</b>'+(disc?'<span>Descuento</span><b>−'+m2(disc)+'</b>':'')+(d.taxable?'<span>IVU '+rate+'%</span><b>'+m2(ivu)+'</b>':'')+'<span class="g">Total</span><b class="g">'+m2(base+ivu)+'</b>';
+  }
+  function openInvEditor(x,prefill){
+    ivEdit=x||null;var p=x||prefill||{};$('fx-err').textContent='';
+    $('fx-title').textContent=x?'Editar factura '+x.number:'Nueva factura';
+    var c=p.client||{};$('fx-cname').value=c.name||'';$('fx-cemail').value=c.email||'';$('fx-cphone').value=c.phone||'';$('fx-caddr').value=c.address||'';
+    var today=new Date().toISOString().slice(0,10);$('fx-date').value=p.date||today;$('fx-due').value=p.dueDate||'';
+    $('fx-disc').value=p.discount||'';$('fx-tax').checked=p.taxable!==false;$('fx-notes').value=p.notes||'';$('fx-req').value=p.requestId||'';
+    $('fx-method').innerHTML=invMethods.map(function(m){return '<option value="'+esc(m)+'"'+(m===(p.method||'')?' selected':'')+'>'+(m?esc(m.charAt(0).toUpperCase()+m.slice(1)):'—')+'</option>'}).join('');
+    $('fx-status').value=p.status||'borrador';
+    $('fx-lines').innerHTML=(p.items&&p.items.length?p.items:[{qty:1}]).map(lineRow).join('');
+    $('fx-tourpick').innerHTML='<option value="">＋ Agregar un tour…</option>'+(tours.length?tours:[]).map(function(t){return '<option value="'+esc(t.pk)+'">'+esc(t.name)+(t.price!=null?' · $'+t.price:'')+'</option>'}).join('');
+    if(!tours.length)loadTours();
+    var names={};items.forEach(function(it){if(it.name)names[it.name]=it});$('fx-clients').innerHTML=Object.keys(names).map(function(n){return '<option value="'+esc(n)+'">'}).join('');
+    ivCalc();$('fx-modal').classList.remove('hidden');
+  }
+  $('fx-cname').addEventListener('change',function(){var m=items.filter(function(it){return it.name===$('fx-cname').value})[0];if(m){if(!$('fx-cemail').value)$('fx-cemail').value=m.email||'';if(!$('fx-cphone').value)$('fx-cphone').value=m.phone||''}});
+  $('fx-modal').addEventListener('input',function(e){if(e.target.closest('#fx-form'))ivCalc()});
+  $('fx-modal').addEventListener('change',function(e){if(e.target.closest('#fx-form'))ivCalc()});
+  $('fx-addline').addEventListener('click',function(){$('fx-lines').insertAdjacentHTML('beforeend',lineRow({qty:1}));ivCalc()});
+  $('fx-lines').addEventListener('click',function(e){var b=e.target.closest('[data-ldel]');if(!b)return;if($('fx-lines').children.length>1)b.closest('.ivl').remove();ivCalc()});
+  $('fx-tourpick').addEventListener('change',function(){var t=tours.filter(function(x){return x.pk===this.value},this)[0];this.value='';if(!t)return;
+    var empty=[].filter.call($('fx-lines').querySelectorAll('.ivl'),function(r){return !r.querySelector('[data-l=desc]').value})[0];
+    var html=lineRow({desc:t.name,qty:1,price:t.price!=null?t.price:''});if(empty)empty.outerHTML=html;else $('fx-lines').insertAdjacentHTML('beforeend',html);ivCalc()});
+  $('fx-close').addEventListener('click',function(){$('fx-modal').classList.add('hidden')});
+  $('fx-modal').addEventListener('click',function(e){if(e.target===$('fx-modal'))$('fx-modal').classList.add('hidden')});
+  $('fx-form').addEventListener('submit',function(e){
+    e.preventDefault();$('fx-err').textContent='';var d=ivData();d.items=d.items.filter(function(i){return i.desc||i.price});
+    var b=$('fx-save');b.disabled=true;
+    (ivEdit?invPost({action:'update',id:ivEdit.id,invoice:d},'Factura guardada'):invPost({action:'create',invoice:d},'Factura creada'))
+      .then(function(r){$('fx-modal').classList.add('hidden');if(!ivEdit&&r.item&&r.item.link)window.open(r.item.link,'_blank')})
+      .catch(function(er){$('fx-err').textContent=er.message}).finally(function(){b.disabled=false});
+  });
+  $('fx-new').addEventListener('click',function(){if(!invSet)loadInvoices();openInvEditor(null)});
+
+  function fillInvSettings(){if(!invSet)return;var s=invSet;$('is-name').value=s.businessName||'';$('is-addr').value=s.address||'';$('is-phone').value=s.phone||'';$('is-email').value=s.email||'';$('is-tax').value=s.taxId||'';$('is-prefix').value=s.prefix||'';$('is-ivu').value=s.ivuRate;$('is-auto').checked=!!s.autoCreate;$('is-foot').value=s.footer||''}
+  $('is-form').addEventListener('submit',function(e){e.preventDefault();
+    invPost({action:'settings',settings:{businessName:$('is-name').value,address:$('is-addr').value,phone:$('is-phone').value,email:$('is-email').value,taxId:$('is-tax').value,prefix:$('is-prefix').value,ivuRate:$('is-ivu').value,autoCreate:$('is-auto').checked,footer:$('is-foot').value}},'Ajustes de factura guardados')
+      .then(function(d){invSet=d.settings}).catch(function(er){toast(er.message)})});
+
+  /* Desde una reserva */
+  $('list').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-invoice]');if(!b)return;var it=items.filter(function(x){return x.id===b.getAttribute('data-invoice')})[0];if(!it)return;
+    if(!(it.amount>0)){if(!invSet)api('/api/admin/invoices').then(function(d){invSet=d.settings;invMethods=d.methods;invs=d.items;openInvEditor(null,{client:{name:it.name,email:it.email,phone:it.phone},requestId:it.id,items:[{desc:it.tour+' · '+it.date+' · '+it.guests+' persona(s)',qty:it.guests||1,price:''}]})});
+      else openInvEditor(null,{client:{name:it.name,email:it.email,phone:it.phone},requestId:it.id,items:[{desc:it.tour+' · '+it.date+' · '+it.guests+' persona(s)',qty:it.guests||1,price:''}]});return}
+    b.disabled=true;api('/api/admin/invoices',{action:'fromRequest',requestId:it.id}).then(function(d){toast(d.existed?'Esta reserva ya tenía factura '+d.item.number:'Factura '+d.item.number+' creada');window.open(d.item.link,'_blank');load()}).catch(function(er){toast(er.message)}).finally(function(){b.disabled=false});
+  });
 
   load();
 })();

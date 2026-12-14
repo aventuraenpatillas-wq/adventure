@@ -2,181 +2,361 @@
  {
   "pk": "261740",
   "name": "Kayak y SUP en vida silvestre",
+  "description": "Kayak o paddleboard por la costa de Patillas, con paradas para ver la fauna.",
+  "duration": "2 h",
   "price": 55,
-  "duration": "2 h"
+  "priceNote": "+ IVU 11.5%",
+  "category": "Agua",
+  "image": "img/cc58d81b.jpg",
+  "aiImage": false,
+  "order": 1
  },
  {
   "pk": "261744",
   "name": "Snorkel en kayak",
+  "description": "Kayak y snorkel en el arrecife de coral. Equipo y chaleco incluidos.",
+  "duration": "2 h",
   "price": 75,
-  "duration": "2 h"
+  "priceNote": "+ IVU 11.5%",
+  "category": "Agua",
+  "image": "img/c2a929c8.jpg",
+  "aiImage": false,
+  "order": 2
  },
  {
   "pk": "261847",
   "name": "Jet ski",
+  "description": "Velocidad por la bahía con instrucción y equipo de seguridad.",
+  "duration": "30 min",
   "price": 130,
-  "duration": "30 min"
+  "priceNote": "+ IVU 11.5%",
+  "category": "Agua",
+  "image": "img/edbebbfc.jpg",
+  "aiImage": false,
+  "order": 3
  },
  {
   "pk": "261733",
   "name": "Dinghy privado",
+  "description": "Bote privado para dos personas, con paradas por la costa.",
+  "duration": "30 min",
   "price": 165,
-  "duration": "30 min"
+  "priceNote": "+ IVU 11.5%",
+  "category": "Agua",
+  "image": "img/59635d3d.jpg",
+  "aiImage": false,
+  "order": 4
  },
  {
   "pk": "261720",
   "name": "El Yunque",
+  "description": "Bosque lluvioso, río y cascadas con guía.",
+  "duration": "Día completo",
   "price": 125,
-  "duration": "Día completo"
+  "priceNote": "+ IVU 11.5%",
+  "category": "Tierra",
+  "image": "img/66587a5c.jpg",
+  "aiImage": false,
+  "order": 5
  },
  {
   "pk": "261728",
   "name": "Tinglar Hike",
+  "description": "Senderismo y snorkel en piscina natural, por playas, bosques y manglares.",
+  "duration": "4 h",
   "price": 75,
-  "duration": "4 h"
+  "priceNote": "+ IVU 11.5%",
+  "category": "Tierra",
+  "image": "img/1094a598.jpg",
+  "aiImage": false,
+  "order": 6
  },
  {
   "pk": "261731",
   "name": "Senderismo en Patillas",
+  "description": "Ríos, cascadas y chorreras naturales en la montaña de Patillas. Precio a consultar.",
+  "duration": "4 h",
   "price": null,
-  "duration": "4 h"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/00.jpg",
+  "aiImage": true,
+  "order": 7
  },
  {
   "pk": "261844",
   "name": "Paddleboard guiado",
+  "description": "Reserva natural y bahía de Patillas, con chapuzón en las piscinas naturales del arrecife. Precio a consultar.",
+  "duration": "2 h",
   "price": null,
-  "duration": "2 h"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/01.jpg",
+  "aiImage": true,
+  "order": 8
  },
  {
   "pk": "261835",
   "name": "Paddle de día, atardecer o noche",
+  "description": "Escoge tu horario: sol, atardecer o noche en la bahía. Precio a consultar.",
+  "duration": "2 h",
   "price": null,
-  "duration": "2 h"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/02.jpg",
+  "aiImage": true,
+  "order": 9
  },
  {
   "pk": "382736",
   "name": "Kayak al mediodía",
+  "description": "Manglares, reserva de veleros y balneario, sin olas ni corrientes. De 12:00 a 2:00 p.m. Precio a consultar.",
+  "duration": "2 h",
   "price": null,
-  "duration": "2 h"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/03.jpg",
+  "aiImage": true,
+  "order": 10
  },
  {
   "pk": "382000",
   "name": "Vida marina al amanecer",
+  "description": "Kayak o paddleboard temprano, cuando se ven más especies. Salidas a las 6:00 u 8:00 a.m. Precio a consultar.",
+  "duration": "1 a 2 h",
   "price": null,
-  "duration": "1 a 2 h"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/04.jpg",
+  "aiImage": true,
+  "order": 11
  },
  {
   "pk": "382732",
   "name": "Kayak al atardecer",
+  "description": "Atardecer en la bahía y chapuzón en la piscina natural. De 4:00 a 6:00 p.m. Precio a consultar.",
+  "duration": "2 h",
   "price": null,
-  "duration": "2 h"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/05.jpg",
+  "aiImage": true,
+  "order": 12
  },
  {
   "pk": "382738",
   "name": "Kayak nocturno",
+  "description": "Vida marina de noche desde el kayak y fogata con malvaviscos al final.",
+  "duration": "2 h",
   "price": 85,
-  "duration": "2 h"
+  "priceNote": "+ IVU 11.5%",
+  "category": "",
+  "image": "img/tours/06.jpg",
+  "aiImage": true,
+  "order": 13
  },
  {
   "pk": "261747",
   "name": "Chinchorreo en kayak",
+  "description": "Recorrido por la bahía con paradas para comer y beber. De 3:00 a 5:00 p.m. Precio a consultar.",
+  "duration": "2 h",
   "price": null,
-  "duration": "2 h"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/07.jpg",
+  "aiImage": true,
+  "order": 14
  },
  {
   "pk": "261736",
   "name": "Four-track por la reserva natural",
+  "description": "Senderos de la reserva en ATV con guía. Pasajero adicional: $30. Precio a consultar.",
+  "duration": "1 h",
   "price": null,
-  "duration": "1 h"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/08.jpg",
+  "aiImage": true,
+  "order": 15
  },
  {
   "pk": "383022",
   "name": "Camping en Patillas",
+  "description": "Caseta, colchones, fogata y desayuno incluidos. Desde las 5:00 p.m., para mayores de 12 años. Precio a consultar.",
+  "duration": "1 noche",
   "price": null,
-  "duration": "1 noche"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/09.jpg",
+  "aiImage": true,
+  "order": 16
  },
  {
   "pk": "261634",
   "name": "Culebra: snorkel y camping",
+  "description": "Snorkel con tortugas y Playa Flamenco. $175 de lunes a jueves, $200 de viernes a domingo; con camping, $250.",
+  "duration": "12 h",
   "price": 175,
-  "duration": "12 h"
+  "priceNote": "+ IVU 11.5%",
+  "category": "",
+  "image": "img/tours/10.jpg",
+  "aiImage": true,
+  "order": 17
  },
  {
   "pk": "261706",
   "name": "Vieques: bahía bioluminiscente y camping",
+  "description": "Kayak en la bahía bioluminiscente, transporte por mar y tierra, y camping de 2 días. Precio a consultar.",
+  "duration": "2 días",
   "price": null,
-  "duration": "2 días"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/11.jpg",
+  "aiImage": true,
+  "order": 18
  },
  {
   "pk": "383040",
   "name": "Aventura en el oeste de Puerto Rico",
+  "description": "Faro de Cabo Rojo, Puente de Piedra, Playa Sucia y Boquerón, con transporte. Mínimo 5 personas. Precio a consultar.",
+  "duration": "8 h",
   "price": null,
-  "duration": "8 h"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/12.jpg",
+  "aiImage": true,
+  "order": 19
  },
  {
   "pk": "383051",
   "name": "Bosque de Pterocarpus",
+  "description": "Caminata por la reserva hasta el bosque de Pterocarpus y chapuzón en piscina natural. Desde 12 años. Precio a consultar.",
+  "duration": "4 h",
   "price": null,
-  "duration": "4 h"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/13.jpg",
+  "aiImage": true,
+  "order": 20
  },
  {
   "pk": "382755",
   "name": "Infinity Pool y caminata",
+  "description": "Caminata de aventura hasta una piscina natural infinita y comida típica en la ruta panorámica.",
+  "duration": "",
   "price": 100,
-  "duration": ""
+  "priceNote": "+ IVU 11.5%",
+  "category": "",
+  "image": "img/tours/14.jpg",
+  "aiImage": true,
+  "order": 21
  },
  {
   "pk": "382745",
   "name": "Bicicleta para 5",
+  "description": "Paseo en grupo por el malecón del balneario de Patillas. Ideal para niños.",
+  "duration": "",
   "price": 5,
-  "duration": ""
+  "priceNote": "+ IVU 11.5%",
+  "category": "",
+  "image": "img/tours/15.jpg",
+  "aiImage": true,
+  "order": 22
  },
  {
   "pk": "382753",
   "name": "Pesca en kayak o bote",
+  "description": "Pesca en la bahía con equipo, chaleco y guía. Precio a consultar.",
+  "duration": "1 h",
   "price": null,
-  "duration": "1 h"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/16.jpg",
+  "aiImage": true,
+  "order": 23
  },
  {
   "pk": "382775",
   "name": "Bote de pedal",
+  "description": "Bote con techo para 2 personas en la bahía sin olas.",
+  "duration": "30 min",
   "price": 35,
-  "duration": "30 min"
+  "priceNote": "por bote + IVU",
+  "category": "",
+  "image": "img/tours/17.jpg",
+  "aiImage": true,
+  "order": 24
  },
  {
   "pk": "382777",
   "name": "Trampolín acuático",
+  "description": "Para niños de 5 a 10 años. Mínimo 10 niños por reserva.",
+  "duration": "",
   "price": 10,
-  "duration": ""
+  "priceNote": "por niño + IVU",
+  "category": "",
+  "image": "img/tours/18.jpg",
+  "aiImage": true,
+  "order": 25
  },
  {
   "pk": "383020",
   "name": "Ríos y lago de Patillas",
+  "description": "Lago, ríos, caminata por la montaña y comida típica. Transporte incluido. Precio a consultar.",
+  "duration": "5 h",
   "price": null,
-  "duration": "5 h"
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/19.jpg",
+  "aiImage": true,
+  "order": 26
  },
  {
   "pk": "383009",
   "name": "Experiencia cultural",
+  "description": "Fincas, comida, música, baile y bebidas típicas con gente de aquí. Precio a consultar.",
+  "duration": "",
   "price": null,
-  "duration": ""
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/20.jpg",
+  "aiImage": true,
+  "order": 27
  },
  {
   "pk": "383041",
   "name": "Viejo San Juan",
+  "description": "Calles de adoquines, murallas, castillos, plazas y lugares para comer. Precio a consultar.",
+  "duration": "",
   "price": null,
-  "duration": ""
+  "priceNote": "",
+  "category": "",
+  "image": "img/tours/21.jpg",
+  "aiImage": true,
+  "order": 28
  },
  {
   "pk": "383050",
   "name": "Chinchorreo por Puerto Rico",
+  "description": "Rutas por costa y montaña para grupos de 2 a 10. El precio varía según el destino.",
+  "duration": "",
   "price": 50,
-  "duration": ""
+  "priceNote": "+ IVU 11.5%",
+  "category": "",
+  "image": "img/tours/22.jpg",
+  "aiImage": true,
+  "order": 29
  },
  {
   "pk": "386722",
   "name": "Aventura 2",
+  "description": "Senderismo con punto de encuentro en Patillas.",
+  "duration": "",
   "price": 56,
-  "duration": ""
+  "priceNote": "+ IVU 11.5%",
+  "category": "",
+  "image": "img/tours/23.jpg",
+  "aiImage": true,
+  "order": 30
  }
 ]

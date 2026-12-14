@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /mi-reserva.html
+Disallow: /factura.html
 Disallow: /api/
 
 Sitemap: https://www.adventureandwatersports.com/sitemap.xml

@@ -6,6 +6,7 @@ const handlers = {
   crm: require('../../lib/admin/crm'),
   health: require('../../lib/admin/health'),
   inventory: require('../../lib/admin/inventory'),
+  invoices: require('../../lib/admin/invoices'),
   login: require('../../lib/admin/login'),
   logout: require('../../lib/admin/logout'),
   outbox: require('../../lib/admin/outbox'),

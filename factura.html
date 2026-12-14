@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Factura | Adventure and Water Sports</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0B2530;--ink:#0F172A;--mut:#5B7079;--line:#E3EAED;--soft:#F4F8F9;--yel:#F7B733;--grn:#145A34}
+  *{box-sizing:border-box}
+  body{margin:0;background:#E9EFF1;font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .bar{max-width:860px;margin:22px auto 12px;padding:0 16px;display:flex;justify-content:flex-end;gap:10px}
+  .bar button,.bar a{border:0;border-radius:999px;padding:11px 18px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+  .print{background:var(--grn);color:var(--yel)}
+  .wa{background:#FFFFFF;color:var(--navy);border:1px solid #C9D6DB!important}
+  .sheet{max-width:860px;margin:0 auto 40px;background:#FFFFFF;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(11,37,48,.12)}
+  .head{background:var(--navy);color:#FFFFFF;padding:28px 36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .head img{height:86px;width:auto;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+  .head .ttl{text-align:right}
+  .head h1{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;margin:0;letter-spacing:-.01em;color:var(--yel)}
+  .head .num{font-size:15px;color:#CFE3E6;margin-top:4px}
+  .stamp{display:inline-block;margin-top:10px;border-radius:999px;padding:5px 14px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .stamp.pagada{background:var(--grn);color:var(--yel)}.stamp.enviada,.stamp.borrador{background:#FFF6DD;color:#8A6100}.stamp.anulada{background:#FDE7E7;color:#A2262B}
+  .body{padding:30px 36px}
+  .parties{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:26px}
+  .parties h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+  .parties p{margin:0;font-size:14px;line-height:1.55}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:10px 12px;background:var(--soft);border-bottom:2px solid var(--line)}
+  th.r,td.r{text-align:right}
+  tbody td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tot{display:flex;justify-content:flex-end;margin-top:18px}
+  .tot dl{display:grid;grid-template-columns:auto auto;gap:8px 30px;min-width:280px;margin:0;font-size:14px}
+  .tot dt{color:var(--mut)}.tot dd{margin:0;text-align:right;font-weight:600}
+  .tot .grand{font-size:20px;font-weight:800;color:var(--navy);border-top:2px solid var(--navy);padding-top:10px}
+  .notes{margin-top:26px;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14px;white-space:pre-line}
+  .foot{padding:18px 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+  .msg{max-width:520px;margin:80px auto;background:#FFFFFF;border-radius:18px;padding:30px;text-align:center}
+  .hidden{display:none!important}
+  @media (max-width:640px){.parties{grid-template-columns:1fr}.head,.body,.foot{padding-left:20px;padding-right:20px}.head .ttl{text-align:left}.head img{height:64px}}
+  @media print{body{background:#FFFFFF}.bar{display:none}.sheet{box-shadow:none;border-radius:0;margin:0;max-width:none}.head{-webkit-print-color-adjust:exact;print-color-adjust:exact}.stamp,thead th,.notes{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="bar hidden" id="bar"><a class="wa" id="wa" target="_blank" rel="noopener" href="#">WhatsApp</a><button class="print" type="button" onclick="window.print()">🖨 Imprimir o guardar PDF</button></div>
+<main class="sheet hidden" id="sheet">
+  <div class="head"><img src="/img/logo-sm.webp" alt="Adventure and Water Sports"><div class="ttl"><h1>Factura</h1><div class="num" id="num"></div><span class="stamp" id="stamp"></span></div></div>
+  <div class="body">
+    <div class="parties">
+      <div><h3>De</h3><p id="from"></p></div>
+      <div><h3>Para</h3><p id="to"></p></div>
+      <div><h3>Detalles</h3><p id="meta"></p></div>
+    </div>
+    <table><thead><tr><th>Descripción</th><th class="r">Cant.</th><th class="r">Precio</th><th class="r">Importe</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="tot"><dl id="tot"></dl></div>
+    <div class="notes hidden" id="notes"></div>
+  </div>
+  <div class="foot"><span id="thanks"></span><span>adventureandwatersports.com</span></div>
+</main>
+<div class="msg hidden" id="err"><h2>No pudimos abrir esta factura</h2><p>El enlace no es válido. Escríbenos por WhatsApp al 787-710-4297 y te la enviamos de nuevo.</p></div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var q=new URLSearchParams(location.search);
+  function money(n){return '$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function fdate(d){if(!d)return '';var x=new Date(d+'T12:00:00');return x.toLocaleDateString('es-PR',{day:'numeric',month:'long',year:'numeric'})}
+  function lines(el,arr){el.textContent='';arr.filter(Boolean).forEach(function(t,i){if(i)el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(t))})}
+  function strong(el,first,rest){el.textContent='';var b=document.createElement('strong');b.textContent=first;el.appendChild(b);rest.filter(Boolean).forEach(function(t){el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(t))})}
+  fetch('/api/public/invoice?i='+encodeURIComponent(q.get('i')||'')+'&t='+encodeURIComponent(q.get('t')||'')).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})}).then(function(d){
+    var x=d.invoice,b=d.business;
+    document.title='Factura '+x.number+' | '+b.name;
+    $('num').textContent=x.number;
+    var st={pagada:'Pagada',enviada:'Pendiente de pago',borrador:'Pendiente de pago',anulada:'Anulada'}[x.status]||x.status;
+    $('stamp').textContent=st;$('stamp').className='stamp '+x.status;
+    strong($('from'),b.name,[b.address,b.phone?'Tel. '+b.phone:'',b.email,b.taxId?'Reg. comerciante: '+b.taxId:'']);
+    strong($('to'),x.client.name||'',[x.client.address,x.client.email,x.client.phone]);
+    lines($('meta'),['Fecha: '+fdate(x.date),x.dueDate?'Vence: '+fdate(x.dueDate):'',x.status==='pagada'&&x.paidAt?'Pagada: '+new Date(x.paidAt).toLocaleDateString('es-PR',{day:'numeric',month:'long',year:'numeric'}):'',x.method?'Método: '+x.method.charAt(0).toUpperCase()+x.method.slice(1):'']);
+    var tb=$('rows');x.items.forEach(function(it){var tr=document.createElement('tr');[[it.desc,''],[String(it.qty),'r'],[money(it.price),'r'],[money(it.qty*it.price),'r']].forEach(function(c){var td=document.createElement('td');td.textContent=c[0];if(c[1])td.className=c[1];tr.appendChild(td)});tb.appendChild(tr)});
+    var t=$('tot');function row(k,v,cls){var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;if(cls){dt.className=cls;dd.className=cls}t.appendChild(dt);t.appendChild(dd)}
+    row('Subtotal',money(x.subtotal));if(x.discount>0)row('Descuento','−'+money(x.discount));if(x.taxable)row('IVU ('+x.ivuRate+'%)',money(x.ivu));row('Total',money(x.total),'grand');
+    if(x.notes){$('notes').textContent=x.notes;$('notes').classList.remove('hidden')}
+    $('thanks').textContent=b.footer||'';
+    $('wa').href='https://wa.me/17877104297?text='+encodeURIComponent('Hola, tengo una pregunta sobre la factura '+x.number+'.');
+    $('sheet').classList.remove('hidden');$('bar').classList.remove('hidden');
+  }).catch(function(){$('err').classList.remove('hidden')});
+})();
+</script>
+</body>
+</html>

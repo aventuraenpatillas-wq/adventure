@@ -528,24 +528,37 @@ function cerrarMenu(){document.getElementById('menuMovil').hidden=true;}
 
 <script>
 (function(){
+  function el(tag,css,txt){var e=document.createElement(tag);if(css)e.style.cssText=css;if(txt!=null)e.textContent=txt;return e}
   fetch('/api/public/tours').then(function(r){return r.ok?r.json():null}).then(function(d){
     if(!d||!d.overrides)return;
-    document.querySelectorAll('article[data-x]').length;
     document.querySelectorAll('[data-fh]').forEach(function(a){
       var pk=a.getAttribute('data-fh'),o=d.overrides[pk];
-      if(!o)return;
-      var art=a.closest('article');if(!art)return;
+      var art=a.closest('article');if(!art||!o)return;
       if(o.hidden){art.style.display='none';return}
-      if(o.name){
-        var h=art.querySelector('h3');if(h)h.textContent=o.name;
-        var b=art.querySelector('[data-direct]');if(b)b.setAttribute('data-direct',o.name);
-        var im=art.querySelector('img');if(im)im.setAttribute('alt',o.name+' en Puerto Rico');
+      if(o.order)art.style.order=o.order;
+      var h=art.querySelector('h3'),btn=art.querySelector('[data-direct]'),im=art.querySelector('img'),box=im&&im.parentNode;
+      if(o.name){if(h)h.textContent=o.name;if(btn)btn.setAttribute('data-direct',o.name);if(im)im.setAttribute('alt',o.name+' en Puerto Rico')}
+      if(o.description!=null&&o.description!==''){var p=h&&h.nextElementSibling;if(p&&p.tagName==='P')p.textContent=o.description}
+      if(o.duration){var du=art.querySelector('.tdur');if(du){var sv=du.querySelector('svg');du.textContent='';if(sv)du.appendChild(sv);du.appendChild(document.createTextNode(o.duration))}}
+      if(o.photo&&im){im.src=o.photo;im.removeAttribute('srcset');if(box)[].forEach.call(box.children,function(c){if(/generada con IA/.test(c.textContent))c.remove()})}
+      if(box&&o.category!=null){
+        var tag=[].filter.call(box.querySelectorAll('span'),function(s){return s.style.top==='14px'})[0];
+        if(o.category===''){if(tag)tag.remove()}
+        else if(tag){tag.firstChild.textContent=o.category}
+        else{var w=el('span','position:absolute;top:14px;left:14px');w.appendChild(el('span','background:#DDF3F2;color:#0A5A5E;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase',o.category));box.appendChild(w)}
       }
-      if(o.price!=null){
-        art.querySelectorAll('span').forEach(function(sp){
-          if(/^\$\d+$/.test(sp.textContent.trim()))sp.textContent='$'+o.price;
-        });
+      if(box&&o.price!==undefined){
+        var badge=[].filter.call(box.querySelectorAll('span'),function(s){return /desde/.test(s.textContent)&&s.style.position==='absolute'})[0];
+        if(o.price===null){if(badge)badge.remove()}
+        else{
+          if(!badge){badge=el('span','position:absolute;bottom:14px;right:14px;background:#0B2530;color:#FFFFFF;border-radius:14px;padding:8px 14px;font-weight:700;font-size:13px;line-height:1.1;text-align:right');box.appendChild(badge);
+            var lab=[].filter.call(box.children,function(c){return /generada con IA/.test(c.textContent)})[0];if(lab)badge.style.bottom='44px'}
+          badge.textContent='';badge.appendChild(document.createTextNode('desde'));badge.appendChild(el('br'));
+          badge.appendChild(el('span',"font-family:'Bricolage Grotesque',sans-serif;font-size:22px;color:#F7B733",'$'+o.price));badge.appendChild(el('br'));
+          badge.appendChild(el('span','font-size:11px;font-weight:600;color:#E3EEEF',o.priceNote||'+ IVU 11.5%'));
+        }
       }
+      if(o.featured&&box&&!box.querySelector('[data-feat]')){var f=el('span','position:absolute;top:14px;right:14px;background:#F7B733;color:#0B2530;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800','★ Destacado');f.setAttribute('data-feat','');box.appendChild(f)}
     });
   }).catch(function(){});
 })();

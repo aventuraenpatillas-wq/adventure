@@ -1,6 +1,9 @@
 // Un solo punto de entrada para todo el panel (el plan Hobby de Vercel permite 12 funciones).
 const handlers = {
   ai: require('../../lib/admin/ai'),
+  affiliates: require('../../lib/admin/affiliates'),
+  coupons: require('../../lib/admin/coupons'),
+  expenses: require('../../lib/admin/expenses'),
   cancelday: require('../../lib/admin/cancelday'),
   staff: require('../../lib/admin/staff'),
   weather: require('../../lib/admin/weather'),

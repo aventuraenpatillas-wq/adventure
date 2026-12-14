@@ -38,6 +38,17 @@ module.exports = async (req, res) => {
   if (!sameOrigin(req)) return res.status(403).json({ error: 'Origen no permitido' });
   const b = req.body || {};
 
+  // Revisar un cupón o tarjeta de regalo antes de reservar (no lo usa todavía)
+  if (b.action === 'coupon') {
+    if (await limited(req, 'coupon', 20, 600)) return res.status(429).json({ error: 'Demasiados intentos. Espera unos minutos.' });
+    const coupons = require('../../lib/coupons');
+    const { c } = await coupons.find(b.code);
+    if (!c) return res.status(404).json({ error: 'Ese código no existe.' });
+    const err = coupons.check(c, new Date().toISOString().slice(0, 10));
+    if (err) return res.status(400).json({ error: err });
+    return res.status(200).json({ ok: true, label: coupons.label(c), type: c.type });
+  }
+
   // Buscar con código + correo (los dos deben coincidir)
   if (b.action === 'lookup') {
     if (await limited(req, 'lookup', 10, 600)) return res.status(429).json({ error: 'Demasiados intentos. Espera unos minutos o escríbenos por WhatsApp.' });

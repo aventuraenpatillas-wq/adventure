@@ -15,7 +15,7 @@ module.exports = async (req, res) => {
   const ok = !!secret && safeEqual(auth, 'Bearer ' + secret);
   if (!ok) return res.status(401).json({ error: 'No autorizado' });
 
-  const plan = { [prDate(1)]: 'recordatorio', [prDate(0)]: 'dia_del_tour', [prDate(-1)]: 'gracias' };
+  const plan = { [prDate(1)]: 'recordatorio', [prDate(0)]: 'dia_del_tour', [prDate(-1)]: 'gracias', [prDate(2)]: 'saldo' };
   const done = [];
   let cursor;
   do {
@@ -26,10 +26,12 @@ module.exports = async (req, res) => {
       const item = JSON.parse(await new Response(r.stream).text());
       const flow = plan[item.date];
       if (!flow || item.status !== 'aprobada' || !item.email) continue;
+      const saldo = item.total ? Math.round((item.total - (item.amount || 0)) * 100) / 100 : 0;
+      if (flow === 'saldo' && !(saldo > 0)) continue;
       item.sent = item.sent || {};
       if (item.sent[flow]) continue; // nunca dos veces el mismo correo
       try {
-        const msg = await runFlow(flow, item);
+        const msg = await runFlow(flow, item, flow === 'saldo' ? { vars: { saldo: '$' + saldo.toFixed(2) } } : undefined);
         if (msg) {
           item.sent[flow] = msg.createdAt;
           await put(b.pathname, JSON.stringify(item), { access: 'private', contentType: 'application/json', allowOverwrite: true });

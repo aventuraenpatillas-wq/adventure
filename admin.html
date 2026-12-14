@@ -347,6 +347,9 @@
     body.printing-day .panel,body.printing-day .stat{box-shadow:none;break-inside:avoid}
     body.printing-day .gsel{border:0;appearance:none;padding:0}
   }
+  .gx-form{display:grid;grid-template-columns:150px 150px 120px 1fr auto;gap:8px;margin-bottom:12px}
+  .mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.03em}
+  @media (max-width:800px){.gx-form{grid-template-columns:1fr 1fr}}
   .modal{position:fixed;inset:0;z-index:50;background:rgba(11,13,16,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
   .modal-card{background:#FFFFFF;border-radius:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3)}
   .modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
@@ -1592,7 +1595,7 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
   });
 
   A.api=api;A.$=$;A.esc=esc;A.cap=cap;A.money=money;A.toast=toast;A.todayKey=todayKey;A.plusDays=plusDays;A.setView=setView;A.csvCell=csvCell;A.load=load;A.render=render;
-  A.items=function(){return items};A.tours=function(){return tours};A.loadTours=loadTours;A.openBk=openBk;A.m2=m2;
+  A.items=function(){return items};A.tours=function(){return tours};A.loadTours=loadTours;A.openBk=openBk;A.m2=m2;A.vbarChart=vbarChart;A.areaChart=areaChart;A.lastMonths=lastMonths;A.monthKey=monthKey;A.MES=MES;A.donutSvg=donutSvg;A.invoices=function(){return invs};
   A.addNav=function(view,label,icon,before){var nav=$('nav');if(nav.querySelector('[data-view="'+view+'"]'))return;var b=document.createElement('button');b.type='button';b.setAttribute('data-view',view);
     b.innerHTML='<svg viewBox="0 0 24 24">'+icon+'</svg>'+esc(label)+'<span class="cnt hidden" id="nav-'+view+'-cnt">0</span>';var ref=before?nav.querySelector('[data-view="'+before+'"]'):null;nav.insertBefore(b,ref||nav.querySelector('a'))};
   A.addSection=function(html){var d=document.createElement('div');d.innerHTML=html;var page=document.querySelector('.page');while(d.firstChild)page.appendChild(d.firstChild)};
@@ -1603,5 +1606,6 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
 })();
 </script>
 <script src="/admin/ops.js"></script>
+<script src="/admin/money.js"></script>
 </body>
 </html>

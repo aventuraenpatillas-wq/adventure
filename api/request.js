@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const { put, list, get } = require('@vercel/blob');
 const { readJson } = require('../lib/store');
 const catalog = require('../data/tours-catalog.json');
+const coupons = require('../lib/coupons');
 const { limited } = require('../lib/ratelimit');
 const { runFlow } = require('../lib/mail');
 const { tokenFor, code } = require('../lib/clientlink');
@@ -59,8 +60,25 @@ module.exports = async (req, res) => {
     }
   }
 
+  // Cupón o tarjeta de regalo (opcional)
+  let coupon = null;
+  if (b.coupon) {
+    const u = await coupons.useCode(b.coupon, new Date().toISOString().slice(0, 10));
+    if (u.error) return res.status(400).json({ error: u.error });
+    coupon = u.coupon;
+  }
+  // Afiliado (enlace ?ref=CODIGO)
+  let affiliate = '';
+  if (b.ref) {
+    const code = String(b.ref).trim().toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20);
+    const aff = (await readJson('config/affiliates.json', [])).find((a) => a.code === code && a.active);
+    if (aff) affiliate = aff.id;
+  }
+
   const id = Date.now().toString(36) + crypto.randomBytes(4).toString('hex');
   const item = { id, createdAt: new Date().toISOString(), status: 'pendiente', ...r };
+  if (coupon) item.coupon = coupon;
+  if (affiliate) item.affiliate = affiliate;
   await put(`requests/${id}.json`, JSON.stringify(item), {
     access: 'private',
     contentType: 'application/json',

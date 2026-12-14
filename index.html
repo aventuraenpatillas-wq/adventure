@@ -175,7 +175,8 @@ a{color:#0B6E73}a:hover{color:#074C50}
 .tbtns{display:flex;flex-direction:column;gap:8px;width:100%}
 .tbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:0 16px;border-radius:999px;font:700 14px/1.2 Inter,system-ui,sans-serif;text-align:center;text-decoration:none;border:0;cursor:pointer;box-sizing:border-box;transition:transform .15s ease,box-shadow .15s ease}
 .tbtn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(11,37,48,.14)}
-.tbtn-fh{background:linear-gradient(135deg,#F7B733 0%,#C7C443 50%,#4CAF6A 100%);color:#0B2530}
+.tbtn-fh{background:#145A34;color:#F7B733}
+.tbtn-fh:hover{background:#0F4A2A}
 .tbtn-dir{background:#0B2530;color:#F7B733}
 .tfoot{display:flex;flex-direction:column;gap:10px;padding-top:12px}
 .tfoot .tdur{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#4A6570}
@@ -222,6 +223,7 @@ a{color:#0B6E73}a:hover{color:#074C50}
 .foot{flex-direction:column;text-align:center;align-items:center !important}
 .foot-wrap{padding-bottom:110px !important}
 .bbar{display:grid !important}
+.wa-float{display:none !important}
 .stories{display:flex !important}
 .hero-in{padding-bottom:28px !important}
 .stories{padding-top:18px !important}
@@ -258,7 +260,7 @@ a{color:#0B6E73}a:hover{color:#074C50}
 <a href="#alquileres" style="color: #FFFFFF; text-decoration: none">Alquileres</a>
 <a href="#grupos" style="color: #FFFFFF; text-decoration: none">Grupos</a>
 <a href="#" data-lang-toggle onclick="return toggleLang()" style="color: #FFFFFF; text-decoration: none; border: 1px solid rgba(255,255,255,0.6); border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer">English</a>
-<a href="#tours" style="background: linear-gradient(135deg, #F7B733 0%, #C7C443 50%, #4CAF6A 100%); color: #0B2530; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 14px 26px">Reservar</a>
+<a href="#tours" style="background: #145A34; color: #F7B733; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 14px 26px">Reservar</a>
 </nav>
 <nav id="menuMovil" hidden aria-label="Menú móvil" style="position: fixed; left: 12px; right: 12px; bottom: 96px; z-index: 60; background: #FFFFFF; border-radius: 20px; padding: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); display: flex; flex-direction: column">
 <img loading="lazy" decoding="async" src="img/logo-sm.webp" alt="" style="height: 72px; width: auto; align-self: center; margin: 8px 0 6px">
@@ -330,7 +332,7 @@ a{color:#0B6E73}a:hover{color:#074C50}
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F7B733">Isla municipio</span>
 <h3 style="margin: 0; font-family: 'Unbounded', 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase">Culebra</h3>
 <p style="margin: 0; color: #D6E4E6">Snorkel con tortugas y Playa Flamenco, una de las mejores playas del mundo.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px"><span style="font-size: 15px">12 h · desde <strong style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; color: #F7B733">$200</strong></span><a href="https://fareharbor.com/embeds/book/adventureandwatersports-patillas/items/261634/?full-items=yes" target="_blank" rel="noopener" style="background: linear-gradient(135deg, #F7B733 0%, #C7C443 50%, #4CAF6A 100%); color: #0B2530; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 14px 26px">Reservar</a></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px"><span style="font-size: 15px">12 h · desde <strong style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; color: #F7B733">$200</strong></span><a href="https://fareharbor.com/embeds/book/adventureandwatersports-patillas/items/261634/?full-items=yes" target="_blank" rel="noopener" style="background: #145A34; color: #F7B733; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 14px 26px">Reservar</a></div>
 </div></article>
 <article class="island" style="position: relative; flex: 1 1 420px; min-width: 0; height: 460px; border-radius: 28px; overflow: hidden">
 <img loading="lazy" decoding="async" src="img/13b901a1.jpg" alt="Vieques, Puerto Rico" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
@@ -338,7 +340,7 @@ a{color:#0B6E73}a:hover{color:#074C50}
 <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #F7B733">Bahía que brilla de noche</span>
 <h3 style="margin: 0; font-family: 'Unbounded', 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase">Vieques</h3>
 <p style="margin: 0; color: #D6E4E6">Playas de arena blanca y kayak en la Bahía Bioluminiscente.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px"><span style="font-size: 15px">12 h · desde <strong style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; color: #F7B733">$200</strong></span><a href="https://fareharbor.com/embeds/book/adventureandwatersports-patillas/items/261706/?full-items=yes" target="_blank" rel="noopener" style="background: linear-gradient(135deg, #F7B733 0%, #C7C443 50%, #4CAF6A 100%); color: #0B2530; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 14px 26px">Reservar</a></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px"><span style="font-size: 15px">12 h · desde <strong style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; color: #F7B733">$200</strong></span><a href="https://fareharbor.com/embeds/book/adventureandwatersports-patillas/items/261706/?full-items=yes" target="_blank" rel="noopener" style="background: #145A34; color: #F7B733; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 14px 26px">Reservar</a></div>
 </div></article>
 </div></div>
 </section>
@@ -461,7 +463,7 @@ function toggleMenu(e){e.preventDefault();var m=document.getElementById('menuMov
 function cerrarMenu(){document.getElementById('menuMovil').hidden=true;}
 </script>
 
-<a href="https://wa.me/17877104297?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20tours" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" style="position: fixed; right: 18px; bottom: 18px; z-index: 50; background: #25D366; color: #FFFFFF; border-radius: 999px; padding: 12px 18px; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 10px 28px rgba(11,37,48,0.25)">WhatsApp</a>
+<a href="https://wa.me/17877104297?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20tours" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" class="wa-float" style="position: fixed; right: 18px; bottom: 18px; z-index: 50; background: #25D366; color: #FFFFFF; border-radius: 999px; padding: 12px 18px; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 10px 28px rgba(11,37,48,0.25)">WhatsApp</a>
 <div id="direct-modal" role="dialog" aria-modal="true" aria-labelledby="direct-title" style="display: none; position: fixed; inset: 0; background: rgba(11,37,48,0.6); z-index: 100; align-items: center; justify-content: center; padding: 16px">
 <div style="background: #FFFFFF; border-radius: 20px; max-width: 520px; width: 100%; max-height: 92vh; overflow: auto; padding: 24px; box-shadow: 0 24px 60px rgba(11,37,48,0.3)">
 <h2 id="direct-title" style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; color: #0B2530">Reserva directa</h2>
@@ -482,7 +484,7 @@ function cerrarMenu(){document.getElementById('menuMovil').hidden=true;}
 <p id="direct-msg" role="status" style="margin: 0; font-size: 15px; min-height: 20px"></p>
 <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap">
 <button type="button" id="direct-close" style="background: #E0E7EA; color: #0B2530; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700; cursor: pointer">Cerrar</button>
-<button type="submit" id="direct-submit" style="background: linear-gradient(135deg, #F7B733 0%, #C7C443 50%, #4CAF6A 100%); color: #0B2530; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700; cursor: pointer">Enviar solicitud</button>
+<button type="submit" id="direct-submit" style="background: #145A34; color: #F7B733; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700; cursor: pointer">Enviar solicitud</button>
 </div>
 </form>
 </div>

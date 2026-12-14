@@ -1,5 +1,7 @@
 const crypto = require('crypto');
-const { put } = require('@vercel/blob');
+const { put, list, get } = require('@vercel/blob');
+const { readJson } = require('../lib/store');
+const catalog = require('../data/tours-catalog.json');
 const { limited } = require('../lib/ratelimit');
 const { runFlow } = require('../lib/mail');
 const { tokenFor, code } = require('../lib/clientlink');
@@ -35,6 +37,27 @@ module.exports = async (req, res) => {
   const days = (Date.parse(r.date) - Date.now()) / 86400000;
   if (days < -2 || days > 730) return res.status(400).json({ error: 'Fecha inválida' });
   if (!/^\S+@\S+\.\S+$/.test(r.email)) return res.status(400).json({ error: 'Correo inválido' });
+
+  // Cupo por día del tour (si lo pusiste en el panel)
+  const ov = await readJson('config/tours.json', {});
+  const t = catalog.find((c) => c.name === r.tour || (ov[c.pk] && ov[c.pk].name === r.tour));
+  const cap = t && ov[t.pk] && ov[t.pk].capacity;
+  if (cap) {
+    let used = 0, cursor;
+    do {
+      const page = await list({ prefix: 'requests/', cursor, limit: 1000 });
+      const got = await Promise.all(page.blobs.map(async (bl) => {
+        const x = await get(bl.pathname, { access: 'private' }).catch(() => null);
+        return x && x.statusCode === 200 ? JSON.parse(await new Response(x.stream).text()) : null;
+      }));
+      got.forEach((x) => { if (x && x.date === r.date && x.tour === r.tour && (x.status === 'aprobada' || x.status === 'pendiente')) used += Number(x.guests) || 0; });
+      cursor = page.hasMore ? page.cursor : undefined;
+    } while (cursor);
+    const left = cap - used;
+    if (r.guests > left) {
+      return res.status(409).json({ error: left > 0 ? 'Solo quedan ' + left + ' espacios para ese día. Cambia la cantidad o escoge otra fecha.' : 'Ese día ya está lleno. Escoge otra fecha o escríbenos por WhatsApp.' });
+    }
+  }
 
   const id = Date.now().toString(36) + crypto.randomBytes(4).toString('hex');
   const item = { id, createdAt: new Date().toISOString(), status: 'pendiente', ...r };

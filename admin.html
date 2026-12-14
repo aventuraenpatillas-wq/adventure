@@ -317,6 +317,36 @@
   .tl-i{display:flex;gap:10px}
   .tl-ic{width:30px;height:30px;border-radius:50%;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:14px}
   .linkbtn{border:0;background:none;color:var(--red);cursor:pointer;font:inherit;padding:0}
+  .cancelada{background:#F1F3F6;color:#475569}
+  .wx-strip{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px;overflow-x:auto;margin-bottom:14px}
+  .wx{border:1px solid var(--line);background:#FFFFFF;border-radius:14px;padding:10px;display:grid;gap:3px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+  .wx.sel{box-shadow:0 0 0 2px var(--side) inset}
+  .wx-d{font-size:12px;color:var(--mut);text-transform:capitalize}.wx-i{font-size:22px}.wx b{font-size:18px}.wx-s{font-size:11px;color:var(--mut)}
+  .wx-r{justify-self:start;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;margin-top:3px}
+  .dayhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .dayhead strong{font-size:18px;margin-left:6px}
+  .alert{border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px;font-weight:600}
+  .alert.medio{background:#FFF6DD;color:#6B4D00}.alert.alto{background:#FDE7E7;color:#8F1D22}
+  .daygrp{margin-bottom:12px}
+  .dayrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+  .dayrow.in{background:#F3FBF6}
+  .dayrow.ext{opacity:.85}
+  .dr-t{width:84px;font-weight:700;font-size:13px}
+  .dr-m{flex:1;min-width:180px;display:grid;gap:2px}
+  .dr-m .muted{font-size:12px}
+  .chk{position:relative;width:26px;height:26px;flex:0 0 auto}
+  .chk input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer}
+  .chk span{position:absolute;inset:0;border:2px solid #C9CFD8;border-radius:8px;pointer-events:none}
+  .chk input:checked+span{background:var(--grn);border-color:var(--grn)}
+  .chk input:checked+span::after{content:"✓";color:#FFFFFF;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .gsel{padding:7px 9px;font-size:13px;max-width:170px}
+  .stc.off{opacity:.6}
+  @media print{
+    body.printing-day aside,body.printing-day .topbar,body.printing-day .pagehead .acts,body.printing-day .wx-strip,body.printing-day .dayhead button,body.printing-day .dayhead input,body.printing-day .noprint,body.printing-day #toast{display:none!important}
+    body.printing-day .app{display:block;background:#FFFFFF}
+    body.printing-day .panel,body.printing-day .stat{box-shadow:none;break-inside:avoid}
+    body.printing-day .gsel{border:0;appearance:none;padding:0}
+  }
   .modal{position:fixed;inset:0;z-index:50;background:rgba(11,13,16,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
   .modal-card{background:#FFFFFF;border-radius:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3)}
   .modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
@@ -596,6 +626,7 @@
         <label>Duración<input id="te-dur" type="text" maxlength="40" placeholder="2 h"></label>
         <label>Categoría<input id="te-cat" type="text" maxlength="30" list="te-cats" placeholder="Agua"><datalist id="te-cats"><option>Agua</option><option>Islas</option><option>Tierra</option><option>Noche</option><option>Privado</option></datalist></label>
         <label>Orden en la web<input id="te-order" type="number" min="1" max="999"></label>
+        <label>Cupo por día (personas)<input id="te-cap" type="number" min="1" max="1000" placeholder="Sin límite"></label>
         <div class="te-toggles"><label class="switch"><input id="te-vis" type="checkbox"> Visible en la web</label><label class="switch"><input id="te-feat" type="checkbox"> ★ Destacado</label></div>
       </div>
       <div class="te-side"><span class="lbl">Vista previa</span><div id="te-preview"></div><a class="muted" id="te-fh" target="_blank" rel="noopener" style="font-size:13px">Ver este tour en FareHarbor ↗</a></div>
@@ -639,6 +670,8 @@
 <div id="toast" role="status"></div>
 
 <script>
+window.A=window.A||{names:{},views:{},onLoad:[],cardExtras:[],cardActions:[],queue:[]};
+window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
 (function(){
   var items=[], filter='pendiente', q='', tourSel='';
   var $=function(id){return document.getElementById(id)};
@@ -725,10 +758,11 @@
         (it.adminNote?'<p class="res-note admin"><b>Nota interna:</b> '+esc(it.adminNote)+'</p>':'')+
         (it.clientRequest&&!it.clientRequest.resolvedAt?'<div class="res-note creq"><b>El cliente pidió '+esc(it.clientRequest.type)+'</b> · '+esc(new Date(it.clientRequest.at).toLocaleString('es-PR'))+(it.clientRequest.message?'<br>“'+esc(it.clientRequest.message)+'”':'')+'<br><button class="btn no" type="button" data-resolve="'+esc(it.id)+'" style="margin-top:8px">✓ Marcar como atendido</button></div>':'')+
         '<p class="muted" style="font-size:12px;margin:8px 0 0">Código <b>'+esc(it.code||'')+'</b> · Recibida '+esc(new Date(it.createdAt).toLocaleString('es-PR'))+(it.updatedAt?' · actualizada '+esc(new Date(it.updatedAt).toLocaleString('es-PR')):'')+'</p></div>'+
+        A.cardExtras.map(function(f){try{return f(it)||''}catch(err){return ''}}).join('')+
         (it.status==='aprobada'?'<div class="paybox"><span class="muted" style="font-size:13px;font-weight:600">Pago</span><input class="amt" type="number" min="0" step="0.01" placeholder="Monto $" data-amt="'+esc(it.id)+'" value="'+(it.amount!=null?esc(it.amount):'')+'"><button class="btn '+(it.paid?'no':'ok')+'" data-paid="'+esc(it.id)+'" data-val="'+(it.paid?'0':'1')+'" type="button">'+(it.paid?'Desmarcar pago':'💵 Marcar pagada')+'</button></div>':'')+
         '<div class="res-actions"><div class="grp">'+actions+'<button class="btn no" data-edit="'+esc(it.id)+'" type="button">✎ Editar</button></div>'+
         '<div class="grp"><a class="btn no" href="tel:'+esc(String(it.phone||'').replace(/[^\d+]/g,''))+'">📞 Llamar</a>'+(it.email?'<a class="btn no" href="mailto:'+esc(it.email)+'?subject='+encodeURIComponent('Tu reserva: '+it.tour)+'">✉ Correo</a>':'')+
-        '<button class="btn no" data-mail="'+esc(it.id)+'" type="button">✉ Preparar correo</button><button class="btn no" data-invoice="'+esc(it.id)+'" type="button">🧾 '+(it.invoiceId?'Ver factura':'Factura')+'</button><button class="btn no" data-copy="'+esc(it.id)+'" type="button">⧉ Copiar</button><button class="btn no" data-link="'+esc(it.id)+'" type="button">🔗 Enlace cliente</button><a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a></div></div></article>';
+        '<button class="btn no" data-mail="'+esc(it.id)+'" type="button">✉ Preparar correo</button><button class="btn no" data-invoice="'+esc(it.id)+'" type="button">🧾 '+(it.invoiceId?'Ver factura':'Factura')+'</button><button class="btn no" data-copy="'+esc(it.id)+'" type="button">⧉ Copiar</button><button class="btn no" data-link="'+esc(it.id)+'" type="button">🔗 Enlace cliente</button>'+A.cardActions.map(function(f){try{return f(it)||''}catch(err){return ''}}).join('')+'<a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a></div></div></article>';
     }).join('');
   }
 
@@ -814,7 +848,7 @@
       return r.json();
     }).then(function(d){
       if(!d)return;
-      items=d.items||[];showApp();render();renderSales();renderCal();renderCrm();renderResumen();if(!tourNames.length)loadTourNames();
+      items=d.items||[];showApp();A.onLoad.forEach(function(f){try{f()}catch(err){console.error(err)}});render();renderSales();renderCal();renderCrm();renderResumen();if(!tourNames.length)loadTourNames();
       fetch('/api/admin/outbox',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(o){if(!o)return;outbox=o.items||[];var n=outbox.filter(function(m){return m.status==='borrador'}).length;var b=$('nav-drafts');b.textContent=n;b.classList.toggle('hidden',!n)}).catch(function(){});
     });
   }
@@ -829,8 +863,9 @@
   $('logout').onclick=function(){fetch('/api/admin/logout',{method:'POST',credentials:'same-origin'}).finally(function(){location.reload()})};
 
   function setView(v){
+    [].forEach.call(document.querySelectorAll('main section[id^="v-"]'),function(sec){sec.classList.toggle('hidden',sec.id!=='v-'+v)});
     [].forEach.call($('nav').querySelectorAll('button[data-view]'),function(b){b.classList.toggle('on',b.getAttribute('data-view')===v)});
-    var names={facturas:'Facturas',correos:'Correos y flujos',inventario:'Inventario',resumen:'Resumen',reservas:'Reservas',calendario:'Calendario',ventas:'Ventas',crm:'Clientes',tours:'Tours',salud:'Salud'};$('crumb').textContent=names[v]||v;
+    var names={facturas:'Facturas',correos:'Correos y flujos',inventario:'Inventario',resumen:'Resumen',reservas:'Reservas',calendario:'Calendario',ventas:'Ventas',crm:'Clientes',tours:'Tours',salud:'Salud'};$('crumb').textContent=(A.names[v])||names[v]||v;
     show($('v-resumen'),v==='resumen');show($('v-inventario'),v==='inventario');show($('v-correos'),v==='correos');show($('v-facturas'),v==='facturas');if(v==='facturas')loadInvoices();if(v==='correos')loadMail();if(v==='inventario')loadInv();show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');show($('v-ventas'),v==='ventas');show($('v-tours'),v==='tours');show($('v-calendario'),v==='calendario');show($('v-crm'),v==='crm');
     if(v==='resumen')renderResumen();
     window.scrollTo(0,0);
@@ -839,6 +874,7 @@
     if(v==='salud')loadHealth();
     if(v==='ventas')renderSales();
     if(v==='tours')loadTours();
+    if(A.views[v])try{A.views[v]()}catch(err){console.error(err)}
   }
   $('nav').addEventListener('click',function(e){
     var b=e.target.closest('button[data-view]');if(!b||b.classList.contains('soon'))return;
@@ -1066,7 +1102,7 @@
   $('tour-search').addEventListener('input',function(e){tourQ=e.target.value.trim().toLowerCase();renderTours()});
   $('tour-filters').addEventListener('click',function(e){var b=e.target.closest('button[data-tf]');if(!b)return;tourF=b.getAttribute('data-tf');[].forEach.call($('tour-filters').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});renderTours()});
 
-  function teVal(){return {name:$('te-name').value,price:$('te-price').value,priceNote:$('te-pnote').value,description:$('te-desc').value,duration:$('te-dur').value,category:$('te-cat').value,order:$('te-order').value,hidden:!$('te-vis').checked,featured:$('te-feat').checked}}
+  function teVal(){return {name:$('te-name').value,price:$('te-price').value,priceNote:$('te-pnote').value,description:$('te-desc').value,duration:$('te-dur').value,category:$('te-cat').value,order:$('te-order').value,capacity:$('te-cap').value,hidden:!$('te-vis').checked,featured:$('te-feat').checked}}
   function tePreview(){
     var v=teVal(),img=tePhoto||teCur.photoUrl;
     $('te-count').textContent=v.description.length+'/600';
@@ -1083,7 +1119,7 @@
     teCur=t;tePhoto=null;$('te-err').textContent='';$('te-file').value='';
     $('te-title').textContent=t.name;$('te-fh').href='https://fareharbor.com/embeds/book/adventureandwatersports-patillas/items/'+t.pk+'/?full-items=yes';
     $('te-name').value=t.name||'';$('te-price').value=t.price!=null?t.price:'';$('te-pnote').value=t.priceNote||'';$('te-desc').value=t.description||'';
-    $('te-dur').value=t.duration||'';$('te-cat').value=t.category||'';$('te-order').value=t.order||'';$('te-vis').checked=!t.hidden;$('te-feat').checked=!!t.featured;
+    $('te-dur').value=t.duration||'';$('te-cat').value=t.category||'';$('te-order').value=t.order||'';$('te-cap').value=t.capacity||'';$('te-vis').checked=!t.hidden;$('te-feat').checked=!!t.featured;
     $('te-orig').textContent='Original: '+t.original.name+(t.original.price!=null?' · $'+t.original.price:'');
     $('te-resetphoto').classList.toggle('hidden',!t.photoV);
     tePreview();$('te-modal').classList.remove('hidden');
@@ -1555,8 +1591,17 @@
     b.disabled=true;api('/api/admin/invoices',{action:'fromRequest',requestId:it.id}).then(function(d){toast(d.existed?'Esta reserva ya tenía factura '+d.item.number:'Factura '+d.item.number+' creada');window.open(d.item.link,'_blank');load()}).catch(function(er){toast(er.message)}).finally(function(){b.disabled=false});
   });
 
+  A.api=api;A.$=$;A.esc=esc;A.cap=cap;A.money=money;A.toast=toast;A.todayKey=todayKey;A.plusDays=plusDays;A.setView=setView;A.csvCell=csvCell;A.load=load;A.render=render;
+  A.items=function(){return items};A.tours=function(){return tours};A.loadTours=loadTours;A.openBk=openBk;A.m2=m2;
+  A.addNav=function(view,label,icon,before){var nav=$('nav');if(nav.querySelector('[data-view="'+view+'"]'))return;var b=document.createElement('button');b.type='button';b.setAttribute('data-view',view);
+    b.innerHTML='<svg viewBox="0 0 24 24">'+icon+'</svg>'+esc(label)+'<span class="cnt hidden" id="nav-'+view+'-cnt">0</span>';var ref=before?nav.querySelector('[data-view="'+before+'"]'):null;nav.insertBefore(b,ref||nav.querySelector('a'))};
+  A.addSection=function(html){var d=document.createElement('div');d.innerHTML=html;var page=document.querySelector('.page');while(d.firstChild)page.appendChild(d.firstChild)};
+  A.addBody=function(html){var d=document.createElement('div');d.innerHTML=html;var t=$('toast');while(d.firstChild)document.body.insertBefore(d.firstChild,t)};
+  A.badge=function(view,n){var e=$('nav-'+view+'-cnt');if(e){e.textContent=n;e.classList.toggle('hidden',!n)}};
+  A.ready=true;A.queue.forEach(function(f){try{f(A)}catch(err){console.error(err)}});
   load();
 })();
 </script>
+<script src="/admin/ops.js"></script>
 </body>
 </html>

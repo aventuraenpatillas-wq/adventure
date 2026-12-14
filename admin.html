@@ -46,6 +46,24 @@
   .tour-row{display:grid;grid-template-columns:1fr 120px 130px auto;gap:12px;align-items:center}
   @media (max-width:800px){.tour-row{grid-template-columns:1fr}}
   .switch{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal .dow{font-size:12px;font-weight:700;color:#4A6570;text-align:center;padding:4px 0}
+  .cal .day{background:#FFFFFF;border:1px solid #E1EAED;border-radius:12px;min-height:72px;padding:6px;cursor:pointer;text-align:left;font:inherit;color:#0B2530}
+  .cal .day.out{opacity:.38}
+  .cal .day.today{border-color:#F7B733}
+  .cal .day.sel{box-shadow:0 0 0 2px #0B2530 inset}
+  .cal .n{font-size:13px;font-weight:700}
+  .cal .dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:6px}
+  .cal .dot2{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .calhead button{background:#FFFFFF;border:1px solid #C9D6DB;border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit;font-weight:700}
+  .dayitems{margin-top:14px}
+  .crm-card{background:#FFFFFF;border-radius:16px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 2px rgba(11,37,48,.06)}
+  .crm-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+  .crm-top select{padding:8px 10px;border:1px solid #C9D6DB;border-radius:10px;font:inherit;background:#fff}
+  .note{font-size:13px;border-left:3px solid #F7B733;padding:6px 10px;margin:6px 0;background:#FAFBFC;border-radius:8px}
+  .noteform{display:flex;gap:8px;margin-top:8px}
+  .noteform input{flex:1;min-width:0}
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
   .toolbar input{flex:1;min-width:200px}
   .toolbar select{padding:11px 14px;border:1px solid #C9D6DB;border-radius:12px;font-size:15px;background:#FFFFFF;font-family:inherit}
@@ -66,6 +84,8 @@
   .card{transition:transform .15s ease,box-shadow .15s ease}
   .card:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(11,37,48,.06),0 14px 30px rgba(11,37,48,.09)}
   @media (max-width:800px){
+    .cal .day{min-height:52px;padding:4px}
+    .cal .dow{font-size:10px}
     .charts{grid-template-columns:1fr}
     .app{grid-template-columns:1fr}
     aside{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}
@@ -91,10 +111,10 @@
     <div class="brand">Adventure · Panel</div>
     <nav class="nav" id="nav">
       <button type="button" data-view="reservas" class="on">Reservas</button>
-      <button type="button" data-view="calendario" class="soon">Calendario <span class="tag">Pronto</span></button>
+      <button type="button" data-view="calendario">Calendario</button>
       <button type="button" data-view="ventas">Ventas</button>
       <button type="button" data-view="tours">Tours</button>
-      <button type="button" data-view="crm" class="soon">CRM <span class="tag">Pronto</span></button>
+      <button type="button" data-view="crm">CRM</button>
       <button type="button" data-view="salud">Salud</button>
       <a href="/" target="_blank" rel="noopener">Ver sitio ↗</a>
     </nav>
@@ -131,6 +151,21 @@
         <div class="stat chart"><h3>Ventas por mes</h3><div id="sales-months"></div></div>
         <div class="stat chart"><h3>Ventas por tour</h3><div id="sales-tours"></div></div>
       </div>
+    </section>
+
+    <section id="v-calendario" class="hidden">
+      <h1>Calendario</h1>
+      <p class="sub">Las solicitudes por día. Toca un día para ver sus tours.</p>
+      <div class="calhead"><button type="button" id="cal-prev">‹</button><strong id="cal-title"></strong><button type="button" id="cal-next">›</button></div>
+      <div class="stat" style="padding:12px"><div class="cal" id="cal-grid"></div></div>
+      <div class="dayitems" id="cal-day"></div>
+    </section>
+
+    <section id="v-crm" class="hidden">
+      <h1>CRM</h1>
+      <p class="sub">Clientes agrupados por correo, con su estado, sus reservas y notas.</p>
+      <div class="toolbar"><input id="crm-search" type="search" placeholder="Buscar cliente por nombre, correo o teléfono"></div>
+      <div id="crm-list"></div>
     </section>
 
     <section id="v-tours" class="hidden">
@@ -222,7 +257,7 @@
       return r.json();
     }).then(function(d){
       if(!d)return;
-      items=d.items||[];showApp();render();renderSales();
+      items=d.items||[];showApp();render();renderSales();renderCal();renderCrm();
     });
   }
 
@@ -237,7 +272,9 @@
 
   function setView(v){
     [].forEach.call($('nav').querySelectorAll('button[data-view]'),function(b){b.classList.toggle('on',b.getAttribute('data-view')===v)});
-    show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');show($('v-ventas'),v==='ventas');show($('v-tours'),v==='tours');
+    show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');show($('v-ventas'),v==='ventas');show($('v-tours'),v==='tours');show($('v-calendario'),v==='calendario');show($('v-crm'),v==='crm');
+    if(v==='calendario')renderCal();
+    if(v==='crm')loadCrm();
     if(v==='salud')loadHealth();
     if(v==='ventas')renderSales();
     if(v==='tours')loadTours();
@@ -289,6 +326,96 @@
     $('sales-months').innerHTML=bars(byMonth);
     $('sales-tours').innerHTML=bars(byTour);
   }
+
+  var calCur=new Date(), calSel='';
+  function ymd(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+  var STCOL={pendiente:'#F7B733',aprobada:'#4CAF6A',rechazada:'#D9534F'};
+  function renderCal(){
+    var y=calCur.getFullYear(),m=calCur.getMonth();
+    $('cal-title').textContent=calCur.toLocaleDateString('es-PR',{month:'long',year:'numeric'});
+    var byDay={};items.forEach(function(it){(byDay[it.date]=byDay[it.date]||[]).push(it)});
+    var today=new Date(),tk=ymd(today.getFullYear(),today.getMonth(),today.getDate());
+    var first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
+    var h='';['D','L','M','X','J','V','S'].forEach(function(d){h+='<div class="dow">'+d+'</div>'});
+    for(var i=0;i<42;i++){
+      var dayNum,k,out=false;
+      if(i<first){dayNum=prevDays-first+1+i;out=true;var pm=m-1,py=y;if(pm<0){pm=11;py--}k=ymd(py,pm,dayNum)}
+      else if(i-first<days){dayNum=i-first+1;k=ymd(y,m,dayNum)}
+      else{dayNum=i-first-days+1;out=true;var nm=m+1,ny=y;if(nm>11){nm=0;ny++}k=ymd(ny,nm,dayNum)}
+      var list=byDay[k]||[];
+      var dots=list.slice(0,6).map(function(it){return '<i class="dot2" style="background:'+(STCOL[it.status]||'#999')+'"></i>'}).join('');
+      h+='<button type="button" class="day'+(out?' out':'')+(k===tk?' today':'')+(k===calSel?' sel':'')+'" data-day="'+k+'"><span class="n">'+dayNum+'</span>'+(list.length?'<div class="dots">'+dots+(list.length>6?'<small>+'+(list.length-6)+'</small>':'')+'</div>':'')+'</button>';
+    }
+    $('cal-grid').innerHTML=h;
+    renderDay();
+  }
+  function renderDay(){
+    if(!calSel){$('cal-day').innerHTML='<p class="muted">Toca un día del calendario para ver sus solicitudes.</p>';return}
+    var list=items.filter(function(it){return it.date===calSel}).sort(function(a,b){return String(a.time||'').localeCompare(String(b.time||''))});
+    var d=new Date(calSel+'T12:00:00').toLocaleDateString('es-PR',{weekday:'long',day:'numeric',month:'long'});
+    $('cal-day').innerHTML='<h3 style="margin:0 0 10px;text-transform:capitalize">'+esc(d)+'</h3>'+(list.length?list.map(function(it){
+      return '<div class="card" style="margin-bottom:10px"><div class="row"><strong>'+esc(it.tour)+'</strong><span class="badge '+esc(it.status)+'">'+esc(it.status)+'</span></div>'+
+        '<p class="muted" style="margin:6px 0 0">'+esc(it.time||'Sin preferencia')+' · '+esc(it.guests)+' persona(s) · '+esc(it.name)+' · '+esc(it.phone)+'</p></div>';
+    }).join(''):'<p class="muted">No hay solicitudes este día.</p>');
+  }
+  $('cal-prev').addEventListener('click',function(){calCur=new Date(calCur.getFullYear(),calCur.getMonth()-1,1);renderCal()});
+  $('cal-next').addEventListener('click',function(){calCur=new Date(calCur.getFullYear(),calCur.getMonth()+1,1);renderCal()});
+  $('cal-grid').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-day]');if(!b)return;
+    calSel=b.getAttribute('data-day');renderCal();
+  });
+
+  var crmData={}, crmQ='';
+  function clientKey(it){return String(it.email||'').trim().toLowerCase()}
+  function loadCrm(){
+    fetch('/api/admin/crm',{credentials:'same-origin'}).then(function(r){if(r.status===401){showLogin();return null}return r.json()}).then(function(d){
+      if(!d)return;crmData=d.crm||{};renderCrm();
+    });
+  }
+  function renderCrm(){
+    var map={};
+    items.forEach(function(it){
+      var k=clientKey(it);if(!k)return;
+      var c=map[k]||(map[k]={key:k,name:it.name,phone:it.phone,reqs:0,paid:0,last:'',lastTour:''});
+      c.reqs++;if(it.paid&&it.amount!=null)c.paid+=Number(it.amount);
+      if((it.createdAt||'')>c.last){c.last=it.createdAt||'';c.name=it.name;c.phone=it.phone;c.lastTour=it.tour}
+    });
+    var list=Object.keys(map).map(function(k){return map[k]}).filter(function(c){
+      if(!crmQ)return true;
+      return (c.name+' '+c.key+' '+c.phone).toLowerCase().indexOf(crmQ)!==-1;
+    }).sort(function(a,b){return b.last.localeCompare(a.last)});
+    $('crm-list').innerHTML=list.map(function(c){
+      var cr=crmData[c.key]||{status:'nuevo',notes:[]};
+      var digits=String(c.phone||'').replace(/\D/g,'');
+      return '<article class="crm-card" data-key="'+esc(c.key)+'">'+
+        '<div class="crm-top"><div><strong style="font-size:17px">'+esc(c.name)+'</strong>'+
+        '<div class="muted" style="font-size:13px">'+esc(c.key)+' · '+esc(c.phone)+'</div>'+
+        '<div class="muted" style="font-size:13px;margin-top:4px">'+c.reqs+' solicitud(es) · $'+c.paid.toFixed(2)+' cobrado · último: '+esc(c.lastTour)+'</div></div>'+
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select data-st>'+
+        ['nuevo','contactado','cliente','inactivo'].map(function(s){return '<option value="'+s+'"'+(s===cr.status?' selected':'')+'>'+s.charAt(0).toUpperCase()+s.slice(1)+'</option>'}).join('')+
+        '</select><a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/'+esc(digits)+'">WhatsApp</a></div></div>'+
+        '<div style="margin-top:10px">'+(cr.notes&&cr.notes.length?cr.notes.slice(0,5).map(function(n){return '<div class="note">'+esc(n.text)+'<div class="muted" style="font-size:11px">'+esc(new Date(n.at).toLocaleString('es-PR'))+'</div></div>'}).join(''):'<p class="muted" style="font-size:13px;margin:4px 0">Sin notas todavía.</p>')+
+        '<div class="noteform"><input type="text" placeholder="Agregar nota (llamada, acuerdo, recordatorio)" data-note-input maxlength="500"><button class="btn" type="button" data-addnote>Agregar</button></div></div>'+
+        '</article>';
+    }).join('')||'<div class="empty">Aún no hay clientes.</div>';
+  }
+  $('crm-search').addEventListener('input',function(e){crmQ=e.target.value.trim().toLowerCase();renderCrm()});
+  $('crm-list').addEventListener('change',function(e){
+    var sel=e.target.closest('select[data-st]');if(!sel)return;
+    var key=sel.closest('[data-key]').getAttribute('data-key');
+    fetch('/api/admin/crm',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({key:key,status:sel.value})})
+      .then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(d){crmData[key]=d.client;})
+      .catch(function(){alert('No se pudo guardar el estado.')});
+  });
+  $('crm-list').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-addnote]');if(!b)return;
+    var card=b.closest('[data-key]'),key=card.getAttribute('data-key'),inp=card.querySelector('[data-note-input]');
+    var txt=inp.value.trim();if(!txt)return;
+    b.disabled=true;
+    fetch('/api/admin/crm',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({key:key,note:txt})})
+      .then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(d){crmData[key]=d.client;renderCrm();})
+      .catch(function(){b.disabled=false;alert('No se pudo guardar la nota.')});
+  });
 
   var tours=[], tourQ='';
   function loadTours(){

@@ -3,7 +3,12 @@ const { put } = require('@vercel/blob');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).end();
+  if (req.headers.origin) {
+    try { if (new URL(req.headers.origin).host !== req.headers.host) return res.status(403).json({ error: 'Origen no permitido' }); } catch (e) { return res.status(403).json({ error: 'Origen no permitido' }); }
+  }
   const b = req.body || {};
+  // Campo trampa: los humanos no lo ven; si viene lleno es un bot. Respondemos OK sin guardar.
+  if (b.website) return res.status(200).json({ ok: true });
   const clean = (v, max) => String(v || '').trim().slice(0, max);
   const r = {
     tour: clean(b.tour, 120),
@@ -18,7 +23,10 @@ module.exports = async (req, res) => {
   if (!r.tour || !r.date || !r.name || !r.phone || !r.email || r.guests < 1) {
     return res.status(400).json({ error: 'Faltan datos' });
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date)) return res.status(400).json({ error: 'Fecha inválida' });
+  if (r.guests > 200) return res.status(400).json({ error: 'Para más de 200 personas escríbenos por WhatsApp' });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date) || isNaN(Date.parse(r.date))) return res.status(400).json({ error: 'Fecha inválida' });
+  const days = (Date.parse(r.date) - Date.now()) / 86400000;
+  if (days < -2 || days > 730) return res.status(400).json({ error: 'Fecha inválida' });
   if (!/^\S+@\S+\.\S+$/.test(r.email)) return res.status(400).json({ error: 'Correo inválido' });
 
   const id = Date.now().toString(36) + crypto.randomBytes(4).toString('hex');

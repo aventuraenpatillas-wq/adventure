@@ -1,6 +1,6 @@
 const catalog = require('../../data/tours-catalog.json');
 const { readJson, writeJson } = require('../../lib/store');
-const { isAdmin } = require('../../lib/auth');
+const { isAdmin, sameOrigin } = require('../../lib/auth');
 
 module.exports = async (req, res) => {
   if (!isAdmin(req)) return res.status(401).json({ error: 'No autorizado' });
@@ -11,6 +11,7 @@ module.exports = async (req, res) => {
     });
   }
   if (req.method !== 'POST') return res.status(405).end();
+  if (!sameOrigin(req)) return res.status(403).json({ error: 'Origen no permitido' });
   const { pk, price, name, hidden } = req.body || {};
   if (!catalog.find((t) => t.pk === String(pk))) return res.status(400).json({ error: 'Tour no existe' });
   const cur = overrides[pk] || {};

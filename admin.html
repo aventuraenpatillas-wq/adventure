@@ -233,7 +233,7 @@
       .then(function(x){if(!x.ok){$('login-err').textContent=x.j.error||'Error';return}$('pass').value='';load()});
   };
   $('pass').addEventListener('keydown',function(e){if(e.key==='Enter')$('login-btn').click()});
-  $('logout').onclick=function(){document.cookie='adm=; Max-Age=0; path=/; secure; samesite=strict';location.reload()};
+  $('logout').onclick=function(){fetch('/api/admin/logout',{method:'POST',credentials:'same-origin'}).finally(function(){location.reload()})};
 
   function setView(v){
     [].forEach.call($('nav').querySelectorAll('button[data-view]'),function(b){b.classList.toggle('on',b.getAttribute('data-view')===v)});

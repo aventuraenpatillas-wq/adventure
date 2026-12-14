@@ -1,11 +1,12 @@
 const { get, put } = require('@vercel/blob');
-const { isAdmin } = require('../../lib/auth');
+const { isAdmin, sameOrigin } = require('../../lib/auth');
 
 const STATUSES = ['pendiente', 'aprobada', 'rechazada'];
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).end();
   if (!isAdmin(req)) return res.status(401).json({ error: 'No autorizado' });
+  if (!sameOrigin(req)) return res.status(403).json({ error: 'Origen no permitido' });
   const { id, status } = req.body || {};
   if (!/^[a-z0-9]+$/.test(String(id || '')) || !STATUSES.includes(status)) {
     return res.status(400).json({ error: 'Datos inválidos' });

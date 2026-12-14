@@ -21,6 +21,11 @@ module.exports = async (req, res) => {
   } catch (e) {
     checks.push({ name: 'Sitio público responde', ok: false, detail: 'No se pudo consultar' });
   }
+  const mailOk = !!(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+  checks.push({ name: 'Envío automático de correos (RESEND_API_KEY + EMAIL_FROM)', ok: mailOk, detail: mailOk ? 'Configurado' : 'Pendiente: los correos quedan como borradores en Correos' });
+  const aiOk = !!(process.env.ANTHROPIC_API_KEY || process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN);
+  checks.push({ name: 'Redacción con IA', ok: aiOk, detail: aiOk ? 'Disponible' : 'Pendiente: falta ANTHROPIC_API_KEY o AI_GATEWAY_API_KEY' });
+  checks.push({ name: 'Clave de la tarea diaria (CRON_SECRET)', ok: !!process.env.CRON_SECRET, detail: process.env.CRON_SECRET ? 'Configurada' : 'Recomendado: agrégala para proteger los recordatorios diarios' });
   checks.push({ name: 'API de FareHarbor (FAREHARBOR_API_KEY)', ok: !!process.env.FAREHARBOR_API_KEY, detail: process.env.FAREHARBOR_API_KEY ? 'Configurada' : 'Pendiente: aún no la conectas' });
   res.status(200).json({ checkedAt: new Date().toISOString(), checks });
 };

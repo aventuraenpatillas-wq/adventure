@@ -1,5 +1,6 @@
 const { get, put } = require('@vercel/blob');
 const { isAdmin, sameOrigin } = require('../../lib/auth');
+const { runFlow } = require('../../lib/mail');
 
 const STATUSES = ['pendiente', 'aprobada', 'rechazada'];
 
@@ -15,6 +16,7 @@ module.exports = async (req, res) => {
   const current = await get(pathname, { access: 'private' });
   if (!current || current.statusCode !== 200) return res.status(404).json({ error: 'No encontrada' });
   const item = JSON.parse(await new Response(current.stream).text());
+  const prevStatus = item.status;
   item.status = status;
   if (req.body.amount !== undefined) {
     const amt = Number(req.body.amount);
@@ -41,5 +43,8 @@ module.exports = async (req, res) => {
     contentType: 'application/json',
     allowOverwrite: true,
   });
+  if (prevStatus !== status && (status === 'aprobada' || status === 'rechazada')) {
+    try { await runFlow(status, item); } catch (e) { console.error('mail', status, e && e.message); }
+  }
   res.status(200).json({ ok: true, item });
 };

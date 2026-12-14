@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const { put } = require('@vercel/blob');
 const { limited } = require('../lib/ratelimit');
+const { runFlow } = require('../lib/mail');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).end();
@@ -40,5 +41,9 @@ module.exports = async (req, res) => {
     access: 'private',
     contentType: 'application/json',
   });
+  // Correos: confirmación al cliente y aviso para el dueño. Si fallan, la solicitud ya quedó guardada.
+  for (const flow of ['recibida', 'aviso_admin']) {
+    try { await runFlow(flow, item); } catch (e) { console.error('mail', flow, e && e.message); }
+  }
   res.status(200).json({ ok: true, id });
 };

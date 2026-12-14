@@ -205,6 +205,34 @@
   .qty b{min-width:22px;text-align:center}
   .qb{border:0;background:var(--soft);width:28px;height:28px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer}
   .qb:hover{background:#E9ECF0}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+  .pill.ok{background:#E3F6EA;color:#14703A}.pill.warn{background:#FFF6DD;color:#8A6100}
+  .board{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:start}
+  .stage{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
+  .stage-h b{display:block;font-size:14px}.stage-h .muted{font-size:12px}
+  .stage-arrow{align-self:center;color:#B6BEC9;font-size:22px;font-weight:800}
+  .flow{background:#FFFFFF;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .flow.off{opacity:.6}
+  .flow select{padding:7px 9px;font-size:13px;flex:1}
+  .tgl{position:relative;display:inline-block;width:38px;height:22px;flex:0 0 auto}
+  .tgl input{opacity:0;width:0;height:0}
+  .tgl span{position:absolute;inset:0;background:#D5DAE1;border-radius:999px;cursor:pointer;transition:.2s}
+  .tgl span::before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#FFFFFF;border-radius:50%;transition:.2s}
+  .tgl input:checked+span{background:var(--grn)}
+  .tgl input:checked+span::before{transform:translateX(16px)}
+  .chips button i{font-style:normal;margin-left:6px;opacity:.7}
+  .formgrid{display:grid;gap:10px}
+  .formgrid label,.modal-body.one label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--mut)}
+  textarea{padding:10px 13px;border:1px solid var(--line);border-radius:10px;font:14px/1.5 Inter,system-ui,sans-serif;color:var(--ink);resize:vertical;outline:none}
+  textarea:focus{border-color:#B9C0CA;box-shadow:0 0 0 3px rgba(247,183,51,.22)}
+  .modal-card.wide{max-width:680px}
+  .modal-body.one{grid-template-columns:1fr}
+  .varchips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .varchips button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+  .aibox{display:flex;gap:8px;background:linear-gradient(135deg,#FFF8E6,#EAF7EE);border-radius:12px;padding:10px}
+  .aibox input{flex:1;min-width:0}
+  @media (max-width:1100px){.board{grid-template-columns:1fr}.stage-arrow{transform:rotate(90deg);justify-self:center}}
   .modal{position:fixed;inset:0;z-index:50;background:rgba(11,13,16,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
   .modal-card{background:#FFFFFF;border-radius:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3)}
   .modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
@@ -242,6 +270,7 @@
       <button type="button" data-view="reservas"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>Reservas<span class="cnt hidden" id="nav-pend">0</span></button>
       <button type="button" data-view="calendario"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Calendario</button>
       <button type="button" data-view="ventas"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Ventas</button>
+      <button type="button" data-view="correos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Correos y flujos<span class="cnt hidden" id="nav-drafts">0</span></button>
       <button type="button" data-view="crm"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>Clientes (CRM)</button>
       <button type="button" data-view="inventario"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Inventario</button>
       <button type="button" data-view="tours"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>Tours</button>
@@ -323,6 +352,26 @@
       <div id="crm-list"></div>
     </section>
 
+    <section id="v-correos" class="hidden">
+      <h1>Correos y automatizaciones</h1>
+      <p class="sub">Lo que el sistema hace solo antes, durante y después de cada reserva. Cada paso puede enviarse solo o quedar como borrador para que lo revises.</p>
+      <div class="pills" id="mail-status"></div>
+      <div class="panel" style="margin-bottom:14px"><div class="ph"><h3>Flujo de cada reserva</h3><span class="muted">Activa, apaga o cambia el texto de cada paso</span></div><div class="board" id="flow-board"></div></div>
+      <div class="grid g-2-1">
+        <div class="panel"><div class="ph"><h3>Bandeja de correos</h3></div>
+          <div class="chips" id="ob-tabs"><button type="button" data-ob="borrador" class="on">Borradores <i>0</i></button><button type="button" data-ob="enviado">Enviados <i>0</i></button><button type="button" data-ob="error">Con error <i>0</i></button><button type="button" data-ob="descartado">Descartados <i>0</i></button></div>
+          <div id="ob-list"></div></div>
+        <form class="panel" id="ms-form"><div class="ph"><h3>Ajustes</h3></div>
+          <div class="formgrid">
+            <label>Tu correo (te llegan los avisos)<input id="ms-admin" type="email" placeholder="tu correo"></label>
+            <label>Nombre del remitente<input id="ms-from" type="text" maxlength="80"></label>
+            <label>Cómo pagar (va en la confirmación)<textarea id="ms-pay" rows="3" maxlength="400" placeholder="Ej.: PayPal o Zelle a tu cuenta…"></textarea></label>
+            <label>Enlace de reseña en Google<input id="ms-rg" type="url"></label>
+            <label>Enlace de reseña en Tripadvisor<input id="ms-rt" type="url"></label>
+          </div><button class="btn ok" type="submit" style="margin-top:12px">Guardar ajustes</button></form>
+      </div>
+    </section>
+
     <section id="v-inventario" class="hidden">
       <div class="pagehead"><div><h1>Inventario</h1>
       <p class="sub">Tu equipo: cuántos hay, cuántos están en mantenimiento y cuáles se están acabando.</p></div>
@@ -364,6 +413,7 @@
         <label>Estado<select id="bk-status"><option value="aprobada">Aprobada</option><option value="pendiente">Pendiente</option></select></label>
         <label>Monto cobrado ($)<input id="bk-amount" type="number" min="0" step="0.01"></label>
         <label style="align-content:end"><span class="switch"><input id="bk-paid" type="checkbox"> Ya pagó</span></label>
+        <label class="full"><span class="switch"><input id="bk-notify" type="checkbox"> Enviar correo de confirmación al cliente</span></label>
       </div>
       <label class="full">Nota interna (solo tú la ves)<input id="bk-note" type="text" maxlength="600"></label>
     </div>
@@ -384,6 +434,38 @@
     </div>
     <div class="modal-foot"><button class="btn no hidden" id="iv-del" type="button" style="color:var(--red)">Borrar</button><span class="err" id="iv-err"></span><button class="btn ok" type="submit">Guardar</button></div>
   </form>
+</div>
+<div id="tp-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="tp-title">
+  <form class="modal-card wide" id="tp-form">
+    <div class="modal-head"><h3 id="tp-title">Texto</h3><button class="x" type="button" id="tp-close" aria-label="Cerrar">×</button></div>
+    <div class="modal-body one">
+      <label>Asunto<input id="tp-subject" type="text" maxlength="200" required></label>
+      <label>Mensaje<textarea id="tp-body" rows="12" maxlength="5000" required></textarea></label>
+      <div class="varchips" id="tp-vars"><span class="muted" style="font-size:12px">Insertar:</span><button type="button" data-var="{nombre}">nombre</button><button type="button" data-var="{tour}">tour</button><button type="button" data-var="{fecha}">fecha</button><button type="button" data-var="{hora}">hora</button><button type="button" data-var="{personas}">personas</button><button type="button" data-var="{pago}">pago</button><button type="button" data-var="{resena_google}">reseña Google</button><button type="button" data-var="{resena_tripadvisor}">reseña Tripadvisor</button></div>
+      <div class="aibox"><input id="tp-ai" type="text" maxlength="800" placeholder="Pídele algo a la IA: más corto, en inglés, más divertido…"><button class="btn no" type="button" id="tp-aibtn">✨ Mejorar con IA</button></div>
+    </div>
+    <div class="modal-foot"><span class="err" id="tp-err"></span><button class="btn ok" type="submit">Guardar texto</button></div>
+  </form>
+</div>
+<div id="dr-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dr-title">
+  <div class="modal-card wide">
+    <div class="modal-head"><h3 id="dr-title">Revisar correo</h3><button class="x" type="button" id="dr-close" aria-label="Cerrar">×</button></div>
+    <div class="modal-body one">
+      <label>Para<input id="dr-to" type="email"></label>
+      <label>Asunto<input id="dr-subject" type="text" maxlength="200"></label>
+      <label>Mensaje<textarea id="dr-body" rows="12" maxlength="5000"></textarea></label>
+      <div class="aibox" id="dr-aibox"><input id="dr-ai" type="text" maxlength="800" placeholder="Instrucciones para la IA (opcional)"><button class="btn no" type="button" id="dr-aibtn">✨ Reescribir con IA</button></div>
+    </div>
+    <div class="modal-foot" id="dr-actions"><button class="btn no" type="button" id="dr-discard" style="color:var(--red)">Descartar</button><span class="err" id="dr-err"></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn no" type="button" id="dr-save">Guardar</button><button class="btn no" type="button" id="dr-mailto">Abrir en mi correo</button><button class="btn ok" type="button" id="dr-send">Enviar ahora</button></div></div>
+  </div>
+</div>
+<div id="cm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="cm-title">Preparar correo</h3><button class="x" type="button" id="cm-close" aria-label="Cerrar">×</button></div>
+    <div class="modal-body one"><p class="muted" id="cm-who" style="margin:0"></p><label>Tipo de correo<select id="cm-flow"></select></label></div>
+    <div class="modal-foot"><span></span><div style="display:flex;gap:8px"><button class="btn no" type="button" id="cm-ai">✨ Con IA</button><button class="btn ok" type="button" id="cm-go">Crear borrador</button></div></div>
+  </div>
 </div>
 <div id="toast" role="status"></div>
 
@@ -475,7 +557,7 @@
         (it.status==='aprobada'?'<div class="paybox"><span class="muted" style="font-size:13px;font-weight:600">Pago</span><input class="amt" type="number" min="0" step="0.01" placeholder="Monto $" data-amt="'+esc(it.id)+'" value="'+(it.amount!=null?esc(it.amount):'')+'"><button class="btn '+(it.paid?'no':'ok')+'" data-paid="'+esc(it.id)+'" data-val="'+(it.paid?'0':'1')+'" type="button">'+(it.paid?'Desmarcar pago':'💵 Marcar pagada')+'</button></div>':'')+
         '<div class="res-actions"><div class="grp">'+actions+'<button class="btn no" data-edit="'+esc(it.id)+'" type="button">✎ Editar</button></div>'+
         '<div class="grp"><a class="btn no" href="tel:'+esc(String(it.phone||'').replace(/[^\d+]/g,''))+'">📞 Llamar</a>'+(it.email?'<a class="btn no" href="mailto:'+esc(it.email)+'?subject='+encodeURIComponent('Tu reserva: '+it.tour)+'">✉ Correo</a>':'')+
-        '<button class="btn no" data-copy="'+esc(it.id)+'" type="button">⧉ Copiar</button><a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a></div></div></article>';
+        '<button class="btn no" data-mail="'+esc(it.id)+'" type="button">✉ Preparar correo</button><button class="btn no" data-copy="'+esc(it.id)+'" type="button">⧉ Copiar</button><a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a></div></div></article>';
     }).join('');
   }
 
@@ -512,7 +594,7 @@
     if(editId){url='/api/admin/update';var cur=items.filter(function(x){return x.id===editId})[0]||{};
       body={id:editId,status:cur.status,date:$('bk-date').value,time:$('bk-time').value,guests:$('bk-guests').value,adminNote:$('bk-note').value};}
     else{url='/api/admin/create';
-      body={tour:$('bk-tour').value,date:$('bk-date').value,time:$('bk-time').value,guests:$('bk-guests').value,name:$('bk-name').value,phone:$('bk-phone').value,email:$('bk-email').value,source:$('bk-source').value,status:$('bk-status').value,amount:$('bk-amount').value,paid:$('bk-paid').checked,notes:$('bk-note').value};}
+      body={tour:$('bk-tour').value,date:$('bk-date').value,time:$('bk-time').value,guests:$('bk-guests').value,name:$('bk-name').value,phone:$('bk-phone').value,email:$('bk-email').value,source:$('bk-source').value,status:$('bk-status').value,amount:$('bk-amount').value,paid:$('bk-paid').checked,notify:$('bk-notify').checked,notes:$('bk-note').value};}
     var sb=$('bk-save');sb.disabled=true;
     fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
@@ -556,6 +638,7 @@
     }).then(function(d){
       if(!d)return;
       items=d.items||[];showApp();render();renderSales();renderCal();renderCrm();renderResumen();if(!tourNames.length)loadTourNames();
+      fetch('/api/admin/outbox',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(o){if(!o)return;outbox=o.items||[];var n=outbox.filter(function(m){return m.status==='borrador'}).length;var b=$('nav-drafts');b.textContent=n;b.classList.toggle('hidden',!n)}).catch(function(){});
     });
   }
 
@@ -570,8 +653,8 @@
 
   function setView(v){
     [].forEach.call($('nav').querySelectorAll('button[data-view]'),function(b){b.classList.toggle('on',b.getAttribute('data-view')===v)});
-    var names={inventario:'Inventario',resumen:'Resumen',reservas:'Reservas',calendario:'Calendario',ventas:'Ventas',crm:'Clientes (CRM)',tours:'Tours',salud:'Salud'};$('crumb').textContent=names[v]||v;
-    show($('v-resumen'),v==='resumen');show($('v-inventario'),v==='inventario');if(v==='inventario')loadInv();show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');show($('v-ventas'),v==='ventas');show($('v-tours'),v==='tours');show($('v-calendario'),v==='calendario');show($('v-crm'),v==='crm');
+    var names={correos:'Correos y flujos',inventario:'Inventario',resumen:'Resumen',reservas:'Reservas',calendario:'Calendario',ventas:'Ventas',crm:'Clientes (CRM)',tours:'Tours',salud:'Salud'};$('crumb').textContent=names[v]||v;
+    show($('v-resumen'),v==='resumen');show($('v-inventario'),v==='inventario');show($('v-correos'),v==='correos');if(v==='correos')loadMail();if(v==='inventario')loadInv();show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');show($('v-ventas'),v==='ventas');show($('v-tours'),v==='tours');show($('v-calendario'),v==='calendario');show($('v-crm'),v==='crm');
     if(v==='resumen')renderResumen();
     window.scrollTo(0,0);
     if(v==='calendario')renderCal();
@@ -976,6 +1059,113 @@
   });
   $('inv-search').addEventListener('input',function(e){invQ=e.target.value.trim().toLowerCase();renderInv()});
   $('inv-cat').addEventListener('change',function(e){invCat=e.target.value;renderInv()});
+
+  /* ---------- Correos y automatizaciones ---------- */
+  var auto=null, outbox=[], obTab='borrador', tplKey=null, draftId=null, draftReq=null;
+  var STAGES=[['antes','Antes del tour','Cuando llega la solicitud y cuando la apruebas o rechazas'],['durante','Durante','Día antes y día del tour (tarea diaria 8:10 a. m.)'],['despues','Después','Día siguiente: gracias y reseña']];
+  function api(url,body){return fetch(url,body?{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)}:{credentials:'same-origin'}).then(function(r){if(r.status===401){showLogin();throw new Error('Sesión vencida')}return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})})}
+  function loadMail(){
+    Promise.all([api('/api/admin/automations'),api('/api/admin/outbox')]).then(function(x){auto=x[0];outbox=x[1].items||[];renderMail()}).catch(function(e){toast(e.message)});
+  }
+  function renderMail(){
+    if(!auto)return;
+    $('mail-status').innerHTML=
+      '<div class="pill '+(auto.canSend?'ok':'warn')+'">'+(auto.canSend?'● Envío automático activo':'● Envío automático sin configurar: todo queda como borrador')+'</div>'+
+      '<div class="pill '+(auto.aiReady?'ok':'warn')+'">'+(auto.aiReady?'● IA lista para redactar':'● IA sin configurar')+'</div>';
+    $('flow-board').innerHTML=STAGES.map(function(st){
+      var keys=Object.keys(auto.flows).filter(function(k){return auto.flows[k].stage===st[0]});
+      return '<div class="stage"><div class="stage-h"><b>'+st[1]+'</b><span class="muted">'+st[2]+'</span></div>'+keys.map(function(k){var f=auto.flows[k];
+        return '<div class="flow'+(f.enabled?'':' off')+'" data-flow="'+k+'"><div class="row" style="gap:8px"><strong>'+esc(f.label)+'</strong><label class="tgl"><input type="checkbox" data-fen '+(f.enabled?'checked':'')+'><span></span></label></div>'+
+          '<div class="muted" style="font-size:12px;margin:4px 0 10px">'+esc(f.when)+'</div>'+
+          '<div class="row" style="gap:8px"><select data-fmode><option value="auto"'+(f.mode==='auto'?' selected':'')+'>Enviar solo</option><option value="draft"'+(f.mode==='draft'?' selected':'')+'>Guardar borrador</option></select><button class="btn no" type="button" data-ftpl>✎ Texto</button></div></div>';
+      }).join('')+'</div>';
+    }).join('<div class="stage-arrow">→</div>');
+    var s=auto.settings;
+    $('ms-admin').value=s.adminEmail||'';$('ms-from').value=s.fromName||'';$('ms-pay').value=s.paymentInfo||'';$('ms-rg').value=s.reviewGoogle||'';$('ms-rt').value=s.reviewTripadvisor||'';
+    renderOutbox();
+  }
+  function renderOutbox(){
+    var counts={borrador:0,enviado:0,error:0,descartado:0};outbox.forEach(function(m){if(counts[m.status]!=null)counts[m.status]++});
+    [].forEach.call($('ob-tabs').querySelectorAll('button'),function(b){var k=b.getAttribute('data-ob');b.classList.toggle('on',k===obTab);b.querySelector('i').textContent=counts[k]});
+    var list=outbox.filter(function(m){return m.status===obTab});
+    $('ob-list').innerHTML=list.length?list.map(function(m){
+      return '<div class="list-row ob" data-ob-id="'+esc(m.id)+'"><span class="lr-main" style="flex:1"><strong>'+esc(m.subject)+'</strong><span>Para '+esc(m.to)+' · '+esc(m.label||m.flow)+' · '+esc(new Date(m.sentAt||m.createdAt).toLocaleString('es-PR',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+(m.error?' · <b style="color:var(--red)">'+esc(m.error)+'</b>':'')+'</span></span>'+
+        (m.status==='enviado'?'<button class="btn no" type="button" data-ob-view>Ver</button>':m.status==='descartado'?'<button class="btn no" type="button" data-ob-act="restore">Recuperar</button>':'<button class="btn ok" type="button" data-ob-open>Revisar y enviar</button>')+'</div>';
+    }).join(''):'<div class="empty">'+({borrador:'No hay borradores. Los correos que necesitan tu revisión aparecen aquí.',enviado:'Aún no se ha enviado ningún correo.',error:'Sin errores.',descartado:'Nada descartado.'})[obTab]+'</div>';
+  }
+  function saveAuto(patch,msg){return api('/api/admin/automations',patch).then(function(j){auto=j;renderMail();if(msg)toast(msg)}).catch(function(e){toast(e.message);renderMail()})}
+  $('flow-board').addEventListener('change',function(e){
+    var card=e.target.closest('[data-flow]');if(!card)return;var k=card.getAttribute('data-flow'),p={flows:{}};p.flows[k]={};
+    if(e.target.matches('[data-fen]'))p.flows[k].enabled=e.target.checked;
+    if(e.target.matches('[data-fmode]'))p.flows[k].mode=e.target.value;
+    saveAuto(p,'Automatización guardada');
+  });
+  $('flow-board').addEventListener('click',function(e){
+    var b=e.target.closest('[data-ftpl]');if(!b)return;tplKey=b.closest('[data-flow]').getAttribute('data-flow');var f=auto.flows[tplKey];
+    $('tp-title').textContent='Texto: '+f.label;$('tp-subject').value=f.subject;$('tp-body').value=f.body;$('tp-ai').value='';$('tp-err').textContent='';$('tp-modal').classList.remove('hidden');
+  });
+  $('tp-vars').addEventListener('click',function(e){var b=e.target.closest('[data-var]');if(!b)return;var t=$('tp-body'),v=b.getAttribute('data-var'),p=t.selectionStart||t.value.length;t.value=t.value.slice(0,p)+v+t.value.slice(t.selectionEnd||p);t.focus()});
+  $('tp-form').addEventListener('submit',function(e){e.preventDefault();var p={flows:{}};p.flows[tplKey]={subject:$('tp-subject').value,body:$('tp-body').value};saveAuto(p,'Texto guardado').then(function(){$('tp-modal').classList.add('hidden')})});
+  $('tp-aibtn').addEventListener('click',function(){
+    var b=this;b.disabled=true;b.textContent='Redactando…';$('tp-err').textContent='';
+    api('/api/admin/ai',{flow:tplKey,subject:$('tp-subject').value,body:$('tp-body').value,instructions:$('tp-ai').value})
+      .then(function(j){$('tp-subject').value=j.subject;$('tp-body').value=j.body;toast('Propuesta de la IA lista: revísala y guarda')})
+      .catch(function(e){$('tp-err').textContent=e.message}).finally(function(){b.disabled=false;b.textContent='✨ Mejorar con IA'});
+  });
+  $('ms-form').addEventListener('submit',function(e){e.preventDefault();saveAuto({settings:{adminEmail:$('ms-admin').value,fromName:$('ms-from').value,paymentInfo:$('ms-pay').value,reviewGoogle:$('ms-rg').value,reviewTripadvisor:$('ms-rt').value}},'Ajustes guardados')});
+  $('ob-tabs').addEventListener('click',function(e){var b=e.target.closest('button[data-ob]');if(!b)return;obTab=b.getAttribute('data-ob');renderOutbox()});
+
+  function openDraft(m){
+    draftId=m.id;draftReq=m.requestId;var sent=m.status==='enviado';
+    $('dr-title').textContent=sent?'Correo enviado':'Revisar correo';$('dr-to').value=m.to;$('dr-subject').value=m.subject;$('dr-body').value=m.body;$('dr-ai').value='';$('dr-err').textContent='';
+    ['dr-to','dr-subject','dr-body'].forEach(function(i){$(i).disabled=sent});
+    $('dr-actions').classList.toggle('hidden',sent);$('dr-aibox').classList.toggle('hidden',sent);
+    $('dr-send').classList.toggle('hidden',!(auto&&auto.canSend));
+    $('dr-modal').classList.remove('hidden');
+  }
+  $('ob-list').addEventListener('click',function(e){
+    var row=e.target.closest('[data-ob-id]');if(!row)return;var m=outbox.filter(function(x){return x.id===row.getAttribute('data-ob-id')})[0];if(!m)return;
+    if(e.target.closest('[data-ob-open],[data-ob-view]'))openDraft(m);
+    var a=e.target.closest('[data-ob-act]');if(a)obAction(a.getAttribute('data-ob-act'),m.id);
+  });
+  function obAction(action,id,extra){
+    var body={action:action,id:id};if(extra)for(var k in extra)body[k]=extra[k];
+    return api('/api/admin/outbox',body).then(function(j){outbox=outbox.map(function(x){return x.id===j.item.id?j.item:x});renderOutbox();
+      toast({send:j.item.status==='enviado'?'Correo enviado':'No se pudo enviar',discard:'Borrador descartado',restore:'Borrador recuperado',markSent:'Marcado como enviado',save:'Borrador guardado'}[action]||'Listo');return j.item});
+  }
+  function draftFields(){return {to:$('dr-to').value,subject:$('dr-subject').value,body:$('dr-body').value}}
+  $('dr-save').addEventListener('click',function(){obAction('save',draftId,draftFields()).then(function(){$('dr-modal').classList.add('hidden')}).catch(function(e){$('dr-err').textContent=e.message})});
+  $('dr-send').addEventListener('click',function(){if(!confirm('¿Enviar este correo a '+$('dr-to').value+'?'))return;obAction('send',draftId,draftFields()).then(function(m){if(m.status==='enviado')$('dr-modal').classList.add('hidden');else $('dr-err').textContent=m.error||'Error al enviar'}).catch(function(e){$('dr-err').textContent=e.message})});
+  $('dr-mailto').addEventListener('click',function(){var f=draftFields();window.open('mailto:'+encodeURIComponent(f.to)+'?subject='+encodeURIComponent(f.subject)+'&body='+encodeURIComponent(f.body),'_blank');
+    obAction('save',draftId,f).then(function(){if(confirm('¿Ya lo enviaste desde tu correo? Toca Aceptar para marcarlo como enviado.'))obAction('markSent',draftId).then(function(){$('dr-modal').classList.add('hidden')})})});
+  $('dr-discard').addEventListener('click',function(){obAction('discard',draftId).then(function(){$('dr-modal').classList.add('hidden')})});
+  $('dr-aibtn').addEventListener('click',function(){
+    var b=this,m=outbox.filter(function(x){return x.id===draftId})[0]||{};b.disabled=true;b.textContent='Redactando…';$('dr-err').textContent='';
+    api('/api/admin/ai',{flow:m.flow,requestId:draftReq||undefined,subject:$('dr-subject').value,body:$('dr-body').value,instructions:$('dr-ai').value})
+      .then(function(j){$('dr-subject').value=j.subject;$('dr-body').value=j.body;toast('Propuesta de la IA lista: revísala')})
+      .catch(function(e){$('dr-err').textContent=e.message}).finally(function(){b.disabled=false;b.textContent='✨ Reescribir con IA'});
+  });
+  [['tp-modal','tp-close'],['dr-modal','dr-close'],['cm-modal','cm-close']].forEach(function(p){$(p[1]).addEventListener('click',function(){$(p[0]).classList.add('hidden')});$(p[0]).addEventListener('click',function(e){if(e.target===$(p[0]))$(p[0]).classList.add('hidden')})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')['tp-modal','dr-modal','cm-modal'].forEach(function(i){$(i).classList.add('hidden')})});
+
+  /* Preparar correo desde una reserva */
+  var cmReq=null;
+  $('list').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-mail]');if(!b)return;cmReq=items.filter(function(x){return x.id===b.getAttribute('data-mail')})[0];if(!cmReq)return;
+    if(!cmReq.email){toast('Esta reserva no tiene correo. Usa WhatsApp.');return}
+    var go=function(){$('cm-flow').innerHTML=Object.keys(auto.flows).filter(function(k){return !auto.flows[k].toAdmin}).map(function(k){return '<option value="'+k+'"'+(k===(cmReq.status==='rechazada'?'rechazada':cmReq.status==='aprobada'?'aprobada':'recibida')?' selected':'')+'>'+esc(auto.flows[k].label)+'</option>'}).join('');
+      $('cm-who').textContent=cmReq.name+' · '+cmReq.tour+' · '+cmReq.date;$('cm-modal').classList.remove('hidden')};
+    if(auto)go();else api('/api/admin/automations').then(function(j){auto=j;go()});
+  });
+  function compose(withAi){
+    var bt=withAi?$('cm-ai'):$('cm-go');bt.disabled=true;
+    api('/api/admin/outbox',{action:'compose',requestId:cmReq.id,flow:$('cm-flow').value}).then(function(j){
+      outbox.unshift(j.item);$('cm-modal').classList.add('hidden');openDraft(j.item);
+      if(withAi)$('dr-aibtn').click();
+    }).catch(function(e){toast(e.message)}).finally(function(){bt.disabled=false});
+  }
+  $('cm-go').addEventListener('click',function(){compose(false)});
+  $('cm-ai').addEventListener('click',function(){compose(true)});
 
   load();
 })();

@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const { put } = require('@vercel/blob');
 const { isAdmin, sameOrigin } = require('../../lib/auth');
+const { runFlow } = require('../../lib/mail');
 
 const SOURCES = ['telefono', 'whatsapp', 'walk-in', 'correo', 'otro'];
 const STATUSES = ['pendiente', 'aprobada'];
@@ -33,5 +34,8 @@ module.exports = async (req, res) => {
   if (b.amount !== undefined && b.amount !== '' && Number.isFinite(amt) && amt >= 0 && amt <= 100000) item.amount = Math.round(amt * 100) / 100;
   if (b.paid && item.amount != null) { item.paid = true; item.paidAt = now; }
   await put(`requests/${id}.json`, JSON.stringify(item), { access: 'private', contentType: 'application/json' });
+  if (status === 'aprobada' && item.email && b.notify) {
+    try { await runFlow('aprobada', item); } catch (e) { console.error('mail', e && e.message); }
+  }
   res.status(200).json({ ok: true, item });
 };

@@ -5,126 +5,259 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Panel | Adventure and Water Sports</title>
+<link rel="icon" href="/img/fd7de2c3.png">
 <style>
+  :root{--side:#0B0D10;--side2:#15181D;--sline:#23272E;--stxt:#9AA3AE;--ink:#0F172A;--mut:#64748B;--line:#ECEEF2;--soft:#F7F8FA;--acc:#F7B733;--grn:#22A55A;--red:#E5484D;--blue:#3B82F6}
   *{box-sizing:border-box}
-  body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:#F3F6F7;color:#0B2530}
-  .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
-  aside{background:#0B2530;color:#E3EEEF;padding:22px 14px;display:flex;flex-direction:column;gap:6px}
-  .brand{font-weight:800;color:#F7B733;font-size:15px;padding:6px 10px 18px;letter-spacing:.01em}
-  .nav a,.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:15px;color:#C9D9DE}
-  .nav a:hover,.nav button:hover{background:rgba(255,255,255,.07);color:#FFFFFF}
-  .nav .on{background:rgba(247,183,51,.16);color:#F7B733}
-  .nav .soon{opacity:.5;cursor:default}
-  .nav .soon:hover{background:none;color:#C9D9DE}
-  .tag{margin-left:auto;font-size:11px;background:rgba(255,255,255,.12);border-radius:999px;padding:2px 8px}
-  .side-foot{margin-top:auto;font-size:12px;color:#8FA7AE;padding:10px}
-  .side-foot button{all:unset;cursor:pointer;color:#F7B733;font-weight:700;font-size:13px}
-  main{padding:28px clamp(16px,3vw,40px);min-width:0}
-  h1{margin:0 0 4px;font-size:26px;letter-spacing:-.01em}
-  .sub{color:#4A6570;margin:0 0 22px;font-size:15px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
-  .stat{background:#FFFFFF;border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(11,37,48,.05)}
-  .stat b{display:block;font-size:28px;font-weight:800}
-  .stat span{color:#4A6570;font-size:13px;font-weight:600}
-  .card{background:#FFFFFF;border-radius:18px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 2px rgba(11,37,48,.05),0 8px 24px rgba(11,37,48,.05)}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#FFFFFF;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;background:linear-gradient(90deg,var(--side) 248px,#FFFFFF 248px)}
+  aside{background:var(--side);color:var(--stxt);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#FFFFFF;font-size:15px;padding:4px 10px 22px;letter-spacing:-.01em}
+  .brand i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#F7B733,#4CAF6A);display:inline-flex;align-items:center;justify-content:center;color:#0B0D10;font-style:normal;font-weight:900;font-size:14px}
+  .brand small{display:block;font-weight:500;color:var(--stxt);font-size:12px}
+  .brand-logo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 8px 18px;margin-bottom:6px;border-bottom:1px solid var(--sline)}
+  .brand-logo img{width:150px;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+  .brand-logo small{color:var(--stxt);font-size:12px;font-weight:600;letter-spacing:.02em}
+  .login-logo{display:none;width:150px;height:auto;margin:0 auto 6px}
+  .navlbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#5C6570;padding:10px 12px 6px;font-weight:700}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav a,.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px;color:var(--stxt);transition:background .15s,color .15s}
+  .nav svg{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .nav a:hover,.nav button:hover{background:var(--side2);color:#FFFFFF}
+  .nav .on{background:#FFFFFF;color:var(--side)}
+  .nav .on:hover{background:#FFFFFF;color:var(--side)}
+  .nav .cnt{margin-left:auto;background:var(--acc);color:#0B0D10;border-radius:999px;font-size:11px;font-weight:800;padding:1px 8px}
+  .side-foot{margin-top:auto;border-top:1px solid var(--sline);padding:14px 10px 0;display:flex;align-items:center;gap:10px;font-size:13px}
+  .side-foot .av{width:34px;height:34px;border-radius:50%;background:var(--side2);display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:800}
+  .side-foot button{all:unset;cursor:pointer;color:var(--acc);font-weight:700;font-size:12px}
+  main{min-width:0;background:#FFFFFF}
+  .topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,3vw,36px)}
+  .crumb{font-size:13px;color:var(--mut)}
+  .crumb b{color:var(--ink)}
+  .topact{display:flex;align-items:center;gap:10px}
+  .today{font-size:13px;color:var(--mut)}
+  .ghost{border:1px solid var(--line);background:#FFFFFF;border-radius:10px;padding:8px 12px;font:600 13px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+  .ghost:hover{background:var(--soft)}
+  .page{padding:26px clamp(16px,3vw,36px) 48px}
+  h1{margin:0 0 4px;font-size:26px;letter-spacing:-.02em;font-weight:800}
+  .sub{color:var(--mut);margin:0 0 22px;font-size:14px}
+  .stats,.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+  .stat,.panel{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+  .stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .stat span{color:var(--mut);font-size:13px;font-weight:600}
+  .kpi{position:relative;overflow:hidden}
+  .kpi .k-top{display:flex;align-items:center;justify-content:space-between;color:var(--mut);font-size:13px;font-weight:600}
+  .kpi .k-ic{width:32px;height:32px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:var(--soft)}
+  .kpi .k-ic svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .kpi .k-val{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:10px 0 2px}
+  .kpi .k-sub{font-size:12px;color:var(--mut)}
+  .up{color:var(--grn);font-weight:700}.down{color:var(--red);font-weight:700}
+  .kpi svg.spark{display:block;width:100%;height:38px;margin-top:10px}
+  .grid{display:grid;gap:14px;margin-bottom:14px}
+  .g-2-1{grid-template-columns:2fr 1fr}
+  .g-3{grid-template-columns:repeat(3,1fr)}
+  .g-2{grid-template-columns:1fr 1fr}
+  .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .ph h3{margin:0;font-size:15px;font-weight:700}
+  .ph .muted{font-size:12px}
+  .seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .seg button{border:0;background:transparent;border-radius:8px;padding:5px 10px;font:600 12px Inter,system-ui,sans-serif;color:var(--mut);cursor:pointer}
+  .seg button.on{background:#FFFFFF;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.08)}
+  .chartbox{position:relative;width:100%}
+  .chartbox svg{display:block;width:100%}
+  .tip{position:absolute;pointer-events:none;background:var(--side);color:#FFFFFF;border-radius:8px;padding:6px 9px;font-size:12px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
+  .tip b{color:var(--acc)}
+  .list-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .list-row:last-child{border-bottom:0}
+  .list-row .lr-main{min-width:0}
+  .list-row .lr-main strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .list-row .lr-main span{color:var(--mut);font-size:12px}
+  .datechip{flex:0 0 auto;width:44px;text-align:center;border-radius:10px;background:var(--soft);border:1px solid var(--line);padding:4px 0;line-height:1.1}
+  .datechip b{display:block;font-size:16px}
+  .datechip span{font-size:10px;text-transform:uppercase;color:var(--mut);font-weight:700}
+  .card{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px;transition:box-shadow .15s ease,border-color .15s ease}
+  .card:hover{border-color:#DDE1E7;box-shadow:0 10px 28px rgba(15,23,42,.06)}
   .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-  .badge{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-  .pendiente{background:#FFF1C2;color:#7A5A00}.aprobada{background:#DDF3E4;color:#0A5A2E}.rechazada{background:#F8DADA;color:#7A1F1F}
-  .btn{border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}
-  .ok{background:#4CAF6A;color:#FFFFFF}.no{background:#E4EBEE;color:#0B2530}.wa{background:#25D366;color:#FFFFFF}
-  .muted{color:#4A6570;font-size:14px}
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .chips button{border:1px solid #D2DDE1;background:#FFFFFF;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px;color:#0B2530}
-  .chips button.on{background:#0B2530;color:#F7B733;border-color:#0B2530}
-  input{padding:11px 14px;border:1px solid #C9D6DB;border-radius:12px;font-size:15px;font-family:inherit}
-  .login{max-width:380px;margin:12vh auto;display:grid;gap:12px;background:#FFFFFF;padding:30px;border-radius:22px;box-shadow:0 20px 50px rgba(11,37,48,.12)}
+  .badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;text-transform:none}
+  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .pendiente{background:#FFF6DD;color:#8A6100}.aprobada{background:#E3F6EA;color:#14703A}.rechazada{background:#FDE7E7;color:#A2262B}
+  .btn{border:0;border-radius:10px;padding:9px 14px;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .ok{background:var(--side);color:#FFFFFF}.ok:hover{background:#262B33}
+  .no{background:var(--soft);color:var(--ink);border:1px solid var(--line)}.no:hover{background:#EEF0F3}
+  .wa{background:#25D366;color:#FFFFFF}
+  .muted{color:var(--mut);font-size:14px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .chips button{border:1px solid var(--line);background:#FFFFFF;border-radius:10px;padding:7px 13px;cursor:pointer;font:600 13px Inter,system-ui,sans-serif;color:var(--mut)}
+  .chips button.on{background:var(--side);color:#FFFFFF;border-color:var(--side)}
+  input,select{padding:10px 13px;border:1px solid var(--line);border-radius:10px;font:14px Inter,system-ui,sans-serif;color:var(--ink);background:#FFFFFF;outline:none}
+  input:focus,select:focus{border-color:#B9C0CA;box-shadow:0 0 0 3px rgba(247,183,51,.22)}
+  .login-wrap{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+  .login-art{background:var(--side);color:#FFFFFF;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+  .login-art h2{font-size:34px;line-height:1.1;margin:0;letter-spacing:-.02em}
+  .login-art p{color:var(--stxt)}
+  .login{max-width:380px;width:100%;margin:auto;display:grid;gap:12px;padding:30px}
   .login h1{margin:0}
+  .login .btn{justify-content:center;padding:12px}
   .hidden{display:none!important}
-  .err{color:#B00020;font-size:14px;min-height:18px}
-  .empty{background:#FFFFFF;border-radius:18px;padding:40px;text-align:center;color:#4A6570}
-  .amt{width:110px;padding:9px 12px}
-  .tour-row{display:grid;grid-template-columns:1fr 120px 130px auto;gap:12px;align-items:center}
-  @media (max-width:800px){.tour-row{grid-template-columns:1fr}}
-  .switch{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+  .err{color:var(--red);font-size:14px;min-height:18px}
+  .empty{border:1px dashed #DDE1E7;border-radius:16px;padding:36px;text-align:center;color:var(--mut);font-size:14px}
+  .amt{width:110px;padding:8px 11px}
+  .tour-row{display:grid;grid-template-columns:1fr 120px 110px minmax(240px,1.2fr);gap:14px;align-items:center}
+  .switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+  .switch input{width:16px;height:16px;accent-color:#0B0D10}
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-  .cal .dow{font-size:12px;font-weight:700;color:#4A6570;text-align:center;padding:4px 0}
-  .cal .day{background:#FFFFFF;border:1px solid #E1EAED;border-radius:12px;min-height:72px;padding:6px;cursor:pointer;text-align:left;font:inherit;color:#0B2530}
-  .cal .day.out{opacity:.38}
-  .cal .day.today{border-color:#F7B733}
-  .cal .day.sel{box-shadow:0 0 0 2px #0B2530 inset}
+  .cal .dow{font-size:11px;font-weight:700;color:var(--mut);text-align:center;padding:4px 0;text-transform:uppercase;letter-spacing:.06em}
+  .cal .day{background:#FFFFFF;border:1px solid var(--line);border-radius:12px;min-height:84px;padding:8px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:border-color .15s,background .15s}
+  .cal .day:hover{border-color:#C9CFD8}
+  .cal .day.out{background:var(--soft);color:#A6AEB9}
+  .cal .day.today .n{background:var(--acc);border-radius:999px;padding:1px 7px}
+  .cal .day.sel{border-color:var(--side);box-shadow:0 0 0 1px var(--side) inset}
   .cal .n{font-size:13px;font-weight:700}
-  .cal .dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:6px}
+  .cal .dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:8px}
   .cal .dot2{width:8px;height:8px;border-radius:50%;display:inline-block}
   .calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-  .calhead button{background:#FFFFFF;border:1px solid #C9D6DB;border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit;font-weight:700}
+  .calhead strong{text-transform:capitalize;font-size:17px}
+  .calhead button{background:#FFFFFF;border:1px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer;font:700 15px Inter,system-ui,sans-serif}
   .dayitems{margin-top:14px}
-  .crm-card{background:#FFFFFF;border-radius:16px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 2px rgba(11,37,48,.06)}
+  .crm-card{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
   .crm-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
-  .crm-top select{padding:8px 10px;border:1px solid #C9D6DB;border-radius:10px;font:inherit;background:#fff}
-  .note{font-size:13px;border-left:3px solid #F7B733;padding:6px 10px;margin:6px 0;background:#FAFBFC;border-radius:8px}
+  .crm-top select{padding:8px 10px}
+  .note{font-size:13px;border-left:3px solid var(--acc);padding:6px 10px;margin:6px 0;background:var(--soft);border-radius:8px}
   .noteform{display:flex;gap:8px;margin-top:8px}
   .noteform input{flex:1;min-width:0}
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
   .toolbar input{flex:1;min-width:200px}
-  .toolbar select{padding:11px 14px;border:1px solid #C9D6DB;border-radius:12px;font-size:15px;background:#FFFFFF;font-family:inherit}
-  .charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
   .chart h3{margin:0 0 12px;font-size:15px}
-  .bar{display:grid;grid-template-columns:150px 1fr 36px;gap:10px;align-items:center;margin:8px 0;font-size:13px;cursor:pointer}
-  .bar .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#4A6570}
-  .bar .track{background:#EEF3F5;border-radius:999px;height:10px;overflow:hidden}
-  .bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#F7B733,#4CAF6A);transition:width .5s ease}
+  .bar{display:grid;grid-template-columns:minmax(90px,160px) 1fr 44px;gap:10px;align-items:center;margin:9px 0;font-size:13px;cursor:pointer}
+  .bar .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+  .bar .track{display:block;background:var(--soft);border-radius:999px;height:8px;overflow:hidden}
+  .bar .fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F7B733,#4CAF6A);transition:width .6s ease}
   .bar .n{font-weight:700;text-align:right}
-  .bar:hover .lbl{color:#0B2530}
-  .bar.sel .lbl{color:#0B2530;font-weight:700}
+  .bar:hover .lbl,.bar.sel .lbl{color:var(--ink);font-weight:700}
   .donut{display:flex;gap:18px;align-items:center}
-  .donut svg{width:110px;height:110px;flex:0 0 auto}
-  .legend{display:grid;gap:8px;font-size:14px}
+  .donut svg{width:130px;height:130px;flex:0 0 auto}
+  .legend{display:grid;gap:9px;font-size:13px}
   .legend span{display:inline-flex;align-items:center;gap:8px}
-  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-  .card{transition:transform .15s ease,box-shadow .15s ease}
-  .card:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(11,37,48,.06),0 14px 30px rgba(11,37,48,.09)}
+  .legend b{display:inline;font-size:14px;font-weight:800;color:var(--ink)}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  @media (max-width:1100px){.g-3{grid-template-columns:1fr 1fr}.g-2-1{grid-template-columns:1fr}}
   @media (max-width:800px){
-    .cal .day{min-height:52px;padding:4px}
+    .g-3,.g-2,.charts{grid-template-columns:1fr}
+    .tour-row{grid-template-columns:1fr}
+    .cal .day{min-height:54px;padding:5px}
     .cal .dow{font-size:10px}
-    .charts{grid-template-columns:1fr}
-    .app{grid-template-columns:1fr}
-    aside{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}
-    .brand{padding:0 8px;flex:1}
-    .nav{display:flex;gap:4px;overflow-x:auto;width:100%}
-    .nav a,.nav button{padding:8px 10px;font-size:14px;white-space:nowrap}
-    .side-foot{display:none}
+    .app{grid-template-columns:minmax(0,1fr);background:#FFFFFF}
+    aside{min-width:0;width:100%}
+    .kpis{grid-template-columns:1fr 1fr}
+    .kpi .k-val{font-size:22px}
+    .toolbar select,.toolbar .ghost{flex:1 1 45%}
+    .pagehead .acts{width:100%}
+    .pagehead .acts .btn{flex:1;justify-content:center}
+    .res-actions .grp{width:100%}
+    .res-actions .btn{flex:1;justify-content:center}
+    aside{position:sticky;top:0;z-index:10;height:auto;flex-direction:column;padding:12px 12px 8px}
+    .brand-logo{flex-direction:row;justify-content:space-between;padding:0 4px 10px;margin-bottom:4px}
+    .brand-logo img{width:auto;height:42px}
+    .login-logo{display:block}
+    .stats{grid-template-columns:1fr 1fr}
+    .navlbl,.side-foot{display:none}
+    .nav{flex-direction:row;gap:4px;overflow-x:auto;scrollbar-width:none}
+    .nav a,.nav button{padding:8px 11px;font-size:13px;white-space:nowrap}
+    .topbar{position:static}
+    .today{display:none}
+    .login-wrap{grid-template-columns:1fr}
+    .login-art{display:none}
   }
+  .res-card{padding:0;overflow:hidden}
+  .res-head{display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .res-head .datechip{width:50px}
+  .datechip.past{opacity:.55}
+  .res-title{flex:1;min-width:0}
+  .res-title strong{display:block;font-size:16px}
+  .res-title .muted{font-size:13px;text-transform:none}
+  .res-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .tagc{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+  .res-body{padding:14px 18px}
+  .res-client{display:flex;align-items:center;gap:10px}
+  .av2{width:36px;height:36px;border-radius:50%;background:var(--side);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+  .res-note{margin:10px 0 0;font-size:13px;background:var(--soft);border-radius:10px;padding:8px 11px}
+  .res-note.admin{background:#FFF8E6;border-left:3px solid var(--acc)}
+  .paybox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;background:var(--soft);border-top:1px solid var(--line)}
+  .res-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line)}
+  .res-actions .grp{display:flex;gap:6px;flex-wrap:wrap}
+  .pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .pagehead .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .pagehead{margin-bottom:6px}
+  .pagehead .sub{margin-bottom:16px}
+  .modal{position:fixed;inset:0;z-index:50;background:rgba(11,13,16,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal-card{background:#FFFFFF;border-radius:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .modal-head h3{margin:0;font-size:18px}
+  .modal-body{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .modal-body label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--mut)}
+  .modal-body .full{grid-column:1/-1}
+  .modal-body input:disabled,.modal-body select:disabled{background:var(--soft);color:var(--mut)}
+  .modal-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+  .x{border:0;background:var(--soft);width:34px;height:34px;border-radius:10px;font-size:18px;cursor:pointer}
+  #toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--side);color:#FFFFFF;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .2s;z-index:60}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:600px){.modal-body{grid-template-columns:1fr}.res-head{flex-wrap:wrap}.res-badges{justify-content:flex-start;width:100%}}
 </style>
 </head>
 <body>
 
-<section id="login-box" class="login hidden">
+<div id="login-box" class="login-wrap hidden">
+  <div class="login-art"><img src="/img/fd7de2c3.png" alt="Adventure and Water Sports" style="width:220px;height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))"><div><h2>Tus reservas, ventas y clientes en un solo lugar.</h2><p>Aprueba solicitudes, edita tours y sigue tus ventas.</p></div><p style="font-size:12px">Patillas, Puerto Rico</p></div>
+  <section class="login"><img class="login-logo" src="/img/fd7de2c3.png" alt="Adventure and Water Sports">
   <h1>Panel de reservas</h1>
   <p class="muted" style="margin:0">Entra con la contraseña del panel.</p>
   <input id="pass" type="password" placeholder="Contraseña" autocomplete="current-password">
   <button id="login-btn" class="btn ok" type="button">Entrar</button>
   <div id="login-err" class="err"></div>
 </section>
+</div>
 
 <div id="app" class="app hidden">
   <aside>
-    <div class="brand">Adventure · Panel</div>
+    <div class="brand-logo"><img src="/img/fd7de2c3.png" alt="Adventure and Water Sports"><small>Panel de administración</small></div>
+    <div class="navlbl">General</div>
     <nav class="nav" id="nav">
-      <button type="button" data-view="reservas" class="on">Reservas</button>
-      <button type="button" data-view="calendario">Calendario</button>
-      <button type="button" data-view="ventas">Ventas</button>
-      <button type="button" data-view="tours">Tours</button>
-      <button type="button" data-view="crm">CRM</button>
-      <button type="button" data-view="salud">Salud</button>
-      <a href="/" target="_blank" rel="noopener">Ver sitio ↗</a>
+      <button type="button" data-view="resumen" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Resumen</button>
+      <button type="button" data-view="reservas"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></svg>Reservas<span class="cnt hidden" id="nav-pend">0</span></button>
+      <button type="button" data-view="calendario"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Calendario</button>
+      <button type="button" data-view="ventas"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Ventas</button>
+      <button type="button" data-view="crm"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>Clientes (CRM)</button>
+      <button type="button" data-view="tours"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>Tours</button>
+      <button type="button" data-view="salud"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Salud</button>
+      <a href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>Ver sitio</a>
     </nav>
-    <div class="side-foot"><button id="logout" type="button">Cerrar sesión</button></div>
+    <div class="side-foot"><span class="av">A</span><div>Administrador<br><button id="logout" type="button">Cerrar sesión</button></div></div>
   </aside>
 
   <main>
-    <section id="v-reservas">
-      <h1>Reservas</h1>
-      <p class="sub">Solicitudes de reserva directa. Apruébalas y envíale el link de pago al cliente.</p>
+    <div class="topbar"><div class="crumb">Panel / <b id="crumb">Resumen</b></div><div class="topact"><span class="today" id="today"></span><button class="ghost" id="refresh" type="button">↻ Actualizar</button></div></div>
+    <div class="page">
+    <section id="v-resumen">
+      <h1>Resumen</h1>
+      <p class="sub">Cómo va el negocio: solicitudes, ventas y próximas salidas.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid g-2-1">
+        <div class="panel"><div class="ph"><div><h3>Solicitudes recibidas</h3><span class="muted">Por día</span></div><div class="seg" id="range"><button type="button" data-r="7">7 días</button><button type="button" data-r="30" class="on">30 días</button><button type="button" data-r="90">90 días</button></div></div><div id="dash-area"></div></div>
+        <div class="panel"><div class="ph"><h3>Estado de las solicitudes</h3></div><div id="dash-donut"></div></div>
+      </div>
+      <div class="grid g-3">
+        <div class="panel"><div class="ph"><h3>Cobrado por mes</h3><span class="muted">Últimos 6 meses</span></div><div id="dash-rev"></div></div>
+        <div class="panel"><div class="ph"><h3>Tours más pedidos</h3><span class="muted">Toca para filtrar</span></div><div id="dash-top"></div></div>
+        <div class="panel"><div class="ph"><h3>Próximas salidas</h3><span class="muted">Aprobadas</span></div><div id="dash-next"></div></div>
+      </div>
+      <div class="panel"><div class="ph"><h3>Actividad reciente</h3></div><div id="dash-recent"></div></div>
+    </section>
+
+    <section id="v-reservas" class="hidden">
+      <div class="pagehead"><div><h1>Reservas</h1>
+      <p class="sub">Solicitudes de la web y reservas que agregas tú. Apruébalas, cobra y escribe al cliente.</p></div>
+      <div class="acts"><button class="btn no" id="export-csv" type="button">⇩ Exportar CSV</button><button class="btn ok" id="new-bk" type="button">＋ Nueva reserva</button></div></div>
       <div class="stats" id="stats"></div>
       <div class="charts">
         <div class="stat chart"><h3>Solicitudes por tour</h3><div id="chart-tours"></div></div>
@@ -133,12 +266,18 @@
       <div class="toolbar">
         <input id="search" type="search" placeholder="Buscar por nombre, correo, teléfono o tour">
         <select id="tour-filter"><option value="">Todos los tours</option></select>
+        <select id="when"><option value="">Cualquier fecha</option><option value="hoy">Hoy</option><option value="manana">Mañana</option><option value="7">Próximos 7 días</option><option value="futuras">Futuras</option><option value="pasadas">Pasadas</option></select>
+        <select id="src"><option value="">Todo origen</option><option value="web">Web</option><option value="manual">Agregadas por mí</option></select>
+        <select id="sort"><option value="recientes">Más recientes</option><option value="fecha">Fecha del tour</option><option value="nombre">Nombre</option></select>
+        <button class="ghost" id="clear-f" type="button">Limpiar</button>
       </div>
       <div class="chips" id="filters">
         <button type="button" data-f="pendiente" class="on">Pendientes</button>
         <button type="button" data-f="aprobada">Aprobadas</button>
         <button type="button" data-f="rechazada">Rechazadas</button>
+        <button type="button" data-f="sinpago">Aprobadas sin pagar</button>
         <button type="button" data-f="todas">Todas</button>
+        <span class="muted" id="res-count" style="margin-left:auto;align-self:center;font-size:13px"></span>
       </div>
       <div id="list"></div>
     </section>
@@ -148,7 +287,7 @@
       <p class="sub">Solo cuentan las reservas marcadas como pagadas, con el monto que anotaste.</p>
       <div class="stats" id="sales-stats"></div>
       <div class="charts">
-        <div class="stat chart"><h3>Ventas por mes</h3><div id="sales-months"></div></div>
+        <div class="stat chart"><h3>Cobrado por mes</h3><div id="sales-months"></div></div>
         <div class="stat chart"><h3>Ventas por tour</h3><div id="sales-tours"></div></div>
       </div>
     </section>
@@ -180,14 +319,40 @@
       <p class="sub">Revisión de configuración, almacenamiento y sitio público.</p>
       <div id="salud-body"></div>
     </section>
+    </div>
   </main>
 </div>
+
+<div id="bk-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+  <form class="modal-card" id="bk-form">
+    <div class="modal-head"><h3 id="bk-title">Nueva reserva</h3><button class="x" type="button" id="bk-close" aria-label="Cerrar">×</button></div>
+    <div class="modal-body">
+      <label class="full">Tour<select id="bk-tour" required></select></label>
+      <label>Fecha<input id="bk-date" type="date" required></label>
+      <label>Hora<input id="bk-time" type="text" placeholder="9:00 AM / Mañana"></label>
+      <label>Personas<input id="bk-guests" type="number" min="1" max="500" required></label>
+      <label>Nombre<input id="bk-name" type="text" required maxlength="100"></label>
+      <label>Teléfono<input id="bk-phone" type="tel" required maxlength="40"></label>
+      <label>Correo<input id="bk-email" type="email" maxlength="120"></label>
+      <div id="bk-create-only" class="full" style="display:contents">
+        <label>Origen<select id="bk-source"><option value="telefono">Teléfono</option><option value="whatsapp">WhatsApp</option><option value="walk-in">En persona</option><option value="correo">Correo</option><option value="otro">Otro</option></select></label>
+        <label>Estado<select id="bk-status"><option value="aprobada">Aprobada</option><option value="pendiente">Pendiente</option></select></label>
+        <label>Monto cobrado ($)<input id="bk-amount" type="number" min="0" step="0.01"></label>
+        <label style="align-content:end"><span class="switch"><input id="bk-paid" type="checkbox"> Ya pagó</span></label>
+      </div>
+      <label class="full">Nota interna (solo tú la ves)<input id="bk-note" type="text" maxlength="600"></label>
+    </div>
+    <div class="modal-foot"><span class="err" id="bk-err"></span><button class="btn ok" id="bk-save" type="submit">Guardar</button></div>
+  </form>
+</div>
+<div id="toast" role="status"></div>
 
 <script>
 (function(){
   var items=[], filter='pendiente', q='', tourSel='';
   var $=function(id){return document.getElementById(id)};
   function show(el,on){el.classList.toggle('hidden',!on)}
+  function cap(s){s=String(s==null?'':s);return s.charAt(0).toUpperCase()+s.slice(1)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function waNumber(phone){var d=String(phone||'').replace(/\D/g,'');if(d.length===10)d='1'+d;return d}
   function waText(it){return 'Hola '+it.name+', recibimos tu solicitud de '+it.tour+' para el '+it.date+(it.time?' ('+it.time+')':'')+' para '+it.guests+' persona(s). Te confirmamos la reserva y te enviamos el enlace de pago.'}
@@ -200,10 +365,20 @@
       '<div class="stat"><b>'+c.aprobada+'</b><span>Aprobadas</span></div>'+
       '<div class="stat"><b>'+c.rechazada+'</b><span>Rechazadas</span></div>'+
       '<div class="stat"><b>'+items.length+'</b><span>Total</span></div>';
+    var np=$('nav-pend');np.textContent=c.pendiente;np.classList.toggle('hidden',!c.pendiente);
   }
 
   function matches(it){
-    if(filter!=='todas'&&it.status!==filter)return false;
+    if(filter==='sinpago'){if(it.status!=='aprobada'||it.paid)return false}
+    else if(filter!=='todas'&&it.status!==filter)return false;
+    if(srcF==='web'&&srcOf(it)!=='web')return false;
+    if(srcF==='manual'&&srcOf(it)==='web')return false;
+    if(whenF){var tk=todayKey(),dt=String(it.date);
+      if(whenF==='hoy'&&dt!==tk)return false;
+      if(whenF==='manana'&&dt!==plusDays(1))return false;
+      if(whenF==='7'&&(dt<tk||dt>plusDays(7)))return false;
+      if(whenF==='futuras'&&dt<tk)return false;
+      if(whenF==='pasadas'&&dt>=tk)return false;}
     if(tourSel&&it.tour!==tourSel)return false;
     if(q){var t=(it.name+' '+it.email+' '+it.phone+' '+it.tour).toLowerCase();if(t.indexOf(q)===-1)return false}
     return true;
@@ -227,26 +402,109 @@
     var sel=$('tour-filter');var cur=sel.value;
     sel.innerHTML='<option value="">Todos los tours</option>'+Object.keys(byTour).sort().map(function(t){return '<option value="'+esc(t)+'"'+(t===cur?' selected':'')+'>'+esc(t)+'</option>'}).join('');
   }
+  var whenF='', srcF='', sortF='recientes';
+  function todayKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function plusDays(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function srcOf(it){return it.source||'web'}
+  var SRC_LBL={web:'Web',telefono:'Teléfono',whatsapp:'WhatsApp','walk-in':'En persona',correo:'Correo',otro:'Otro'};
   function render(){
     renderStats();renderCharts();
     var shown=items.filter(matches);
-    if(!shown.length){$('list').innerHTML='<div class="empty">No hay solicitudes con estos filtros.</div>';return}
+    shown.sort(function(a,b){
+      if(sortF==='fecha')return String(a.date).localeCompare(String(b.date));
+      if(sortF==='nombre')return String(a.name).localeCompare(String(b.name));
+      return String(b.createdAt).localeCompare(String(a.createdAt));
+    });
+    $('res-count').textContent=shown.length+' de '+items.length+' reserva(s)';
+    if(!shown.length){$('list').innerHTML='<div class="empty">No hay reservas con estos filtros.</div>';return}
+    var tk=todayKey();
     $('list').innerHTML=shown.map(function(it){
       var wa='https://wa.me/'+waNumber(it.phone)+'?text='+encodeURIComponent(waText(it));
+      var d=new Date(it.date+'T12:00:00'),past=it.date<tk;
       var actions=it.status==='pendiente'
-        ?'<button class="btn ok" data-act="aprobada" data-id="'+esc(it.id)+'" type="button">Aprobar</button> <button class="btn no" data-act="rechazada" data-id="'+esc(it.id)+'" type="button">Rechazar</button>'
-        :'<button class="btn no" data-act="pendiente" data-id="'+esc(it.id)+'" type="button">Volver a pendiente</button>';
-      return '<article class="card">'+
-        '<div class="row"><strong style="font-size:17px">'+esc(it.tour)+'</strong><span class="badge '+esc(it.status)+'">'+esc(it.status)+'</span></div>'+
-        '<p class="muted" style="margin:8px 0">'+esc(it.date)+(it.time?' · '+esc(it.time):'')+' · '+esc(it.guests)+' persona(s)</p>'+
-        '<p style="margin:0 0 4px"><strong>'+esc(it.name)+'</strong> · '+esc(it.phone)+' · '+esc(it.email)+'</p>'+
-        (it.notes?'<p class="muted" style="margin:6px 0">Notas: '+esc(it.notes)+'</p>':'')+
-        '<p class="muted" style="font-size:12px;margin:6px 0 0">Recibida: '+esc(new Date(it.createdAt).toLocaleString('es-PR'))+'</p>'+
-        (it.status==='aprobada'?'<div class="row" style="margin-top:10px;gap:8px"><span class="badge '+(it.paid?'aprobada':'pendiente')+'">'+(it.paid?'Pagada':'Sin pagar')+'</span>'+(it.paid?'<span class="muted">$'+esc(it.amount)+'</span>':'')+'<input class="amt" type="number" min="0" step="0.01" placeholder="Monto" data-amt="'+esc(it.id)+'" value="'+(it.amount!=null?esc(it.amount):'')+'"> <button class="btn ok" data-paid="'+esc(it.id)+'" data-val="'+(it.paid?'0':'1')+'" type="button">'+(it.paid?'Desmarcar pago':'Marcar pagada')+'</button></div>':'')+
-        '<div class="row" style="margin-top:12px"><div style="display:flex;gap:8px;flex-wrap:wrap">'+actions+'</div>'+
-        '<a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp al cliente</a></div></article>';
+        ?'<button class="btn ok" data-act="aprobada" data-id="'+esc(it.id)+'" type="button">✓ Aprobar</button><button class="btn no" data-act="rechazada" data-id="'+esc(it.id)+'" type="button">✕ Rechazar</button>'
+        :'<button class="btn no" data-act="pendiente" data-id="'+esc(it.id)+'" type="button">↺ Volver a pendiente</button>';
+      return '<article class="card res-card">'+
+        '<div class="res-head"><span class="datechip'+(past?' past':'')+'"><b>'+d.getDate()+'</b><span>'+MES[d.getMonth()]+'</span></span>'+
+        '<div class="res-title"><strong>'+esc(it.tour)+'</strong><span class="muted">'+esc(d.toLocaleDateString('es-PR',{weekday:'long'}))+(it.time?' · '+esc(it.time):'')+' · '+esc(it.guests)+' persona(s)'+(past?' · ya pasó':'')+'</span></div>'+
+        '<div class="res-badges"><span class="badge '+esc(it.status)+'">'+esc(cap(it.status))+'</span><span class="tagc">'+esc(SRC_LBL[srcOf(it)]||srcOf(it))+'</span>'+(it.status==='aprobada'?'<span class="badge '+(it.paid?'aprobada':'pendiente')+'">'+(it.paid?'Pagada '+money(it.amount):'Sin pagar')+'</span>':'')+'</div></div>'+
+        '<div class="res-body"><div class="res-client"><span class="av2">'+esc(String(it.name||'?').charAt(0).toUpperCase())+'</span><div><strong>'+esc(it.name)+'</strong><div class="muted" style="font-size:13px">'+esc(it.phone)+(it.email?' · '+esc(it.email):'')+'</div></div></div>'+
+        (it.notes?'<p class="res-note"><b>Cliente:</b> '+esc(it.notes)+'</p>':'')+
+        (it.adminNote?'<p class="res-note admin"><b>Nota interna:</b> '+esc(it.adminNote)+'</p>':'')+
+        '<p class="muted" style="font-size:12px;margin:8px 0 0">Recibida '+esc(new Date(it.createdAt).toLocaleString('es-PR'))+(it.updatedAt?' · actualizada '+esc(new Date(it.updatedAt).toLocaleString('es-PR')):'')+'</p></div>'+
+        (it.status==='aprobada'?'<div class="paybox"><span class="muted" style="font-size:13px;font-weight:600">Pago</span><input class="amt" type="number" min="0" step="0.01" placeholder="Monto $" data-amt="'+esc(it.id)+'" value="'+(it.amount!=null?esc(it.amount):'')+'"><button class="btn '+(it.paid?'no':'ok')+'" data-paid="'+esc(it.id)+'" data-val="'+(it.paid?'0':'1')+'" type="button">'+(it.paid?'Desmarcar pago':'💵 Marcar pagada')+'</button></div>':'')+
+        '<div class="res-actions"><div class="grp">'+actions+'<button class="btn no" data-edit="'+esc(it.id)+'" type="button">✎ Editar</button></div>'+
+        '<div class="grp"><a class="btn no" href="tel:'+esc(String(it.phone||'').replace(/[^\d+]/g,''))+'">📞 Llamar</a>'+(it.email?'<a class="btn no" href="mailto:'+esc(it.email)+'?subject='+encodeURIComponent('Tu reserva: '+it.tour)+'">✉ Correo</a>':'')+
+        '<button class="btn no" data-copy="'+esc(it.id)+'" type="button">⧉ Copiar</button><a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a></div></div></article>';
     }).join('');
   }
+
+  /* Modal crear / editar */
+  var editId=null, tourNames=[];
+  function loadTourNames(){
+    fetch('/api/admin/tours',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(!d)return;tourNames=(d.tours||[]).map(function(t){return t.name});
+      $('bk-tour').innerHTML=tourNames.map(function(n){return '<option>'+esc(n)+'</option>'}).join('');
+    });
+  }
+  function openBk(it){
+    editId=it?it.id:null;
+    $('bk-title').textContent=it?'Editar reserva':'Nueva reserva';
+    $('bk-err').textContent='';
+    var f=$('bk-form');f.reset();
+    ['bk-tour','bk-name','bk-phone','bk-email','bk-source','bk-status'].forEach(function(i){$(i).disabled=!!it});
+    $('bk-create-only').classList.toggle('hidden',!!it);
+    if(it){
+      if(tourNames.indexOf(it.tour)===-1)$('bk-tour').insertAdjacentHTML('afterbegin','<option>'+esc(it.tour)+'</option>');
+      $('bk-tour').value=it.tour;$('bk-date').value=it.date||'';$('bk-time').value=it.time||'';$('bk-guests').value=it.guests||1;
+      $('bk-name').value=it.name||'';$('bk-phone').value=it.phone||'';$('bk-email').value=it.email||'';$('bk-note').value=it.adminNote||'';
+    }else{$('bk-date').value=plusDays(1);$('bk-guests').value=2}
+    $('bk-modal').classList.remove('hidden');
+  }
+  function closeBk(){$('bk-modal').classList.add('hidden')}
+  $('new-bk').addEventListener('click',function(){openBk(null)});
+  $('bk-close').addEventListener('click',closeBk);
+  $('bk-modal').addEventListener('click',function(e){if(e.target===$('bk-modal'))closeBk()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBk()});
+  $('bk-form').addEventListener('submit',function(e){
+    e.preventDefault();$('bk-err').textContent='';
+    var body,url;
+    if(editId){url='/api/admin/update';var cur=items.filter(function(x){return x.id===editId})[0]||{};
+      body={id:editId,status:cur.status,date:$('bk-date').value,time:$('bk-time').value,guests:$('bk-guests').value,adminNote:$('bk-note').value};}
+    else{url='/api/admin/create';
+      body={tour:$('bk-tour').value,date:$('bk-date').value,time:$('bk-time').value,guests:$('bk-guests').value,name:$('bk-name').value,phone:$('bk-phone').value,email:$('bk-email').value,source:$('bk-source').value,status:$('bk-status').value,amount:$('bk-amount').value,paid:$('bk-paid').checked,notes:$('bk-note').value};}
+    var sb=$('bk-save');sb.disabled=true;
+    fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(x){sb.disabled=false;if(!x.ok){$('bk-err').textContent=x.j.error||'No se pudo guardar';return}closeBk();toast(editId?'Reserva actualizada':'Reserva creada');load()})
+      .catch(function(){sb.disabled=false;$('bk-err').textContent='No se pudo guardar'});
+  });
+
+  function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+
+  $('list').addEventListener('click',function(e){
+    var ed=e.target.closest('button[data-edit]');
+    if(ed){var it=items.filter(function(x){return x.id===ed.getAttribute('data-edit')})[0];if(it)openBk(it);return}
+    var cp=e.target.closest('button[data-copy]');
+    if(cp){var c=items.filter(function(x){return x.id===cp.getAttribute('data-copy')})[0];if(!c)return;
+      var txt=c.tour+'\n'+c.date+(c.time?' '+c.time:'')+' · '+c.guests+' persona(s)\n'+c.name+' · '+c.phone+(c.email?' · '+c.email:'')+(c.notes?'\nNotas: '+c.notes:'');
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Datos copiados')}).catch(function(){prompt('Copia los datos:',txt)});}
+  });
+
+  function csvCell(v){v=String(v==null?'':v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  $('export-csv').addEventListener('click',function(){
+    var rows=[['ID','Estado','Origen','Tour','Fecha','Hora','Personas','Nombre','Teléfono','Correo','Notas cliente','Nota interna','Pagada','Monto','Recibida']];
+    items.filter(matches).forEach(function(it){rows.push([it.id,it.status,srcOf(it),it.tour,it.date,it.time,it.guests,it.name,it.phone,it.email,it.notes,it.adminNote,it.paid?'sí':'no',it.amount,it.createdAt])});
+    var blob=new Blob(['﻿'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\n')],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='reservas-'+todayKey()+'.csv';document.body.appendChild(a);a.click();a.remove();
+    toast('CSV descargado');
+  });
+  $('when').addEventListener('change',function(e){whenF=e.target.value;render()});
+  $('src').addEventListener('change',function(e){srcF=e.target.value;render()});
+  $('sort').addEventListener('change',function(e){sortF=e.target.value;render()});
+  $('clear-f').addEventListener('click',function(){q='';tourSel='';whenF='';srcF='';filter='todas';$('search').value='';$('when').value='';$('src').value='';$('tour-filter').value='';
+    [].forEach.call($('filters').querySelectorAll('button'),function(x){x.classList.toggle('on',x.getAttribute('data-f')==='todas')});render()});
+
 
   function showLogin(){show($('login-box'),true);show($('app'),false)}
   function showApp(){show($('login-box'),false);show($('app'),true)}
@@ -257,7 +515,7 @@
       return r.json();
     }).then(function(d){
       if(!d)return;
-      items=d.items||[];showApp();render();renderSales();renderCal();renderCrm();
+      items=d.items||[];showApp();render();renderSales();renderCal();renderCrm();renderResumen();if(!tourNames.length)loadTourNames();
     });
   }
 
@@ -272,7 +530,10 @@
 
   function setView(v){
     [].forEach.call($('nav').querySelectorAll('button[data-view]'),function(b){b.classList.toggle('on',b.getAttribute('data-view')===v)});
-    show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');show($('v-ventas'),v==='ventas');show($('v-tours'),v==='tours');show($('v-calendario'),v==='calendario');show($('v-crm'),v==='crm');
+    var names={resumen:'Resumen',reservas:'Reservas',calendario:'Calendario',ventas:'Ventas',crm:'Clientes (CRM)',tours:'Tours',salud:'Salud'};$('crumb').textContent=names[v]||v;
+    show($('v-resumen'),v==='resumen');show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');show($('v-ventas'),v==='ventas');show($('v-tours'),v==='tours');show($('v-calendario'),v==='calendario');show($('v-crm'),v==='crm');
+    if(v==='resumen')renderResumen();
+    window.scrollTo(0,0);
     if(v==='calendario')renderCal();
     if(v==='crm')loadCrm();
     if(v==='salud')loadHealth();
@@ -311,7 +572,7 @@
     var now=new Date(),m0=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
     var thisMonth=paid.filter(function(it){return (it.paidAt||it.updatedAt||'').slice(0,7)===m0}).reduce(function(a,it){return a+Number(it.amount)},0);
     $('sales-stats').innerHTML=
-      '<div class="stat"><b>$'+total.toFixed(2)+'</b><span>Total cobrado</span></div>'+
+      '<div class="stat"><b>'+money(total)+'</b><span>Total cobrado</span></div>'+
       '<div class="stat"><b>$'+thisMonth.toFixed(2)+'</b><span>Este mes</span></div>'+
       '<div class="stat"><b>'+paid.length+'</b><span>Reservas pagadas</span></div>'+
       '<div class="stat"><b>$'+(paid.length?(total/paid.length).toFixed(2):'0.00')+'</b><span>Ticket promedio</span></div>';
@@ -323,7 +584,7 @@
       var max=Math.max.apply(null,keys.map(function(k){return obj[k]}));
       return keys.slice(0,10).map(function(k){return '<div class="bar"><span class="lbl">'+esc(k)+'</span><span class="track"><span class="fill" style="width:'+Math.round(obj[k]/max*100)+'%"></span></span><span class="n">$'+obj[k].toFixed(0)+'</span></div>'}).join('');
     }
-    $('sales-months').innerHTML=bars(byMonth);
+    var ms=lastMonths(6);vbarChart($('sales-months'),ms.map(function(m){return MES[m.getMonth()]+' '+String(m.getFullYear()).slice(2)}),ms.map(function(m){return byMonth[monthKey(m)]||0}),{money:true});
     $('sales-tours').innerHTML=bars(byTour);
   }
 
@@ -354,7 +615,7 @@
     var list=items.filter(function(it){return it.date===calSel}).sort(function(a,b){return String(a.time||'').localeCompare(String(b.time||''))});
     var d=new Date(calSel+'T12:00:00').toLocaleDateString('es-PR',{weekday:'long',day:'numeric',month:'long'});
     $('cal-day').innerHTML='<h3 style="margin:0 0 10px;text-transform:capitalize">'+esc(d)+'</h3>'+(list.length?list.map(function(it){
-      return '<div class="card" style="margin-bottom:10px"><div class="row"><strong>'+esc(it.tour)+'</strong><span class="badge '+esc(it.status)+'">'+esc(it.status)+'</span></div>'+
+      return '<div class="card" style="margin-bottom:10px"><div class="row"><strong>'+esc(it.tour)+'</strong><span class="badge '+esc(it.status)+'">'+esc(cap(it.status))+'</span></div>'+
         '<p class="muted" style="margin:6px 0 0">'+esc(it.time||'Sin preferencia')+' · '+esc(it.guests)+' persona(s) · '+esc(it.name)+' · '+esc(it.phone)+'</p></div>';
     }).join(''):'<p class="muted">No hay solicitudes este día.</p>');
   }
@@ -466,6 +727,141 @@
       }).join('');
     }).catch(function(){box.innerHTML='<p class="err">No se pudo revisar la salud del sitio.</p>'});
   }
+
+  /* ---------- Chart helpers (SVG, sin librerías) ---------- */
+  var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  function money(n){return '$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0})}
+  function niceMax(v){if(v<=4)return 4;var p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+  function dayKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function lastDays(n){var out=[],d=new Date();d.setHours(12,0,0,0);for(var i=n-1;i>=0;i--){var x=new Date(d);x.setDate(d.getDate()-i);out.push(x)}return out}
+  function lastMonths(n){var out=[],d=new Date();for(var i=n-1;i>=0;i--){out.push(new Date(d.getFullYear(),d.getMonth()-i,1))}return out}
+  function monthKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+
+  function attachTip(box,svg,pts,fmtLabel){
+    var tip=document.createElement('div');tip.className='tip';box.appendChild(tip);
+    var guide=svg.querySelector('.guide'),dotc=svg.querySelector('.hdot');
+    svg.addEventListener('mousemove',function(e){
+      var r=svg.getBoundingClientRect(),x=e.clientX-r.left,best=0,bd=1e9;
+      pts.forEach(function(p,i){var d=Math.abs(p.x-x);if(d<bd){bd=d;best=i}});
+      var p=pts[best];
+      tip.innerHTML=fmtLabel(best);tip.style.left=p.x+'px';tip.style.top=p.y+'px';tip.style.opacity=1;
+      if(guide){guide.setAttribute('x1',p.x);guide.setAttribute('x2',p.x);guide.style.opacity=1}
+      if(dotc){dotc.setAttribute('cx',p.x);dotc.setAttribute('cy',p.y);dotc.style.opacity=1}
+    });
+    svg.addEventListener('mouseleave',function(){tip.style.opacity=0;if(guide)guide.style.opacity=0;if(dotc)dotc.style.opacity=0});
+  }
+
+  var gid=0;
+  function areaChart(el,labels,vals,o){
+    o=o||{};var W=Math.max(el.clientWidth||600,260),H=o.h||230,L=40,R=12,T=14,B=28;
+    var max=niceMax(Math.max.apply(null,[0].concat(vals))),n=vals.length,cw=W-L-R,ch=H-T-B;
+    var x=function(i){return L+(n<=1?cw/2:i*cw/(n-1))},y=function(v){return T+ch-(v/max)*ch};
+    var id='g'+(++gid),color=o.color||'#F7B733';
+    var grid='';for(var g=0;g<=4;g++){var gv=max*g/4,gy=y(gv);grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+gy+'" y2="'+gy+'" stroke="#EEF0F3"/><text x="'+(L-8)+'" y="'+(gy+4)+'" text-anchor="end" font-size="11" fill="#94A3B8">'+(o.money?money(gv):Math.round(gv))+'</text>'}
+    var step=Math.ceil(n/(W<500?4:7)),xl='';labels.forEach(function(l,i){if(i%step===0||i===n-1)xl+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#94A3B8">'+esc(l)+'</text>'});
+    var pts=vals.map(function(v,i){return {x:x(i),y:y(v)}});
+    var line=pts.map(function(p,i){return (i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)}).join(' ');
+    var areaP=line+' L'+x(n-1)+' '+(T+ch)+' L'+x(0)+' '+(T+ch)+' Z';
+    el.innerHTML='<div class="chartbox"><svg viewBox="0 0 '+W+' '+H+'" height="'+H+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".35"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+grid+
+      '<path d="'+areaP+'" fill="url(#'+id+')"/><path d="'+line+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'+
+      '<line class="guide" y1="'+T+'" y2="'+(T+ch)+'" stroke="#CBD2DB" stroke-dasharray="3 3" style="opacity:0"/><circle class="hdot" r="5" fill="#FFFFFF" stroke="'+color+'" stroke-width="2.5" style="opacity:0"/>'+xl+'</svg></div>';
+    var box=el.firstChild;attachTip(box,box.firstChild,pts,function(i){return esc(o.tipLabels?o.tipLabels[i]:labels[i])+' · <b>'+(o.money?money(vals[i]):vals[i])+'</b>'+(o.unit?' '+o.unit:'')});
+  }
+
+  function vbarChart(el,labels,vals,o){
+    o=o||{};var W=Math.max(el.clientWidth||400,240),H=o.h||220,L=44,R=8,T=14,B=28;
+    var max=niceMax(Math.max.apply(null,[0].concat(vals))),n=vals.length,cw=W-L-R,ch=H-T-B,slot=cw/n,bw=Math.min(34,slot*0.58);
+    var y=function(v){return T+ch-(v/max)*ch};
+    var grid='';for(var g=0;g<=4;g++){var gv=max*g/4,gy=y(gv);grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+gy+'" y2="'+gy+'" stroke="#EEF0F3"/><text x="'+(L-8)+'" y="'+(gy+4)+'" text-anchor="end" font-size="11" fill="#94A3B8">'+(o.money?money(gv):Math.round(gv))+'</text>'}
+    var bars='',pts=[];
+    vals.forEach(function(v,i){var cx=L+slot*i+slot/2,top=y(v),h=Math.max(T+ch-top,v>0?2:0);pts.push({x:cx,y:top});
+      bars+='<rect x="'+(cx-bw/2)+'" y="'+top+'" width="'+bw+'" height="'+h+'" rx="6" fill="'+(i===n-1?'#0B0D10':'#F7B733')+'"/>'+
+        '<text x="'+cx+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#94A3B8">'+esc(labels[i])+'</text>'});
+    el.innerHTML='<div class="chartbox"><svg viewBox="0 0 '+W+' '+H+'" height="'+H+'">'+grid+bars+'</svg></div>';
+    var box=el.firstChild;attachTip(box,box.firstChild,pts,function(i){return esc(labels[i])+' · <b>'+(o.money?money(vals[i]):vals[i])+'</b>'});
+  }
+
+  function spark(vals,color){
+    var W=200,H=38,n=vals.length,max=Math.max.apply(null,[1].concat(vals));
+    var pts=vals.map(function(v,i){return [(n<=1?W/2:i*W/(n-1)),H-3-(v/max)*(H-6)]});
+    var d=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');
+    var id='s'+(++gid);
+    return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".28"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L'+W+' '+H+' L0 '+H+' Z" fill="url(#'+id+')"/><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+  }
+
+  function donutSvg(parts,center,sub){
+    var total=parts.reduce(function(a,p){return a+p.v},0)||1,a=0,segs='';
+    parts.forEach(function(p){var frac=p.v/total,dash=frac*100;if(dash>0)segs+='<circle r="15.9155" cx="21" cy="21" fill="transparent" stroke="'+p.c+'" stroke-width="4.2" stroke-dasharray="'+Math.max(dash-0.6,0.01)+' '+(100-Math.max(dash-0.6,0.01))+'" stroke-dashoffset="'+(25-a*100)+'" stroke-linecap="butt"/>';a+=frac});
+    return '<svg viewBox="0 0 42 42" aria-hidden="true"><circle r="15.9155" cx="21" cy="21" fill="transparent" stroke="#F1F3F6" stroke-width="4.2"/>'+segs+'<text x="21" y="21.5" text-anchor="middle" font-size="8" font-weight="800" fill="#0F172A">'+center+'</text><text x="21" y="27" text-anchor="middle" font-size="3.2" fill="#64748B">'+sub+'</text></svg>';
+  }
+
+  var IC={
+    inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    money:'<path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+    check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M21.5 20a6.5 6.5 0 0 0-4-6"/>'
+  };
+  function kpi(icon,label,val,sub,sparkVals,color){
+    return '<div class="stat kpi"><div class="k-top"><span>'+label+'</span><span class="k-ic"><svg viewBox="0 0 24 24">'+IC[icon]+'</svg></span></div><div class="k-val">'+val+'</div><div class="k-sub">'+sub+'</div>'+(sparkVals?spark(sparkVals,color||'#F7B733'):'')+'</div>';
+  }
+  function delta(cur,prev){
+    if(!prev&&!cur)return '<span>sin cambios</span>';
+    if(!prev)return '<span class="up">nuevo</span> vs. 30 días antes';
+    var p=Math.round((cur-prev)/prev*100);
+    return '<span class="'+(p>=0?'up':'down')+'">'+(p>=0?'▲ ':'▼ ')+Math.abs(p)+'%</span> vs. 30 días antes';
+  }
+
+  /* ---------- Resumen ---------- */
+  var range=30;
+  function renderResumen(){
+    if($('v-resumen').classList.contains('hidden'))return;
+    var now=Date.now(),D=86400000;
+    var c30=0,p30=0,pend=0,apr=0,rej=0,guests=0,rev=0,revMonth=0,m0=monthKey(new Date());
+    items.forEach(function(it){
+      var t=Date.parse(it.createdAt||0);
+      if(now-t<=30*D)c30++;else if(now-t<=60*D)p30++;
+      if(it.status==='pendiente')pend++;
+      if(it.status==='aprobada'){apr++;guests+=Number(it.guests)||0}
+      if(it.status==='rechazada')rej++;
+      if(it.paid&&it.amount!=null){rev+=Number(it.amount);if((it.paidAt||it.updatedAt||'').slice(0,7)===m0)revMonth+=Number(it.amount)}
+    });
+    var d14=lastDays(14).map(function(d){var k=dayKey(d);return items.filter(function(it){return (it.createdAt||'').slice(0,10)===k}).length});
+    var rate=(apr+rej)?Math.round(apr/(apr+rej)*100):0;
+    $('kpis').innerHTML=
+      kpi('inbox','Solicitudes (30 días)',c30,delta(c30,p30),d14,'#F7B733')+
+      kpi('clock','Pendientes',pend,pend?'Necesitan tu respuesta':'Todo al día',null)+
+      kpi('money','Cobrado',money(rev),money(revMonth)+' este mes',lastMonths(6).map(function(m){var k=monthKey(m);return items.filter(function(it){return it.paid&&(it.paidAt||it.updatedAt||'').slice(0,7)===k}).reduce(function(a,it){return a+Number(it.amount||0)},0)}),'#22A55A')+
+      kpi('check','Tasa de aprobación',rate+'%',apr+' aprobadas · '+rej+' rechazadas',null)+
+      kpi('users','Personas confirmadas',guests,'En reservas aprobadas',null);
+
+    var days=lastDays(range),labels=[],tips=[],vals=[];
+    days.forEach(function(d){var k=dayKey(d);labels.push(d.getDate()+' '+MES[d.getMonth()]);tips.push(d.toLocaleDateString('es-PR',{weekday:'short',day:'numeric',month:'short'}));vals.push(items.filter(function(it){return (it.createdAt||'').slice(0,10)===k}).length)});
+    areaChart($('dash-area'),labels,vals,{tipLabels:tips,unit:'solicitud(es)'});
+
+    var st={pendiente:pend,aprobada:apr,rechazada:rej};
+    $('dash-donut').innerHTML='<div class="donut" style="flex-direction:column;gap:14px">'+donutSvg([{v:pend,c:'#F7B733'},{v:apr,c:'#22A55A'},{v:rej,c:'#E5484D'}],items.length,'solicitudes')+
+      '<div class="legend" style="width:100%">'+[['pendiente','#F7B733'],['aprobada','#22A55A'],['rechazada','#E5484D']].map(function(x){var pc=items.length?Math.round(st[x[0]]/items.length*100):0;return '<span style="justify-content:space-between;width:100%"><span style="display:inline-flex;align-items:center;gap:8px"><i class="dot" style="background:'+x[1]+'"></i>'+x[0].charAt(0).toUpperCase()+x[0].slice(1)+'</span><b>'+st[x[0]]+' <small class="muted" style="font-size:12px">('+pc+'%)</small></b></span>'}).join('')+'</div></div>';
+
+    var months=lastMonths(6);
+    vbarChart($('dash-rev'),months.map(function(m){return MES[m.getMonth()]}),months.map(function(m){var k=monthKey(m);return items.filter(function(it){return it.paid&&(it.paidAt||it.updatedAt||'').slice(0,7)===k}).reduce(function(a,it){return a+Number(it.amount||0)},0)}),{money:true});
+
+    var byTour={};items.forEach(function(it){byTour[it.tour]=(byTour[it.tour]||0)+1});
+    var tk=Object.keys(byTour).sort(function(a,b){return byTour[b]-byTour[a]}).slice(0,6),tmax=Math.max.apply(null,[1].concat(tk.map(function(t){return byTour[t]})));
+    $('dash-top').innerHTML=tk.length?tk.map(function(t){return '<div class="bar" data-go-tour="'+esc(t)+'"><span class="lbl">'+esc(t)+'</span><span class="track"><span class="fill" style="width:'+Math.round(byTour[t]/tmax*100)+'%"></span></span><span class="n">'+byTour[t]+'</span></div>'}).join(''):'<div class="empty">Aún no hay solicitudes.</div>';
+
+    var todayK=dayKey(new Date());
+    var next=items.filter(function(it){return it.status==='aprobada'&&it.date>=todayK}).sort(function(a,b){return a.date.localeCompare(b.date)}).slice(0,6);
+    $('dash-next').innerHTML=next.length?next.map(function(it){var d=new Date(it.date+'T12:00:00');return '<div class="list-row"><span class="datechip"><b>'+d.getDate()+'</b><span>'+MES[d.getMonth()]+'</span></span><span class="lr-main" style="flex:1"><strong>'+esc(it.tour)+'</strong><span>'+esc(it.name)+' · '+esc(it.guests)+' persona(s)'+(it.time?' · '+esc(it.time):'')+'</span></span><span class="badge '+(it.paid?'aprobada':'pendiente')+'">'+(it.paid?'Pagada':'Sin pagar')+'</span></div>'}).join(''):'<div class="empty">No hay salidas aprobadas próximas.</div>';
+
+    var recent=items.slice().sort(function(a,b){return String(b.updatedAt||b.createdAt).localeCompare(String(a.updatedAt||a.createdAt))}).slice(0,6);
+    $('dash-recent').innerHTML=recent.length?recent.map(function(it){var t=it.updatedAt||it.createdAt;return '<div class="list-row"><span class="lr-main"><strong>'+esc(it.name)+' · '+esc(it.tour)+'</strong><span>'+esc(new Date(t).toLocaleString('es-PR',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))+' · para el '+esc(it.date)+'</span></span><span class="badge '+esc(it.status)+'">'+esc(cap(it.status))+'</span></div>'}).join(''):'<div class="empty">Sin actividad todavía.</div>';
+  }
+  $('range').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(!b)return;range=Number(b.getAttribute('data-r'));[].forEach.call($('range').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});renderResumen()});
+  $('dash-top').addEventListener('click',function(e){var b=e.target.closest('[data-go-tour]');if(!b)return;tourSel=b.getAttribute('data-go-tour');filter='todas';[].forEach.call($('filters').querySelectorAll('button'),function(x){x.classList.toggle('on',x.getAttribute('data-f')==='todas')});setView('reservas');render()});
+  $('refresh').addEventListener('click',function(){load()});
+  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){renderResumen();if(!$('v-ventas').classList.contains('hidden'))renderSales()},150)});
+  $('today').textContent=new Date().toLocaleDateString('es-PR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
   load();
 })();

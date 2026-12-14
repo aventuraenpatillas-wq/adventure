@@ -23,6 +23,18 @@ module.exports = async (req, res) => {
   if (req.body.paid !== undefined) item.paid = !!req.body.paid;
   if (req.body.paid === true && !item.paidAt) item.paidAt = new Date().toISOString();
   if (req.body.paid === false) item.paidAt = null;
+  if (req.body.adminNote !== undefined) item.adminNote = String(req.body.adminNote).trim().slice(0, 1000);
+  if (req.body.date !== undefined) {
+    const d = String(req.body.date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || isNaN(Date.parse(d))) return res.status(400).json({ error: 'Fecha inválida' });
+    item.date = d;
+  }
+  if (req.body.time !== undefined) item.time = String(req.body.time).trim().slice(0, 40);
+  if (req.body.guests !== undefined) {
+    const g = parseInt(req.body.guests, 10);
+    if (!(g >= 1 && g <= 500)) return res.status(400).json({ error: 'Personas inválidas' });
+    item.guests = g;
+  }
   item.updatedAt = new Date().toISOString();
   await put(pathname, JSON.stringify(item), {
     access: 'private',

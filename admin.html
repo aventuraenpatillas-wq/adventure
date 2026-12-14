@@ -41,6 +41,12 @@
   </section>
 
   <section id="panel" class="hidden">
+    <div class="filters" id="tabs">
+      <button type="button" data-tab="reservas" class="on">Reservas</button>
+      <button type="button" data-tab="salud">Salud</button>
+    </div>
+    <div id="salud-view" class="hidden"></div>
+    <div id="reservas-view">
     <div class="filters" id="filters">
       <button type="button" data-f="pendiente" class="on">Pendientes</button>
       <button type="button" data-f="aprobada">Aprobadas</button>
@@ -48,6 +54,7 @@
       <button type="button" data-f="todas">Todas</button>
     </div>
     <div id="list"></div>
+    </div>
   </section>
 </main>
 
@@ -125,6 +132,22 @@
     fetch('/api/admin/update',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({id:b.getAttribute('data-id'),status:b.getAttribute('data-act')})})
       .then(function(r){if(!r.ok)throw new Error('fail');return load()})
       .catch(function(){b.disabled=false;alert('No se pudo guardar. Intenta de nuevo.')});
+  });
+
+  function loadHealth(){
+    var box=$('salud-view');box.innerHTML='<p class="muted">Revisando…</p>';
+    fetch('/api/admin/health',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
+      box.innerHTML='<p class="muted">Revisado: '+esc(new Date(d.checkedAt).toLocaleString('es-PR'))+'</p>'+d.checks.map(function(c){
+        return '<div class="card"><div class="row"><strong>'+esc(c.name)+'</strong><span class="badge '+(c.ok?'aprobada':'rechazada')+'">'+(c.ok?'OK':'Revisar')+'</span></div><p class="muted" style="margin:6px 0 0">'+esc(c.detail)+'</p></div>';
+      }).join('');
+    }).catch(function(){box.innerHTML='<p class="err">No se pudo revisar la salud del sitio.</p>'});
+  }
+  $('tabs').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-tab]');if(!b)return;
+    [].forEach.call($('tabs').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});
+    var salud=b.getAttribute('data-tab')==='salud';
+    show($('reservas-view'),!salud);show($('salud-view'),salud);
+    if(salud)loadHealth();
   });
 
   load();

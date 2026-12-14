@@ -471,7 +471,7 @@
       <div class="stats" id="crm-kpis"></div>
       <div class="toolbar"><input id="crm-search" type="search" placeholder="Buscar por nombre, correo, teléfono o etiqueta">
         <select id="crm-sort"><option value="reciente">Actividad reciente</option><option value="gasto">Más cobrado</option><option value="reservas">Más reservas</option><option value="proxima">Próxima salida</option><option value="nombre">Nombre</option></select></div>
-      <div class="chips" id="crm-segs"><button type="button" data-seg="todos" class="on">Todos</button><button type="button" data-seg="seguimiento">Seguimiento hoy</button><button type="button" data-seg="proxima">Con próxima salida</button><button type="button" data-seg="recurrentes">Recurrentes</button><button type="button" data-seg="vip">VIP</button><button type="button" data-seg="nuevo">Nuevos</button><button type="button" data-seg="contactado">Contactados</button><button type="button" data-seg="cliente">Clientes</button><button type="button" data-seg="inactivo">Inactivos</button><span class="muted" id="crm-count" style="margin-left:auto;align-self:center;font-size:13px"></span></div>
+      <div class="chips" id="crm-segs"><button type="button" data-seg="todos" class="on">Todos</button><button type="button" data-seg="seguimiento">Seguimiento hoy</button><button type="button" data-seg="proxima">Con próxima salida</button><button type="button" data-seg="recurrentes">Recurrentes</button><button type="button" data-seg="vip">VIP</button><button type="button" data-seg="sinresena">Sin reseña</button><button type="button" data-seg="nuevo">Nuevos</button><button type="button" data-seg="contactado">Contactados</button><button type="button" data-seg="cliente">Clientes</button><button type="button" data-seg="inactivo">Inactivos</button><span class="muted" id="crm-count" style="margin-left:auto;align-self:center;font-size:13px"></span></div>
       <div id="crm-list"></div>
     </section>
 
@@ -970,7 +970,7 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
   function clientKey(it){return String(it.email||'').trim().toLowerCase()}
   function loadCrm(){
     var need=[api('/api/admin/crm')];if(!invs.length)need.push(api('/api/admin/invoices').catch(function(){return null}));if(!outbox.length)need.push(api('/api/admin/outbox').catch(function(){return null}));
-    Promise.all(need).then(function(r){crmData=r[0].crm||{};r.slice(1).forEach(function(x){if(!x)return;if(x.settings){invs=x.items||[];invSet=x.settings;invMethods=x.methods||[]}else if(x.items)outbox=x.items});renderCrm();if(crmKey)renderClient()}).catch(function(e){toast(e.message)});
+    return Promise.all(need).then(function(r){crmData=r[0].crm||{};r.slice(1).forEach(function(x){if(!x)return;if(x.settings){invs=x.items||[];invSet=x.settings;invMethods=x.methods||[]}else if(x.items)outbox=x.items});renderCrm();if(crmKey)renderClient()}).catch(function(e){toast(e.message)});
   }
   function buildClients(){
     var map={},tk=todayKey();
@@ -982,7 +982,7 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
       if((it.createdAt||'')>c.last){c.last=it.createdAt||'';c.name=it.name;c.phone=it.phone}
       if(it.status==='aprobada'&&it.date>=tk&&(!c.next||it.date<c.next))c.next=it.date;
     });
-    clients=Object.keys(map).map(function(k){var c=map[k],cr=crmData[k]||{};c.status=cr.status||'nuevo';c.tags=cr.tags||[];c.notes=cr.notes||[];c.followUp=cr.followUp||'';c.count=c.reqs.length;return c});
+    clients=Object.keys(map).map(function(k){var c=map[k],cr=crmData[k]||{};c.status=cr.status||'nuevo';c.tags=cr.tags||[];c.reviewed=!!cr.reviewed;c.reviewAskedAt=cr.reviewAskedAt||'';c.came=c.reqs.some(function(it){return it.status==='aprobada'&&it.date<todayKey()});c.notes=cr.notes||[];c.followUp=cr.followUp||'';c.count=c.reqs.length;return c});
     var spends=clients.map(function(c){return c.paid}).sort(function(a,b){return b-a}),vipMin=spends.length>=5?spends[Math.floor(spends.length*0.1)]:Infinity;
     clients.forEach(function(c){c.vip=c.paid>0&&c.paid>=vipMin});
   }
@@ -992,9 +992,10 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
     var rec=clients.filter(function(c){return c.count>1}).length,fut=clients.filter(function(c){return c.next}).length,newM=clients.filter(function(c){return String(c.first).slice(0,7)===m0}).length;
     var payers=clients.filter(function(c){return c.paid>0}),avg=payers.length?payers.reduce(function(a,c){return a+c.paid},0)/payers.length:0;
     var due=clients.filter(function(c){return c.followUp&&c.followUp<=tk}).length;
-    $('crm-kpis').innerHTML='<div class="stat"><b>'+clients.length+'</b><span>Clientes</span></div><div class="stat"><b>'+newM+'</b><span>Nuevos este mes</span></div><div class="stat"><b>'+rec+'</b><span>Recurrentes</span></div><div class="stat"><b>'+fut+'</b><span>Con próxima salida</span></div><div class="stat"><b>'+money(avg)+'</b><span>Valor promedio</span></div>'+(due?'<div class="stat" style="border-color:#F1C7C6"><b style="color:var(--red)">'+due+'</b><span>Seguimientos para hoy</span></div>':'');
+    $('crm-kpis').innerHTML='<div class="stat"><b>'+clients.length+'</b><span>Clientes</span></div><div class="stat"><b>'+newM+'</b><span>Nuevos este mes</span></div><div class="stat"><b>'+rec+'</b><span>Recurrentes</span></div><div class="stat"><b>'+fut+'</b><span>Con próxima salida</span></div><div class="stat"><b>'+money(avg)+'</b><span>Valor promedio</span></div>'+'<div class="stat"><b>'+clients.filter(function(c){return c.reviewed}).length+'/'+clients.filter(function(c){return c.came}).length+'</b><span>Dejaron reseña</span></div>'+(due?'<div class="stat" style="border-color:#F1C7C6"><b style="color:var(--red)">'+due+'</b><span>Seguimientos para hoy</span></div>':'');
     var list=clients.filter(function(c){
       if(crmSeg==='recurrentes'&&c.count<2)return false;if(crmSeg==='proxima'&&!c.next)return false;if(crmSeg==='vip'&&!c.vip)return false;
+      if(crmSeg==='sinresena'&&!(c.came&&!c.reviewed))return false;
       if(crmSeg==='seguimiento'&&!(c.followUp&&c.followUp<=tk))return false;
       if(['nuevo','contactado','cliente','inactivo'].indexOf(crmSeg)>=0&&c.status!==crmSeg)return false;
       return !crmQ||(c.name+' '+c.key+' '+c.phone+' '+c.tags.join(' ')).toLowerCase().indexOf(crmQ)!==-1;
@@ -1040,6 +1041,7 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
       '<div class="cl-stats"><div><b>'+c.count+'</b><span>Reservas</span></div><div><b>'+money(c.paid)+'</b><span>Cobrado</span></div><div><b>'+c.guests+'</b><span>Personas</span></div><div><b>'+(c.next||'—')+'</b><span>Próxima</span></div></div>'+
       '<div class="cl-sec"><div class="formgrid two"><label>Estado<select data-cl="status">'+['nuevo','contactado','cliente','inactivo'].map(function(s){return '<option value="'+s+'"'+(s===c.status?' selected':'')+'>'+CST[s][0]+'</option>'}).join('')+'</select></label>'+
         '<label>Recordarme hacer seguimiento<input type="date" data-cl="follow" value="'+esc(c.followUp)+'"></label></div></div>'+
+      '<div class="cl-sec"><span class="lbl">Reseña</span><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px"><label class="switch"><input type="checkbox" data-cl="reviewed"'+(c.reviewed?' checked':'')+'> Ya dejó reseña</label>'+(c.came&&!c.reviewed?'<button class="btn no" type="button" data-cl="askreview">⭐ Pedir reseña</button>':'')+(c.reviewAskedAt?'<span class="muted" style="font-size:12px">Pedida el '+esc(new Date(c.reviewAskedAt).toLocaleDateString('es-PR'))+'</span>':'')+'</div></div>'+
       '<div class="cl-sec"><span class="lbl">Etiquetas</span><div class="tagrow edit">'+c.tags.map(function(t){return '<span class="tagc">'+esc(t)+' <button type="button" data-untag="'+esc(t)+'" aria-label="Quitar">×</button></span>'}).join('')+
         '<input type="text" data-cl="tag" list="cl-tagsug" placeholder="+ etiqueta" maxlength="30"><datalist id="cl-tagsug"><option>Familia</option><option>Grupo</option><option>Turista</option><option>Local</option><option>Repite</option><option>Cumpleaños</option><option>Corporativo</option></datalist></div></div>'+
       '<div class="cl-sec"><span class="lbl">Nueva nota</span><div class="noteform"><input type="text" data-cl="note" placeholder="Llamada, acuerdo, preferencia…" maxlength="500"><button class="btn ok" type="button" data-cl="addnote">Agregar</button></div></div>'+
@@ -1050,6 +1052,7 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
   $('cl-drawer').addEventListener('click',function(e){if(e.target===$('cl-drawer')){$('cl-drawer').classList.add('hidden');crmKey=null}});
   $('cl-body').addEventListener('change',function(e){
     if(e.target.matches('[data-cl=status]'))crmPost({status:e.target.value},'Estado guardado');
+    if(e.target.matches('[data-cl=reviewed]'))crmPost({reviewed:e.target.checked},e.target.checked?'¡Reseña anotada!':'Reseña desmarcada');
     if(e.target.matches('[data-cl=follow]'))crmPost({followUp:e.target.value},e.target.value?'Seguimiento: '+e.target.value:'Seguimiento quitado');
   });
   $('cl-body').addEventListener('keydown',function(e){
@@ -1062,6 +1065,8 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
     var dn=e.target.closest('[data-delnote]');if(dn){if(confirm('¿Borrar esta nota?'))crmPost({deleteNote:dn.getAttribute('data-delnote')},'Nota borrada');return}
     var b=e.target.closest('[data-cl]');if(!b||b.tagName==='SELECT'||b.tagName==='INPUT')return;var a=b.getAttribute('data-cl');
     var cl=clients.filter(function(x){return x.key===crmKey})[0];if(!cl)return;
+    if(a==='askreview'){var last=cl.reqs.filter(function(it){return it.status==='aprobada'&&it.date<todayKey()}).sort(function(x,y){return String(y.date).localeCompare(String(x.date))})[0];if(!last)return;
+      api('/api/admin/outbox',{action:'compose',requestId:last.id,flow:'gracias'}).then(function(j){outbox.unshift(j.item);crmPost({reviewAsked:true});$('cl-drawer').classList.add('hidden');openDraft(j.item)}).catch(function(er){toast(er.message)});return}
     if(a==='addnote'){var inp=$('cl-body').querySelector('[data-cl=note]'),t=inp.value.trim();if(t)crmPost({note:t},'Nota guardada')}
     if(a==='book'){$('cl-drawer').classList.add('hidden');setView('reservas');openBk(null);$('bk-name').value=cl.name;$('bk-phone').value=cl.phone||'';$('bk-email').value=cl.key}
     if(a==='inv'){$('cl-drawer').classList.add('hidden');var go=function(){openInvEditor(null,{client:{name:cl.name,email:cl.key,phone:cl.phone}})};if(invSet)go();else api('/api/admin/invoices').then(function(d){invSet=d.settings;invMethods=d.methods;invs=d.items;go()})}
@@ -1595,7 +1600,7 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
   });
 
   A.api=api;A.$=$;A.esc=esc;A.cap=cap;A.money=money;A.toast=toast;A.todayKey=todayKey;A.plusDays=plusDays;A.setView=setView;A.csvCell=csvCell;A.load=load;A.render=render;
-  A.items=function(){return items};A.tours=function(){return tours};A.loadTours=loadTours;A.openBk=openBk;A.m2=m2;A.vbarChart=vbarChart;A.areaChart=areaChart;A.lastMonths=lastMonths;A.monthKey=monthKey;A.MES=MES;A.donutSvg=donutSvg;A.invoices=function(){return invs};
+  A.items=function(){return items};A.tours=function(){return tours};A.loadTours=loadTours;A.openBk=openBk;A.m2=m2;A.vbarChart=vbarChart;A.areaChart=areaChart;A.lastMonths=lastMonths;A.monthKey=monthKey;A.MES=MES;A.donutSvg=donutSvg;A.invoices=function(){return invs};A.clients=function(){buildClients();return clients};A.crm=function(){return crmData};A.loadCrm=loadCrm;A.openDraft=openDraft;A.outbox=function(){return outbox};
   A.addNav=function(view,label,icon,before){var nav=$('nav');if(nav.querySelector('[data-view="'+view+'"]'))return;var b=document.createElement('button');b.type='button';b.setAttribute('data-view',view);
     b.innerHTML='<svg viewBox="0 0 24 24">'+icon+'</svg>'+esc(label)+'<span class="cnt hidden" id="nav-'+view+'-cnt">0</span>';var ref=before?nav.querySelector('[data-view="'+before+'"]'):null;nav.insertBefore(b,ref||nav.querySelector('a'))};
   A.addSection=function(html){var d=document.createElement('div');d.innerHTML=html;var page=document.querySelector('.page');while(d.firstChild)page.appendChild(d.firstChild)};
@@ -1607,5 +1612,6 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
 </script>
 <script src="/admin/ops.js"></script>
 <script src="/admin/money.js"></script>
+<script src="/admin/clients.js"></script>
 </body>
 </html>

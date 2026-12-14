@@ -18,6 +18,7 @@ function publicView(it, settings) {
     code: code(it.id), tour: it.tour, date: it.date, time: it.time || '', guests: it.guests,
     name: (it.name || '').split(' ')[0], status: it.status, paid: !!it.paid, amount: it.paid ? it.amount : null,
     notes: it.notes || '', paymentInfo: settings.paymentInfo || '',
+    waiverSigned: !!it.waiverSignedAt,
     clientRequest: it.clientRequest && !it.clientRequest.resolvedAt ? { type: it.clientRequest.type, at: it.clientRequest.at } : null,
   };
 }
@@ -27,6 +28,18 @@ module.exports = async (req, res) => {
   res.setHeader('X-Robots-Tag', 'noindex');
   const { settings } = await loadConfig();
 
+  if (req.method === 'GET' && req.query.unsub) {
+    // Darse de baja de promociones (enlace en cada campaña)
+    const { validUnsub } = require('../../lib/unsub');
+    const email = String(req.query.unsub).toLowerCase().slice(0, 160);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    const page = (msg) => '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Promociones</title></head><body style="font-family:Arial,sans-serif;background:#F4F8F9;margin:0;padding:60px 16px"><div style="max-width:480px;margin:auto;background:#fff;border-radius:16px;padding:28px;text-align:center"><img src="/img/logo-sm.png" alt="" style="width:160px"><p style="font-size:17px">' + msg + '</p><a href="/" style="color:#145A34;font-weight:700">Volver al sitio</a></div></body></html>';
+    if (!validUnsub(email, String(req.query.t || ''))) return res.status(400).send(page('Este enlace no es válido.'));
+    const { readJson, writeJson } = require('../../lib/store');
+    const list = await readJson('config/unsubscribed.json', []);
+    if (!list.includes(email)) { list.push(email); await writeJson('config/unsubscribed.json', list); }
+    return res.status(200).send(page('Listo. Ya no te enviaremos promociones. Seguirás recibiendo los correos de tus reservas.'));
+  }
   if (req.method === 'GET') {
     const r = String(req.query.r || ''), t = String(req.query.t || '');
     if (!ID.test(r) || !validToken(r, t)) return res.status(404).json({ error: 'Enlace no válido o vencido' });

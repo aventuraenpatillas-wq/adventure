@@ -122,6 +122,7 @@
       <div class="actions">
         <button class="btn dark" type="button" id="ics">📅 Agregar a mi calendario</button>
         <a class="btn wa" id="wa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <a class="btn primary" id="waiver-btn" href="#">✍ Firmar exención</a>
         <button class="btn ghost" type="button" id="open-change">✎ Pedir un cambio</button>
         <button class="btn danger" type="button" id="open-cancel">Cancelar reserva</button>
       </div>
@@ -162,6 +163,7 @@
     $('pay-info').textContent=b.paid?'¡Gracias!':(b.paymentInfo||'Te enviamos las instrucciones de pago por WhatsApp.');
     $('wa').href='https://wa.me/17877104297?text='+encodeURIComponent('Hola, tengo una pregunta sobre mi reserva '+b.code+' ('+b.tour+', '+b.date+').');
     var active=b.status!=='rechazada'&&!past;
+    $('waiver-btn').href='/waiver.html?r='+encodeURIComponent(R)+'&t='+encodeURIComponent(T);$('waiver-btn').textContent=b.waiverSigned?'✅ Exención firmada':'✍ Firmar exención';show('waiver-btn',b.status!=='rechazada'&&b.status!=='cancelada');
     show('open-change',active);show('open-cancel',active);show('ics',b.status!=='rechazada');
     if(b.clientRequest){$('pending-req').textContent='Recibimos tu pedido de '+b.clientRequest.type+'. Te contestamos pronto.';show('pending-req',true)}else show('pending-req',false);
   }

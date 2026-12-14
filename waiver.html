@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Exención de responsabilidad | Adventure and Water Sports</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0B2530;--ink:#0F172A;--mut:#4A6570;--line:#E3EAED;--soft:#F4F8F9;--yel:#F7B733;--grn:#145A34;--red:#C0392B}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased}
+  header{background:var(--navy);padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+  header img{height:60px;width:auto;display:block}
+  header a{color:#E3EEEF;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px}
+  main{max-width:760px;margin:22px auto 50px;padding:0 16px;display:grid;gap:14px}
+  .card{background:#FFFFFF;border-radius:20px;padding:22px;box-shadow:0 1px 2px rgba(11,37,48,.06),0 14px 34px rgba(11,37,48,.08)}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,4vw,32px);margin:0 0 6px;letter-spacing:-.01em}
+  h2{font-size:18px;margin:0 0 12px}
+  .sub{color:var(--mut);margin:0}
+  .text{white-space:pre-line;line-height:1.6;font-size:15px;max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:16px;background:#FCFDFD}
+  label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
+  input[type=text],input[type=email],input[type=tel]{padding:12px 14px;border:1px solid #C9D6DB;border-radius:12px;font:15px Inter,system-ui,sans-serif;color:var(--ink);width:100%}
+  input:focus{outline:none;border-color:#7FA3AD;box-shadow:0 0 0 3px rgba(247,183,51,.25)}
+  .prow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;margin-bottom:8px}
+  .prow .mn{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
+  .x{border:0;background:var(--soft);width:38px;height:38px;border-radius:10px;font-size:18px;cursor:pointer}
+  .btn{border:0;border-radius:999px;padding:13px 22px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .primary{background:var(--grn);color:var(--yel)}.primary:disabled{opacity:.5;cursor:default}
+  .ghost{background:var(--soft);color:var(--navy);border:1px solid var(--line)}
+  .pad{position:relative;border:2px dashed #9FB3BA;border-radius:14px;background:#FFFFFF;touch-action:none}
+  .pad canvas{display:block;width:100%;height:200px;border-radius:12px;cursor:crosshair}
+  .pad span{position:absolute;left:16px;bottom:12px;color:#9FB3BA;font-size:13px;pointer-events:none}
+  .acc{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:500;color:var(--ink)}
+  .acc input{width:20px;height:20px;margin-top:2px;accent-color:#145A34;flex:0 0 auto}
+  .err{color:var(--red);font-size:14px;min-height:18px;margin:0}
+  .done{text-align:center}
+  .done .ic{font-size:52px}
+  .hidden{display:none!important}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:600px){.grid2{grid-template-columns:1fr}.prow{grid-template-columns:1fr auto}.prow .mn{grid-column:1}}
+</style>
+</head>
+<body>
+<header><a href="/" aria-label="Inicio" style="border:0;padding:0"><img src="/img/logo-sm.webp" alt="Adventure and Water Sports"></a><a href="/mi-reserva.html" id="back">Mi reserva</a></header>
+<main>
+  <section class="card"><h1 id="w-title">Exención de responsabilidad</h1><p class="sub" id="w-sub">Cargando…</p></section>
+  <section class="card hidden" id="err-card"><h2>No pudimos abrir este enlace</h2><p class="sub">Escríbenos por WhatsApp al 787-710-4297 y te lo enviamos de nuevo.</p></section>
+  <section class="card done hidden" id="done-card"><div class="ic">✅</div><h2>¡Exención firmada!</h2><p class="sub" id="done-txt"></p><p style="margin-top:16px"><a class="btn ghost" id="done-back" href="/mi-reserva.html">Ver mi reserva</a></p></section>
+  <form id="wform" class="hidden" style="display:grid;gap:14px">
+    <section class="card"><h2>Lee con calma</h2><div class="text" id="w-body"></div></section>
+    <section class="card">
+      <h2>Participantes</h2>
+      <p class="sub" style="margin:-6px 0 12px">Escribe el nombre completo de cada persona que va al tour. Marca a los menores de 18 años.</p>
+      <div id="plist"></div>
+      <button class="btn ghost" type="button" id="padd">＋ Agregar persona</button>
+    </section>
+    <section class="card" style="display:grid;gap:12px">
+      <h2 style="margin:0">Tu firma</h2>
+      <div class="grid2"><label>Tu nombre completo<input type="text" id="signer" maxlength="120" required autocomplete="name"></label><label>Teléfono (opcional)<input type="tel" id="phone" maxlength="40" autocomplete="tel"></label></div>
+      <div class="pad"><canvas id="sig" aria-label="Espacio para firmar"></canvas><span id="sig-hint">Firma aquí con el dedo o el mouse</span></div>
+      <div><button class="btn ghost" type="button" id="sig-clear">Borrar firma</button></div>
+      <label class="acc"><input type="checkbox" id="accept"><span>Leí y acepto la exención de responsabilidad, en mi nombre y en el de las personas que anoté.</span></label>
+      <p class="err" id="ferr"></p>
+      <button class="btn primary" type="submit" id="send">Firmar</button>
+    </section>
+  </form>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var q=new URLSearchParams(location.search),R=q.get('r')||'',T=q.get('t')||'',back='/mi-reserva.html?r='+encodeURIComponent(R)+'&t='+encodeURIComponent(T);
+  $('back').href=back;$('done-back').href=back;
+  function fdate(d){var x=new Date(d+'T12:00:00');return x.toLocaleDateString('es-PR',{weekday:'long',day:'numeric',month:'long'})}
+  function prow(name,minor){var d=document.createElement('div');d.className='prow';
+    var i=document.createElement('input');i.type='text';i.maxLength=120;i.placeholder='Nombre y apellido';i.value=name||'';i.setAttribute('data-p','');
+    var l=document.createElement('label');l.className='mn';var c=document.createElement('input');c.type='checkbox';c.checked=!!minor;c.setAttribute('data-m','');l.appendChild(c);l.appendChild(document.createTextNode('Menor'));
+    var x=document.createElement('button');x.type='button';x.className='x';x.textContent='×';x.setAttribute('aria-label','Quitar');x.onclick=function(){if($('plist').children.length>1)d.remove()};
+    d.appendChild(i);d.appendChild(l);d.appendChild(x);$('plist').appendChild(d)}
+  $('padd').onclick=function(){prow('',false)};
+
+  /* Firma en canvas */
+  var cv=$('sig'),ctx,drawn=false,down=false,last=null;
+  function fit(){var r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#0B2530';drawn=false;$('sig-hint').style.display=''}
+  function pos(e){var r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+  cv.addEventListener('pointerdown',function(e){down=true;last=pos(e);cv.setPointerCapture(e.pointerId);e.preventDefault()});
+  cv.addEventListener('pointermove',function(e){if(!down)return;var p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;if(!drawn){drawn=true;$('sig-hint').style.display='none'}});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){cv.addEventListener(ev,function(){down=false})});
+  $('sig-clear').onclick=function(){fit()};
+
+  fetch('/api/public/waiver?r='+encodeURIComponent(R)+'&t='+encodeURIComponent(T)).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})}).then(function(d){
+    $('w-title').textContent=d.waiver.title;
+    $('w-sub').textContent=d.booking.tour+' · '+fdate(d.booking.date)+' · '+d.booking.guests+' persona(s)';
+    if(d.signed){$('done-card').classList.remove('hidden');$('done-txt').textContent='Firmada por '+d.signed.by+' el '+new Date(d.signed.at).toLocaleString('es-PR')+' para: '+d.signed.participants.join(', ')+'.';return}
+    $('w-body').textContent=d.waiver.body;
+    $('signer').value=d.booking.name||'';
+    prow(d.booking.name||'',false);for(var i=1;i<Math.min(d.booking.guests||1,20);i++)prow('',false);
+    $('wform').classList.remove('hidden');fit();window.addEventListener('resize',function(){if(!drawn)fit()});
+  }).catch(function(){$('w-sub').textContent='';$('err-card').classList.remove('hidden')});
+
+  $('wform').addEventListener('submit',function(e){
+    e.preventDefault();$('ferr').textContent='';
+    var ps=[].map.call($('plist').children,function(r){return {name:r.querySelector('[data-p]').value.trim(),minor:r.querySelector('[data-m]').checked}}).filter(function(p){return p.name});
+    if(!ps.length){$('ferr').textContent='Escribe el nombre de cada participante.';return}
+    if(!drawn){$('ferr').textContent='Falta tu firma.';return}
+    if(!$('accept').checked){$('ferr').textContent='Marca que aceptas los términos.';return}
+    $('send').disabled=true;$('send').textContent='Guardando…';
+    fetch('/api/public/waiver',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({r:R,t:T,signer:$('signer').value,phone:$('phone').value,participants:ps,accept:true,signature:cv.toDataURL('image/png')})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})})
+      .then(function(j){$('wform').classList.add('hidden');$('done-card').classList.remove('hidden');$('done-txt').textContent='¡Gracias! Quedó guardada el '+new Date(j.at).toLocaleString('es-PR')+'. Nos vemos en la aventura.';window.scrollTo(0,0)})
+      .catch(function(er){$('ferr').textContent=er.message||'No se pudo guardar.';$('send').disabled=false;$('send').textContent='Firmar'});
+  });
+})();
+</script>
+</body>
+</html>

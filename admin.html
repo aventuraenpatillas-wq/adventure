@@ -42,6 +42,10 @@
   .hidden{display:none!important}
   .err{color:#B00020;font-size:14px;min-height:18px}
   .empty{background:#FFFFFF;border-radius:18px;padding:40px;text-align:center;color:#4A6570}
+  .amt{width:110px;padding:9px 12px}
+  .tour-row{display:grid;grid-template-columns:1fr 120px 130px auto;gap:12px;align-items:center}
+  @media (max-width:800px){.tour-row{grid-template-columns:1fr}}
+  .switch{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
   .toolbar input{flex:1;min-width:200px}
   .toolbar select{padding:11px 14px;border:1px solid #C9D6DB;border-radius:12px;font-size:15px;background:#FFFFFF;font-family:inherit}
@@ -88,7 +92,8 @@
     <nav class="nav" id="nav">
       <button type="button" data-view="reservas" class="on">Reservas</button>
       <button type="button" data-view="calendario" class="soon">Calendario <span class="tag">Pronto</span></button>
-      <button type="button" data-view="tours" class="soon">Tours <span class="tag">Pronto</span></button>
+      <button type="button" data-view="ventas">Ventas</button>
+      <button type="button" data-view="tours">Tours</button>
       <button type="button" data-view="crm" class="soon">CRM <span class="tag">Pronto</span></button>
       <button type="button" data-view="salud">Salud</button>
       <a href="/" target="_blank" rel="noopener">Ver sitio ↗</a>
@@ -116,6 +121,23 @@
         <button type="button" data-f="todas">Todas</button>
       </div>
       <div id="list"></div>
+    </section>
+
+    <section id="v-ventas" class="hidden">
+      <h1>Ventas</h1>
+      <p class="sub">Solo cuentan las reservas marcadas como pagadas, con el monto que anotaste.</p>
+      <div class="stats" id="sales-stats"></div>
+      <div class="charts">
+        <div class="stat chart"><h3>Ventas por mes</h3><div id="sales-months"></div></div>
+        <div class="stat chart"><h3>Ventas por tour</h3><div id="sales-tours"></div></div>
+      </div>
+    </section>
+
+    <section id="v-tours" class="hidden">
+      <h1>Tours</h1>
+      <p class="sub">Cambia el nombre o el precio, u oculta un tour del sitio. Los cambios se ven en la web en pocos minutos.</p>
+      <div class="toolbar"><input id="tour-search" type="search" placeholder="Buscar tour"></div>
+      <div id="tours-list"></div>
     </section>
 
     <section id="v-salud" class="hidden">
@@ -185,6 +207,7 @@
         '<p style="margin:0 0 4px"><strong>'+esc(it.name)+'</strong> · '+esc(it.phone)+' · '+esc(it.email)+'</p>'+
         (it.notes?'<p class="muted" style="margin:6px 0">Notas: '+esc(it.notes)+'</p>':'')+
         '<p class="muted" style="font-size:12px;margin:6px 0 0">Recibida: '+esc(new Date(it.createdAt).toLocaleString('es-PR'))+'</p>'+
+        (it.status==='aprobada'?'<div class="row" style="margin-top:10px;gap:8px"><span class="badge '+(it.paid?'aprobada':'pendiente')+'">'+(it.paid?'Pagada':'Sin pagar')+'</span>'+(it.paid?'<span class="muted">$'+esc(it.amount)+'</span>':'')+'<input class="amt" type="number" min="0" step="0.01" placeholder="Monto" data-amt="'+esc(it.id)+'" value="'+(it.amount!=null?esc(it.amount):'')+'"> <button class="btn ok" data-paid="'+esc(it.id)+'" data-val="'+(it.paid?'0':'1')+'" type="button">'+(it.paid?'Desmarcar pago':'Marcar pagada')+'</button></div>':'')+
         '<div class="row" style="margin-top:12px"><div style="display:flex;gap:8px;flex-wrap:wrap">'+actions+'</div>'+
         '<a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp al cliente</a></div></article>';
     }).join('');
@@ -199,7 +222,7 @@
       return r.json();
     }).then(function(d){
       if(!d)return;
-      items=d.items||[];showApp();render();
+      items=d.items||[];showApp();render();renderSales();
     });
   }
 
@@ -214,8 +237,10 @@
 
   function setView(v){
     [].forEach.call($('nav').querySelectorAll('button[data-view]'),function(b){b.classList.toggle('on',b.getAttribute('data-view')===v)});
-    show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');
+    show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');show($('v-ventas'),v==='ventas');show($('v-tours'),v==='tours');
     if(v==='salud')loadHealth();
+    if(v==='ventas')renderSales();
+    if(v==='tours')loadTours();
   }
   $('nav').addEventListener('click',function(e){
     var b=e.target.closest('button[data-view]');if(!b||b.classList.contains('soon'))return;
@@ -241,6 +266,69 @@
     fetch('/api/admin/update',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({id:b.getAttribute('data-id'),status:b.getAttribute('data-act')})})
       .then(function(r){if(!r.ok)throw new Error('fail');return load()})
       .catch(function(){b.disabled=false;alert('No se pudo guardar. Intenta de nuevo.')});
+  });
+
+  function renderSales(){
+    var paid=items.filter(function(it){return it.paid&&it.amount!=null});
+    var total=paid.reduce(function(a,it){return a+Number(it.amount)},0);
+    var now=new Date(),m0=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+    var thisMonth=paid.filter(function(it){return (it.paidAt||it.updatedAt||'').slice(0,7)===m0}).reduce(function(a,it){return a+Number(it.amount)},0);
+    $('sales-stats').innerHTML=
+      '<div class="stat"><b>$'+total.toFixed(2)+'</b><span>Total cobrado</span></div>'+
+      '<div class="stat"><b>$'+thisMonth.toFixed(2)+'</b><span>Este mes</span></div>'+
+      '<div class="stat"><b>'+paid.length+'</b><span>Reservas pagadas</span></div>'+
+      '<div class="stat"><b>$'+(paid.length?(total/paid.length).toFixed(2):'0.00')+'</b><span>Ticket promedio</span></div>';
+    var byMonth={},byTour={};
+    paid.forEach(function(it){var k=(it.paidAt||it.updatedAt||'').slice(0,7)||'Sin fecha';byMonth[k]=(byMonth[k]||0)+Number(it.amount);byTour[it.tour]=(byTour[it.tour]||0)+Number(it.amount)});
+    function bars(obj){
+      var keys=Object.keys(obj).sort(function(a,b){return obj[b]-obj[a]});
+      if(!keys.length)return '<p class="muted">Aún no hay ventas registradas.</p>';
+      var max=Math.max.apply(null,keys.map(function(k){return obj[k]}));
+      return keys.slice(0,10).map(function(k){return '<div class="bar"><span class="lbl">'+esc(k)+'</span><span class="track"><span class="fill" style="width:'+Math.round(obj[k]/max*100)+'%"></span></span><span class="n">$'+obj[k].toFixed(0)+'</span></div>'}).join('');
+    }
+    $('sales-months').innerHTML=bars(byMonth);
+    $('sales-tours').innerHTML=bars(byTour);
+  }
+
+  var tours=[], tourQ='';
+  function loadTours(){
+    fetch('/api/admin/tours',{credentials:'same-origin'}).then(function(r){if(r.status===401){showLogin();return null}return r.json()}).then(function(d){
+      if(!d)return;tours=d.tours||[];renderTours();
+    });
+  }
+  function renderTours(){
+    var list=tours.filter(function(t){return !tourQ||(t.name||'').toLowerCase().indexOf(tourQ)!==-1});
+    $('tours-list').innerHTML=list.map(function(t){
+      return '<article class="card tour-row" data-pk="'+esc(t.pk)+'">'+
+        '<div><strong>'+esc(t.name)+'</strong><div class="muted" style="font-size:13px">'+esc(t.duration||'')+' · FareHarbor '+esc(t.pk)+'</div></div>'+
+        '<label class="muted" style="font-size:13px">Precio<br><input class="amt" type="number" min="0" step="1" value="'+(t.price!=null?t.price:'')+'" data-price></label>'+
+        '<label class="switch"><input type="checkbox" data-hide '+(t.hidden?'':'checked')+'> Visible</label>'+
+        '<div style="display:flex;gap:8px"><input type="text" value="'+esc(t.name)+'" data-name style="min-width:0;flex:1"><button class="btn ok" data-save type="button">Guardar</button></div>'+
+        '</article>';
+    }).join('')||'<div class="empty">No hay tours con ese nombre.</div>';
+  }
+  function saveTour(card){
+    var pk=card.getAttribute('data-pk');
+    var body={pk:pk,price:card.querySelector('[data-price]').value,name:card.querySelector('[data-name]').value,hidden:!card.querySelector('[data-hide]').checked};
+    return fetch('/api/admin/tours',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error('x');return r});
+  }
+  $('tours-list').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-save]');if(!b)return;
+    var card=b.closest('[data-pk]');b.disabled=true;b.textContent='Guardando…';
+    saveTour(card).then(function(){b.textContent='Guardado ✓';setTimeout(function(){b.textContent='Guardar';b.disabled=false},1200)})
+      .catch(function(){b.textContent='Error';b.disabled=false});
+  });
+  $('tour-search').addEventListener('input',function(e){tourQ=e.target.value.trim().toLowerCase();renderTours()});
+
+  $('list').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-paid]');if(!b)return;
+    var id=b.getAttribute('data-paid'),val=b.getAttribute('data-val')==='1';
+    var amt=document.querySelector('[data-amt="'+id+'"]').value;
+    if(val&&(amt===''||Number(amt)<0)){alert('Escribe el monto cobrado antes de marcarla pagada.');return}
+    b.disabled=true;
+    fetch('/api/admin/update',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({id:id,status:'aprobada',paid:val,amount:amt===''?undefined:amt})})
+      .then(function(r){if(!r.ok)throw new Error('x');return load()})
+      .catch(function(){b.disabled=false;alert('No se pudo guardar.')});
   });
 
   function loadHealth(){

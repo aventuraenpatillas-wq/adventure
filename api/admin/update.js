@@ -15,6 +15,13 @@ module.exports = async (req, res) => {
   if (!current || current.statusCode !== 200) return res.status(404).json({ error: 'No encontrada' });
   const item = JSON.parse(await new Response(current.stream).text());
   item.status = status;
+  if (req.body.amount !== undefined) {
+    const amt = Number(req.body.amount);
+    if (Number.isFinite(amt) && amt >= 0 && amt <= 100000) item.amount = Math.round(amt * 100) / 100;
+  }
+  if (req.body.paid !== undefined) item.paid = !!req.body.paid;
+  if (req.body.paid === true && !item.paidAt) item.paidAt = new Date().toISOString();
+  if (req.body.paid === false) item.paidAt = null;
   item.updatedAt = new Date().toISOString();
   await put(pathname, JSON.stringify(item), {
     access: 'private',

@@ -1,0 +1,182 @@
+[
+ {
+  "pk": "261740",
+  "name": "Kayak y SUP en vida silvestre",
+  "price": 55,
+  "duration": "2 h"
+ },
+ {
+  "pk": "261744",
+  "name": "Snorkel en kayak",
+  "price": 75,
+  "duration": "2 h"
+ },
+ {
+  "pk": "261847",
+  "name": "Jet ski",
+  "price": 130,
+  "duration": "30 min"
+ },
+ {
+  "pk": "261733",
+  "name": "Dinghy privado",
+  "price": 165,
+  "duration": "30 min"
+ },
+ {
+  "pk": "261720",
+  "name": "El Yunque",
+  "price": 125,
+  "duration": "Día completo"
+ },
+ {
+  "pk": "261728",
+  "name": "Tinglar Hike",
+  "price": 75,
+  "duration": "4 h"
+ },
+ {
+  "pk": "261731",
+  "name": "Hiking Patillas Tour",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "261844",
+  "name": "Paddleboarding Tours",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "261835",
+  "name": "Sunny Day / Sunset / Night Paddle Tour",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "382736",
+  "name": "Sunny Tour",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "382000",
+  "name": "Wild Tour",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "382732",
+  "name": "Sunset Tour",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "382738",
+  "name": "Kayak Night Tour",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "261747",
+  "name": "Chinchorreo Tour",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "261736",
+  "name": "ATV Tour through Natural Reserve",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "383022",
+  "name": "Patillas Camping Tour",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "261634",
+  "name": "Culebra Tour · Camping and Snorkeling",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "261706",
+  "name": "Vieques Tour · Bioluminescent Bay with Camping",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "383040",
+  "name": "Adventure to the West of Puerto Rico",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "383051",
+  "name": "Pterocarpus Adventure Tour",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "382755",
+  "name": "Infinity Pool",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "382745",
+  "name": "La Aventura Bike",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "382753",
+  "name": "Fishing Tour",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "382775",
+  "name": "Pedal Boat",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "382777",
+  "name": "Trampolín",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "383020",
+  "name": "Rivers / Lakes Tours",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "383009",
+  "name": "Cultural Experience Tour",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "383041",
+  "name": "San Juan Tour",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "383050",
+  "name": "Adventure Trips Chinchorreo PR",
+  "price": null,
+  "duration": ""
+ },
+ {
+  "pk": "386722",
+  "name": "Aventura 2",
+  "price": null,
+  "duration": ""
+ }
+]

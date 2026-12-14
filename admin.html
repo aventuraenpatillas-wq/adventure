@@ -190,6 +190,20 @@
   .pagehead .acts{display:flex;gap:8px;flex-wrap:wrap}
   .pagehead{margin-bottom:6px}
   .pagehead .sub{margin-bottom:16px}
+  .tablewrap{border:1px solid var(--line);border-radius:16px;overflow:auto}
+  .tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+  .tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);background:var(--soft);padding:11px 14px;border-bottom:1px solid var(--line)}
+  .tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl tbody tr:hover{background:#FCFCFD}
+  .stock{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+  .stock b{font-size:17px}
+  .track.mini{display:block;width:120px;height:6px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .track.mini .fill{display:block;height:100%;background:var(--grn);border-radius:999px}
+  .qty{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:3px}
+  .qty b{min-width:22px;text-align:center}
+  .qb{border:0;background:var(--soft);width:28px;height:28px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer}
+  .qb:hover{background:#E9ECF0}
   .modal{position:fixed;inset:0;z-index:50;background:rgba(11,13,16,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
   .modal-card{background:#FFFFFF;border-radius:18px;width:100%;max-width:560px;max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.3)}
   .modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
@@ -228,6 +242,7 @@
       <button type="button" data-view="calendario"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Calendario</button>
       <button type="button" data-view="ventas"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Ventas</button>
       <button type="button" data-view="crm"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>Clientes (CRM)</button>
+      <button type="button" data-view="inventario"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Inventario</button>
       <button type="button" data-view="tours"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>Tours</button>
       <button type="button" data-view="salud"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Salud</button>
       <a href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>Ver sitio</a>
@@ -307,6 +322,15 @@
       <div id="crm-list"></div>
     </section>
 
+    <section id="v-inventario" class="hidden">
+      <div class="pagehead"><div><h1>Inventario</h1>
+      <p class="sub">Tu equipo: cuántos hay, cuántos están en mantenimiento y cuáles se están acabando.</p></div>
+      <div class="acts"><button class="btn ok" id="inv-add" type="button">＋ Agregar equipo</button></div></div>
+      <div class="stats" id="inv-stats"></div>
+      <div class="toolbar"><input id="inv-search" type="search" placeholder="Buscar equipo"><select id="inv-cat"><option value="">Todas las categorías</option></select></div>
+      <div id="inv-list"></div>
+    </section>
+
     <section id="v-tours" class="hidden">
       <h1>Tours</h1>
       <p class="sub">Cambia el nombre o el precio, u oculta un tour del sitio. Los cambios se ven en la web en pocos minutos.</p>
@@ -343,6 +367,21 @@
       <label class="full">Nota interna (solo tú la ves)<input id="bk-note" type="text" maxlength="600"></label>
     </div>
     <div class="modal-foot"><span class="err" id="bk-err"></span><button class="btn ok" id="bk-save" type="submit">Guardar</button></div>
+  </form>
+</div>
+<div id="iv-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="iv-title">
+  <form class="modal-card" id="iv-form">
+    <div class="modal-head"><h3 id="iv-title">Agregar equipo</h3><button class="x" type="button" id="iv-close" aria-label="Cerrar">×</button></div>
+    <div class="modal-body">
+      <label class="full">Nombre<input id="iv-name" type="text" required maxlength="80" placeholder="Kayak doble, Chaleco adulto…"></label>
+      <label>Categoría<select id="iv-category"></select></label>
+      <label>Cantidad total<input id="iv-total" type="number" min="0" max="10000" required></label>
+      <label>En mantenimiento<input id="iv-maint" type="number" min="0" max="10000" required></label>
+      <label>Avisarme si quedan<input id="iv-min" type="number" min="0" max="10000" required></label>
+      <label class="full">Último servicio<input id="iv-service" type="date"></label>
+      <label class="full">Notas<input id="iv-notes" type="text" maxlength="300" placeholder="Talla, color, número de serie…"></label>
+    </div>
+    <div class="modal-foot"><button class="btn no hidden" id="iv-del" type="button" style="color:var(--red)">Borrar</button><span class="err" id="iv-err"></span><button class="btn ok" type="submit">Guardar</button></div>
   </form>
 </div>
 <div id="toast" role="status"></div>
@@ -530,8 +569,8 @@
 
   function setView(v){
     [].forEach.call($('nav').querySelectorAll('button[data-view]'),function(b){b.classList.toggle('on',b.getAttribute('data-view')===v)});
-    var names={resumen:'Resumen',reservas:'Reservas',calendario:'Calendario',ventas:'Ventas',crm:'Clientes (CRM)',tours:'Tours',salud:'Salud'};$('crumb').textContent=names[v]||v;
-    show($('v-resumen'),v==='resumen');show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');show($('v-ventas'),v==='ventas');show($('v-tours'),v==='tours');show($('v-calendario'),v==='calendario');show($('v-crm'),v==='crm');
+    var names={inventario:'Inventario',resumen:'Resumen',reservas:'Reservas',calendario:'Calendario',ventas:'Ventas',crm:'Clientes (CRM)',tours:'Tours',salud:'Salud'};$('crumb').textContent=names[v]||v;
+    show($('v-resumen'),v==='resumen');show($('v-inventario'),v==='inventario');if(v==='inventario')loadInv();show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');show($('v-ventas'),v==='ventas');show($('v-tours'),v==='tours');show($('v-calendario'),v==='calendario');show($('v-crm'),v==='crm');
     if(v==='resumen')renderResumen();
     window.scrollTo(0,0);
     if(v==='calendario')renderCal();
@@ -862,6 +901,80 @@
   $('refresh').addEventListener('click',function(){load()});
   var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){renderResumen();if(!$('v-ventas').classList.contains('hidden'))renderSales()},150)});
   $('today').textContent=new Date().toLocaleDateString('es-PR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  /* ---------- Inventario ---------- */
+  var inv=[], invCats=[], invQ='', invCat='', invEdit=null;
+  function loadInv(){
+    fetch('/api/admin/inventory',{credentials:'same-origin'}).then(function(r){if(r.status===401){showLogin();return null}return r.json()}).then(function(d){
+      if(!d)return;inv=d.items||[];invCats=d.categories||[];
+      $('inv-cat').innerHTML='<option value="">Todas las categorías</option>'+invCats.map(function(c){return '<option'+(c===invCat?' selected':'')+'>'+esc(c)+'</option>'}).join('');
+      $('iv-category').innerHTML=invCats.map(function(c){return '<option>'+esc(c)+'</option>'}).join('');
+      renderInv();
+    });
+  }
+  function daysSince(d){return d?Math.floor((Date.now()-Date.parse(d+'T12:00:00'))/86400000):null}
+  function renderInv(){
+    var tot=0,avail=0,maint=0,low=0;
+    inv.forEach(function(x){var a=x.total-x.maintenance;tot+=x.total;avail+=a;maint+=x.maintenance;if(a<=x.minimum)low++});
+    $('inv-stats').innerHTML=
+      '<div class="stat"><b>'+inv.length+'</b><span>Artículos</span></div>'+
+      '<div class="stat"><b>'+tot+'</b><span>Unidades en total</span></div>'+
+      '<div class="stat"><b style="color:var(--grn)">'+avail+'</b><span>Disponibles</span></div>'+
+      '<div class="stat"><b style="color:#B7791F">'+maint+'</b><span>En mantenimiento</span></div>'+
+      '<div class="stat"><b style="color:'+(low?'var(--red)':'var(--ink)')+'">'+low+'</b><span>Con stock bajo</span></div>';
+    var list=inv.filter(function(x){return (!invCat||x.category===invCat)&&(!invQ||(x.name+' '+x.category+' '+(x.notes||'')).toLowerCase().indexOf(invQ)!==-1)})
+      .sort(function(a,b){return a.category.localeCompare(b.category)||a.name.localeCompare(b.name)});
+    if(!list.length){$('inv-list').innerHTML='<div class="empty">'+(inv.length?'No hay artículos con ese filtro.':'Aún no tienes equipos. Toca “Agregar equipo” para empezar (kayaks, chalecos, jet skis…).')+'</div>';return}
+    $('inv-list').innerHTML='<div class="tablewrap"><table class="tbl"><thead><tr><th>Equipo</th><th>Categoría</th><th>Disponibles</th><th>Mantenimiento</th><th>Último servicio</th><th></th></tr></thead><tbody>'+
+      list.map(function(x){
+        var a=x.total-x.maintenance,pct=x.total?Math.round(a/x.total*100):0,lowx=a<=x.minimum,ds=daysSince(x.lastService);
+        return '<tr data-inv="'+esc(x.id)+'"><td><strong>'+esc(x.name)+'</strong>'+(x.notes?'<div class="muted" style="font-size:12px">'+esc(x.notes)+'</div>':'')+'</td>'+
+          '<td><span class="tagc">'+esc(x.category)+'</span></td>'+
+          '<td><div class="stock"><b>'+a+'</b><span class="muted" style="font-size:12px">de '+x.total+'</span>'+(lowx?'<span class="badge rechazada">Bajo</span>':'')+'</div><span class="track mini"><span class="fill" style="width:'+pct+'%;'+(lowx?'background:var(--red)':'')+'"></span></span></td>'+
+          '<td><div class="qty"><button type="button" class="qb" data-m="-1" aria-label="Menos en mantenimiento">−</button><b>'+x.maintenance+'</b><button type="button" class="qb" data-m="1" aria-label="Más en mantenimiento">+</button></div></td>'+
+          '<td>'+(x.lastService?esc(x.lastService)+'<div class="muted" style="font-size:12px'+(ds>90?';color:var(--red)':'')+'">hace '+ds+' días</div>':'<span class="muted">—</span>')+'</td>'+
+          '<td style="text-align:right;white-space:nowrap"><button class="btn no" type="button" data-iedit>✎ Editar</button></td></tr>';
+      }).join('')+'</tbody></table></div>';
+  }
+  function saveInv(item,okMsg){
+    return fetch('/api/admin/inventory',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(item)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(x){if(!x.ok)throw new Error(x.j.error||'No se pudo guardar');inv=x.j.items||inv;renderInv();if(okMsg)toast(okMsg)});
+  }
+  function openInv(x){
+    invEdit=x?x.id:null;$('iv-title').textContent=x?'Editar equipo':'Agregar equipo';$('iv-err').textContent='';
+    $('iv-form').reset();$('iv-del').classList.toggle('hidden',!x);
+    if(x){$('iv-name').value=x.name;$('iv-category').value=x.category;$('iv-total').value=x.total;$('iv-maint').value=x.maintenance;$('iv-min').value=x.minimum;$('iv-service').value=x.lastService||'';$('iv-notes').value=x.notes||''}
+    else{$('iv-total').value=1;$('iv-maint').value=0;$('iv-min').value=0}
+    $('iv-modal').classList.remove('hidden');
+  }
+  function closeInv(){$('iv-modal').classList.add('hidden')}
+  $('inv-add').addEventListener('click',function(){openInv(null)});
+  $('iv-close').addEventListener('click',closeInv);
+  $('iv-modal').addEventListener('click',function(e){if(e.target===$('iv-modal'))closeInv()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeInv()});
+  $('iv-form').addEventListener('submit',function(e){
+    e.preventDefault();$('iv-err').textContent='';
+    saveInv({id:invEdit||undefined,name:$('iv-name').value,category:$('iv-category').value,total:$('iv-total').value,maintenance:$('iv-maint').value,minimum:$('iv-min').value,lastService:$('iv-service').value,notes:$('iv-notes').value},invEdit?'Equipo actualizado':'Equipo agregado')
+      .then(closeInv).catch(function(err){$('iv-err').textContent=err.message});
+  });
+  $('iv-del').addEventListener('click',function(){
+    var x=inv.filter(function(i){return i.id===invEdit})[0];if(!x)return;
+    if(!confirm('¿Borrar “'+x.name+'” del inventario? No se puede deshacer.'))return;
+    fetch('/api/admin/inventory',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action:'delete',id:x.id})})
+      .then(function(r){return r.json()}).then(function(j){inv=j.items||inv.filter(function(i){return i.id!==x.id});renderInv();closeInv();toast('Equipo borrado')});
+  });
+  $('inv-list').addEventListener('click',function(e){
+    var tr=e.target.closest('tr[data-inv]');if(!tr)return;
+    var x=inv.filter(function(i){return i.id===tr.getAttribute('data-inv')})[0];if(!x)return;
+    if(e.target.closest('[data-iedit]')){openInv(x);return}
+    var qb=e.target.closest('button[data-m]');
+    if(qb){var m=x.maintenance+Number(qb.getAttribute('data-m'));if(m<0||m>x.total)return;
+      var upd={};for(var k in x)upd[k]=x[k];upd.maintenance=m;
+      saveInv(upd,m>x.maintenance?'1 unidad a mantenimiento':'1 unidad disponible').catch(function(err){toast(err.message)});}
+  });
+  $('inv-search').addEventListener('input',function(e){invQ=e.target.value.trim().toLowerCase();renderInv()});
+  $('inv-cat').addEventListener('change',function(e){invCat=e.target.value;renderInv()});
 
   load();
 })();

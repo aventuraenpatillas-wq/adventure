@@ -42,7 +42,27 @@
   .hidden{display:none!important}
   .err{color:#B00020;font-size:14px;min-height:18px}
   .empty{background:#FFFFFF;border-radius:18px;padding:40px;text-align:center;color:#4A6570}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .toolbar input{flex:1;min-width:200px}
+  .toolbar select{padding:11px 14px;border:1px solid #C9D6DB;border-radius:12px;font-size:15px;background:#FFFFFF;font-family:inherit}
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+  .chart h3{margin:0 0 12px;font-size:15px}
+  .bar{display:grid;grid-template-columns:150px 1fr 36px;gap:10px;align-items:center;margin:8px 0;font-size:13px;cursor:pointer}
+  .bar .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#4A6570}
+  .bar .track{background:#EEF3F5;border-radius:999px;height:10px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#F7B733,#4CAF6A);transition:width .5s ease}
+  .bar .n{font-weight:700;text-align:right}
+  .bar:hover .lbl{color:#0B2530}
+  .bar.sel .lbl{color:#0B2530;font-weight:700}
+  .donut{display:flex;gap:18px;align-items:center}
+  .donut svg{width:110px;height:110px;flex:0 0 auto}
+  .legend{display:grid;gap:8px;font-size:14px}
+  .legend span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .card{transition:transform .15s ease,box-shadow .15s ease}
+  .card:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(11,37,48,.06),0 14px 30px rgba(11,37,48,.09)}
   @media (max-width:800px){
+    .charts{grid-template-columns:1fr}
     .app{grid-template-columns:1fr}
     aside{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}
     .brand{padding:0 8px;flex:1}
@@ -81,6 +101,14 @@
       <h1>Reservas</h1>
       <p class="sub">Solicitudes de reserva directa. Apruébalas y envíale el link de pago al cliente.</p>
       <div class="stats" id="stats"></div>
+      <div class="charts">
+        <div class="stat chart"><h3>Solicitudes por tour</h3><div id="chart-tours"></div></div>
+        <div class="stat chart"><h3>Estado de las solicitudes</h3><div class="donut" id="chart-status"></div></div>
+      </div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Buscar por nombre, correo, teléfono o tour">
+        <select id="tour-filter"><option value="">Todos los tours</option></select>
+      </div>
       <div class="chips" id="filters">
         <button type="button" data-f="pendiente" class="on">Pendientes</button>
         <button type="button" data-f="aprobada">Aprobadas</button>
@@ -100,7 +128,7 @@
 
 <script>
 (function(){
-  var items=[], filter='pendiente';
+  var items=[], filter='pendiente', q='', tourSel='';
   var $=function(id){return document.getElementById(id)};
   function show(el,on){el.classList.toggle('hidden',!on)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -117,10 +145,35 @@
       '<div class="stat"><b>'+items.length+'</b><span>Total</span></div>';
   }
 
+  function matches(it){
+    if(filter!=='todas'&&it.status!==filter)return false;
+    if(tourSel&&it.tour!==tourSel)return false;
+    if(q){var t=(it.name+' '+it.email+' '+it.phone+' '+it.tour).toLowerCase();if(t.indexOf(q)===-1)return false}
+    return true;
+  }
+  function renderCharts(){
+    var byTour={},byStatus={pendiente:0,aprobada:0,rechazada:0};
+    items.forEach(function(it){byTour[it.tour]=(byTour[it.tour]||0)+1;if(byStatus[it.status]!=null)byStatus[it.status]++});
+    var tours=Object.keys(byTour).sort(function(a,b){return byTour[b]-byTour[a]});
+    var max=Math.max.apply(null,[1].concat(tours.map(function(t){return byTour[t]})));
+    $('chart-tours').innerHTML=tours.length?tours.slice(0,8).map(function(t){
+      return '<div class="bar'+(tourSel===t?' sel':'')+'" data-tour="'+esc(t)+'" title="Ver solicitudes de '+esc(t)+'"><span class="lbl">'+esc(t)+'</span><span class="track"><span class="fill" style="width:'+Math.round(byTour[t]/max*100)+'%"></span></span><span class="n">'+byTour[t]+'</span></div>';
+    }).join(''):'<p class="muted">Aún no hay solicitudes.</p>';
+    var total=items.length||1,colors={pendiente:'#F7B733',aprobada:'#4CAF6A',rechazada:'#D9534F'};
+    var a=0,segs='';
+    ['pendiente','aprobada','rechazada'].forEach(function(k){
+      var frac=byStatus[k]/total,dash=frac*100,off=-a*100;a+=frac;
+      segs+='<circle r="15.9" cx="18" cy="18" fill="transparent" stroke="'+colors[k]+'" stroke-width="5" stroke-dasharray="'+dash+' '+(100-dash)+'" stroke-dashoffset="'+off+'" transform="rotate(-90 18 18)"/>';
+    });
+    $('chart-status').innerHTML='<svg viewBox="0 0 36 36" aria-hidden="true"><circle r="15.9" cx="18" cy="18" fill="transparent" stroke="#EEF3F5" stroke-width="5"/>'+segs+'<text x="18" y="20" text-anchor="middle" font-size="7" font-weight="800" fill="#0B2530">'+items.length+'</text></svg>'+
+      '<div class="legend">'+['pendiente','aprobada','rechazada'].map(function(k){return '<span><i class="dot" style="background:'+colors[k]+'"></i>'+k.charAt(0).toUpperCase()+k.slice(1)+': <b>'+byStatus[k]+'</b></span>'}).join('')+'</div>';
+    var sel=$('tour-filter');var cur=sel.value;
+    sel.innerHTML='<option value="">Todos los tours</option>'+Object.keys(byTour).sort().map(function(t){return '<option value="'+esc(t)+'"'+(t===cur?' selected':'')+'>'+esc(t)+'</option>'}).join('');
+  }
   function render(){
-    renderStats();
-    var shown=items.filter(function(it){return filter==='todas'||it.status===filter});
-    if(!shown.length){$('list').innerHTML='<div class="empty">No hay solicitudes en esta vista.</div>';return}
+    renderStats();renderCharts();
+    var shown=items.filter(matches);
+    if(!shown.length){$('list').innerHTML='<div class="empty">No hay solicitudes con estos filtros.</div>';return}
     $('list').innerHTML=shown.map(function(it){
       var wa='https://wa.me/'+waNumber(it.phone)+'?text='+encodeURIComponent(waText(it));
       var actions=it.status==='pendiente'
@@ -169,6 +222,12 @@
     setView(b.getAttribute('data-view'));
   });
 
+  $('search').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();render()});
+  $('tour-filter').addEventListener('change',function(e){tourSel=e.target.value;render()});
+  $('chart-tours').addEventListener('click',function(e){
+    var b=e.target.closest('[data-tour]');if(!b)return;
+    var t=b.getAttribute('data-tour');tourSel=(tourSel===t?'':t);render();
+  });
   $('filters').addEventListener('click',function(e){
     var b=e.target.closest('button[data-f]');if(!b)return;
     filter=b.getAttribute('data-f');

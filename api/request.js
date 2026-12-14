@@ -1,5 +1,6 @@
 const crypto = require('crypto');
 const { put } = require('@vercel/blob');
+const { limited } = require('../lib/ratelimit');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).end();
@@ -9,6 +10,10 @@ module.exports = async (req, res) => {
   const b = req.body || {};
   // Campo trampa: los humanos no lo ven; si viene lleno es un bot. Respondemos OK sin guardar.
   if (b.website) return res.status(200).json({ ok: true });
+  // Máximo 5 solicitudes por IP cada 10 minutos.
+  if (await limited(req, 'request', 5, 600)) {
+    return res.status(429).json({ error: 'Demasiadas solicitudes. Intenta de nuevo en unos minutos o escríbenos por WhatsApp.' });
+  }
   const clean = (v, max) => String(v || '').trim().slice(0, max);
   const r = {
     tour: clean(b.tour, 120),

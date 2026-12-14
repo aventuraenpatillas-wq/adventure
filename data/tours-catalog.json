@@ -37,146 +37,146 @@
  },
  {
   "pk": "261731",
-  "name": "Hiking Patillas Tour",
+  "name": "Senderismo en Patillas",
   "price": null,
-  "duration": ""
+  "duration": "4 h"
  },
  {
   "pk": "261844",
-  "name": "Paddleboarding Tours",
+  "name": "Paddleboard guiado",
   "price": null,
-  "duration": ""
+  "duration": "2 h"
  },
  {
   "pk": "261835",
-  "name": "Sunny Day / Sunset / Night Paddle Tour",
+  "name": "Paddle de día, atardecer o noche",
   "price": null,
-  "duration": ""
+  "duration": "2 h"
  },
  {
   "pk": "382736",
-  "name": "Sunny Tour",
+  "name": "Kayak al mediodía",
   "price": null,
-  "duration": ""
+  "duration": "2 h"
  },
  {
   "pk": "382000",
-  "name": "Wild Tour",
+  "name": "Vida marina al amanecer",
   "price": null,
-  "duration": ""
+  "duration": "1 a 2 h"
  },
  {
   "pk": "382732",
-  "name": "Sunset Tour",
+  "name": "Kayak al atardecer",
   "price": null,
-  "duration": ""
+  "duration": "2 h"
  },
  {
   "pk": "382738",
-  "name": "Kayak Night Tour",
-  "price": null,
-  "duration": ""
+  "name": "Kayak nocturno",
+  "price": 85,
+  "duration": "2 h"
  },
  {
   "pk": "261747",
-  "name": "Chinchorreo Tour",
+  "name": "Chinchorreo en kayak",
   "price": null,
-  "duration": ""
+  "duration": "2 h"
  },
  {
   "pk": "261736",
-  "name": "ATV Tour through Natural Reserve",
+  "name": "Four-track por la reserva natural",
   "price": null,
-  "duration": ""
+  "duration": "1 h"
  },
  {
   "pk": "383022",
-  "name": "Patillas Camping Tour",
+  "name": "Camping en Patillas",
   "price": null,
-  "duration": ""
+  "duration": "1 noche"
  },
  {
   "pk": "261634",
-  "name": "Culebra Tour · Camping and Snorkeling",
-  "price": null,
-  "duration": ""
+  "name": "Culebra: snorkel y camping",
+  "price": 175,
+  "duration": "12 h"
  },
  {
   "pk": "261706",
-  "name": "Vieques Tour · Bioluminescent Bay with Camping",
+  "name": "Vieques: bahía bioluminiscente y camping",
   "price": null,
-  "duration": ""
+  "duration": "2 días"
  },
  {
   "pk": "383040",
-  "name": "Adventure to the West of Puerto Rico",
+  "name": "Aventura en el oeste de Puerto Rico",
   "price": null,
-  "duration": ""
+  "duration": "8 h"
  },
  {
   "pk": "383051",
-  "name": "Pterocarpus Adventure Tour",
+  "name": "Bosque de Pterocarpus",
   "price": null,
-  "duration": ""
+  "duration": "4 h"
  },
  {
   "pk": "382755",
-  "name": "Infinity Pool",
-  "price": null,
+  "name": "Infinity Pool y caminata",
+  "price": 100,
   "duration": ""
  },
  {
   "pk": "382745",
-  "name": "La Aventura Bike",
-  "price": null,
+  "name": "Bicicleta para 5",
+  "price": 5,
   "duration": ""
  },
  {
   "pk": "382753",
-  "name": "Fishing Tour",
+  "name": "Pesca en kayak o bote",
   "price": null,
-  "duration": ""
+  "duration": "1 h"
  },
  {
   "pk": "382775",
-  "name": "Pedal Boat",
-  "price": null,
-  "duration": ""
+  "name": "Bote de pedal",
+  "price": 35,
+  "duration": "30 min"
  },
  {
   "pk": "382777",
-  "name": "Trampolín",
-  "price": null,
+  "name": "Trampolín acuático",
+  "price": 10,
   "duration": ""
  },
  {
   "pk": "383020",
-  "name": "Rivers / Lakes Tours",
+  "name": "Ríos y lago de Patillas",
   "price": null,
-  "duration": ""
+  "duration": "5 h"
  },
  {
   "pk": "383009",
-  "name": "Cultural Experience Tour",
+  "name": "Experiencia cultural",
   "price": null,
   "duration": ""
  },
  {
   "pk": "383041",
-  "name": "San Juan Tour",
+  "name": "Viejo San Juan",
   "price": null,
   "duration": ""
  },
  {
   "pk": "383050",
-  "name": "Adventure Trips Chinchorreo PR",
-  "price": null,
+  "name": "Chinchorreo por Puerto Rico",
+  "price": 50,
   "duration": ""
  },
  {
   "pk": "386722",
   "name": "Aventura 2",
-  "price": null,
+  "price": 56,
   "duration": ""
  }
 ]

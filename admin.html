@@ -4,106 +4,149 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Panel de reservas | Adventure and Water Sports</title>
+<title>Panel | Adventure and Water Sports</title>
 <style>
-  body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F4F7F8;color:#0B2530}
-  header{background:#0B2530;color:#F7B733;padding:16px 20px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  header button{background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;cursor:pointer}
-  main{max-width:960px;margin:0 auto;padding:20px}
-  .card{background:#FFFFFF;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(11,37,48,.06),0 8px 24px rgba(11,37,48,.06)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:#F3F6F7;color:#0B2530}
+  .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+  aside{background:#0B2530;color:#E3EEEF;padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+  .brand{font-weight:800;color:#F7B733;font-size:15px;padding:6px 10px 18px;letter-spacing:.01em}
+  .nav a,.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:15px;color:#C9D9DE}
+  .nav a:hover,.nav button:hover{background:rgba(255,255,255,.07);color:#FFFFFF}
+  .nav .on{background:rgba(247,183,51,.16);color:#F7B733}
+  .nav .soon{opacity:.5;cursor:default}
+  .nav .soon:hover{background:none;color:#C9D9DE}
+  .tag{margin-left:auto;font-size:11px;background:rgba(255,255,255,.12);border-radius:999px;padding:2px 8px}
+  .side-foot{margin-top:auto;font-size:12px;color:#8FA7AE;padding:10px}
+  .side-foot button{all:unset;cursor:pointer;color:#F7B733;font-weight:700;font-size:13px}
+  main{padding:28px clamp(16px,3vw,40px);min-width:0}
+  h1{margin:0 0 4px;font-size:26px;letter-spacing:-.01em}
+  .sub{color:#4A6570;margin:0 0 22px;font-size:15px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+  .stat{background:#FFFFFF;border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(11,37,48,.05)}
+  .stat b{display:block;font-size:28px;font-weight:800}
+  .stat span{color:#4A6570;font-size:13px;font-weight:600}
+  .card{background:#FFFFFF;border-radius:18px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 2px rgba(11,37,48,.05),0 8px 24px rgba(11,37,48,.05)}
   .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-  .badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;text-transform:uppercase}
+  .badge{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
   .pendiente{background:#FFF1C2;color:#7A5A00}.aprobada{background:#DDF3E4;color:#0A5A2E}.rechazada{background:#F8DADA;color:#7A1F1F}
   .btn{border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}
-  .ok{background:#4CAF6A;color:#FFFFFF}.no{background:#E0E7EA;color:#0B2530}.wa{background:#25D366;color:#FFFFFF}
+  .ok{background:#4CAF6A;color:#FFFFFF}.no{background:#E4EBEE;color:#0B2530}.wa{background:#25D366;color:#FFFFFF}
   .muted{color:#4A6570;font-size:14px}
-  input,select{padding:10px;border:1px solid #C9D6DB;border-radius:10px;font-size:15px}
-  .login{max-width:360px;margin:80px auto;display:grid;gap:12px}
-  .hidden{display:none}
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .filters button{border:1px solid #C9D6DB;background:#FFFFFF;border-radius:999px;padding:6px 14px;cursor:pointer}
-  .filters button.on{background:#0B2530;color:#F7B733;border-color:#0B2530}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .chips button{border:1px solid #D2DDE1;background:#FFFFFF;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:14px;color:#0B2530}
+  .chips button.on{background:#0B2530;color:#F7B733;border-color:#0B2530}
+  input{padding:11px 14px;border:1px solid #C9D6DB;border-radius:12px;font-size:15px;font-family:inherit}
+  .login{max-width:380px;margin:12vh auto;display:grid;gap:12px;background:#FFFFFF;padding:30px;border-radius:22px;box-shadow:0 20px 50px rgba(11,37,48,.12)}
+  .login h1{margin:0}
+  .hidden{display:none!important}
   .err{color:#B00020;font-size:14px;min-height:18px}
+  .empty{background:#FFFFFF;border-radius:18px;padding:40px;text-align:center;color:#4A6570}
+  @media (max-width:800px){
+    .app{grid-template-columns:1fr}
+    aside{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}
+    .brand{padding:0 8px;flex:1}
+    .nav{display:flex;gap:4px;overflow-x:auto;width:100%}
+    .nav a,.nav button{padding:8px 10px;font-size:14px;white-space:nowrap}
+    .side-foot{display:none}
+  }
 </style>
 </head>
 <body>
-<header>
-  <span>Panel de reservas · Adventure and Water Sports</span>
-  <button id="logout" class="hidden" type="button">Salir</button>
-</header>
 
-<main>
-  <section id="login-box" class="login">
-    <h1 style="margin:0;font-size:24px">Entrar</h1>
-    <input id="pass" type="password" placeholder="Contraseña del panel" autocomplete="current-password">
-    <button id="login-btn" class="btn ok" type="button">Entrar</button>
-    <div id="login-err" class="err"></div>
-  </section>
+<section id="login-box" class="login hidden">
+  <h1>Panel de reservas</h1>
+  <p class="muted" style="margin:0">Entra con la contraseña del panel.</p>
+  <input id="pass" type="password" placeholder="Contraseña" autocomplete="current-password">
+  <button id="login-btn" class="btn ok" type="button">Entrar</button>
+  <div id="login-err" class="err"></div>
+</section>
 
-  <section id="panel" class="hidden">
-    <div class="filters" id="tabs">
-      <button type="button" data-tab="reservas" class="on">Reservas</button>
-      <button type="button" data-tab="salud">Salud</button>
-    </div>
-    <div id="salud-view" class="hidden"></div>
-    <div id="reservas-view">
-    <div class="filters" id="filters">
-      <button type="button" data-f="pendiente" class="on">Pendientes</button>
-      <button type="button" data-f="aprobada">Aprobadas</button>
-      <button type="button" data-f="rechazada">Rechazadas</button>
-      <button type="button" data-f="todas">Todas</button>
-    </div>
-    <div id="list"></div>
-    </div>
-  </section>
-</main>
+<div id="app" class="app hidden">
+  <aside>
+    <div class="brand">Adventure · Panel</div>
+    <nav class="nav" id="nav">
+      <button type="button" data-view="reservas" class="on">Reservas</button>
+      <button type="button" data-view="calendario" class="soon">Calendario <span class="tag">Pronto</span></button>
+      <button type="button" data-view="tours" class="soon">Tours <span class="tag">Pronto</span></button>
+      <button type="button" data-view="crm" class="soon">CRM <span class="tag">Pronto</span></button>
+      <button type="button" data-view="salud">Salud</button>
+      <a href="/" target="_blank" rel="noopener">Ver sitio ↗</a>
+    </nav>
+    <div class="side-foot"><button id="logout" type="button">Cerrar sesión</button></div>
+  </aside>
+
+  <main>
+    <section id="v-reservas">
+      <h1>Reservas</h1>
+      <p class="sub">Solicitudes de reserva directa. Apruébalas y envíale el link de pago al cliente.</p>
+      <div class="stats" id="stats"></div>
+      <div class="chips" id="filters">
+        <button type="button" data-f="pendiente" class="on">Pendientes</button>
+        <button type="button" data-f="aprobada">Aprobadas</button>
+        <button type="button" data-f="rechazada">Rechazadas</button>
+        <button type="button" data-f="todas">Todas</button>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <section id="v-salud" class="hidden">
+      <h1>Salud del sitio</h1>
+      <p class="sub">Revisión de configuración, almacenamiento y sitio público.</p>
+      <div id="salud-body"></div>
+    </section>
+  </main>
+</div>
 
 <script>
 (function(){
   var items=[], filter='pendiente';
   var $=function(id){return document.getElementById(id)};
-  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function waNumber(phone){
-    var d=String(phone||'').replace(/\D/g,'');
-    if(d.length===10) d='1'+d;
-    return d;
-  }
-  function waText(it){
-    return 'Hola '+it.name+', recibimos tu solicitud de '+it.tour+' para el '+it.date+(it.time?' ('+it.time+')':'')+' para '+it.guests+' persona(s). Te confirmamos la reserva y te enviamos el enlace de pago.';
-  }
   function show(el,on){el.classList.toggle('hidden',!on)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function waNumber(phone){var d=String(phone||'').replace(/\D/g,'');if(d.length===10)d='1'+d;return d}
+  function waText(it){return 'Hola '+it.name+', recibimos tu solicitud de '+it.tour+' para el '+it.date+(it.time?' ('+it.time+')':'')+' para '+it.guests+' persona(s). Te confirmamos la reserva y te enviamos el enlace de pago.'}
+
+  function renderStats(){
+    var c={pendiente:0,aprobada:0,rechazada:0};
+    items.forEach(function(it){if(c[it.status]!=null)c[it.status]++});
+    $('stats').innerHTML=
+      '<div class="stat"><b>'+c.pendiente+'</b><span>Pendientes</span></div>'+
+      '<div class="stat"><b>'+c.aprobada+'</b><span>Aprobadas</span></div>'+
+      '<div class="stat"><b>'+c.rechazada+'</b><span>Rechazadas</span></div>'+
+      '<div class="stat"><b>'+items.length+'</b><span>Total</span></div>';
+  }
 
   function render(){
-    var list=$('list');
+    renderStats();
     var shown=items.filter(function(it){return filter==='todas'||it.status===filter});
-    if(!shown.length){list.innerHTML='<p class="muted">No hay solicitudes en esta vista.</p>';return}
-    list.innerHTML=shown.map(function(it){
+    if(!shown.length){$('list').innerHTML='<div class="empty">No hay solicitudes en esta vista.</div>';return}
+    $('list').innerHTML=shown.map(function(it){
       var wa='https://wa.me/'+waNumber(it.phone)+'?text='+encodeURIComponent(waText(it));
       var actions=it.status==='pendiente'
-        ? '<button class="btn ok" data-act="aprobada" data-id="'+esc(it.id)+'" type="button">Aprobar</button> <button class="btn no" data-act="rechazada" data-id="'+esc(it.id)+'" type="button">Rechazar</button>'
-        : '<button class="btn no" data-act="pendiente" data-id="'+esc(it.id)+'" type="button">Volver a pendiente</button>';
+        ?'<button class="btn ok" data-act="aprobada" data-id="'+esc(it.id)+'" type="button">Aprobar</button> <button class="btn no" data-act="rechazada" data-id="'+esc(it.id)+'" type="button">Rechazar</button>'
+        :'<button class="btn no" data-act="pendiente" data-id="'+esc(it.id)+'" type="button">Volver a pendiente</button>';
       return '<article class="card">'+
-        '<div class="row"><strong style="font-size:18px">'+esc(it.tour)+'</strong><span class="badge '+esc(it.status)+'">'+esc(it.status)+'</span></div>'+
+        '<div class="row"><strong style="font-size:17px">'+esc(it.tour)+'</strong><span class="badge '+esc(it.status)+'">'+esc(it.status)+'</span></div>'+
         '<p class="muted" style="margin:8px 0">'+esc(it.date)+(it.time?' · '+esc(it.time):'')+' · '+esc(it.guests)+' persona(s)</p>'+
         '<p style="margin:0 0 4px"><strong>'+esc(it.name)+'</strong> · '+esc(it.phone)+' · '+esc(it.email)+'</p>'+
         (it.notes?'<p class="muted" style="margin:6px 0">Notas: '+esc(it.notes)+'</p>':'')+
-        '<p class="muted" style="font-size:12px">Recibida: '+esc(new Date(it.createdAt).toLocaleString('es-PR'))+'</p>'+
-        '<div class="row" style="margin-top:10px">'+
-          '<div style="display:flex;gap:8px;flex-wrap:wrap">'+actions+'</div>'+
-          '<a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp al cliente</a>'+
-        '</div></article>';
+        '<p class="muted" style="font-size:12px;margin:6px 0 0">Recibida: '+esc(new Date(it.createdAt).toLocaleString('es-PR'))+'</p>'+
+        '<div class="row" style="margin-top:12px"><div style="display:flex;gap:8px;flex-wrap:wrap">'+actions+'</div>'+
+        '<a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp al cliente</a></div></article>';
     }).join('');
   }
 
+  function showLogin(){show($('login-box'),true);show($('app'),false)}
+  function showApp(){show($('login-box'),false);show($('app'),true)}
+
   function load(){
     fetch('/api/admin/requests',{credentials:'same-origin'}).then(function(r){
-      if(r.status===401){show($('login-box'),true);show($('panel'),false);show($('logout'),false);return null}
+      if(r.status===401){showLogin();return null}
       return r.json();
     }).then(function(d){
       if(!d)return;
-      items=d.items||[];
-      show($('login-box'),false);show($('panel'),true);show($('logout'),true);
-      render();
+      items=d.items||[];showApp();render();
     });
   }
 
@@ -111,13 +154,20 @@
     $('login-err').textContent='';
     fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pass').value})})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
-      .then(function(x){
-        if(!x.ok){$('login-err').textContent=x.j.error||'Error';return}
-        $('pass').value='';load();
-      });
+      .then(function(x){if(!x.ok){$('login-err').textContent=x.j.error||'Error';return}$('pass').value='';load()});
   };
   $('pass').addEventListener('keydown',function(e){if(e.key==='Enter')$('login-btn').click()});
   $('logout').onclick=function(){document.cookie='adm=; Max-Age=0; path=/; secure; samesite=strict';location.reload()};
+
+  function setView(v){
+    [].forEach.call($('nav').querySelectorAll('button[data-view]'),function(b){b.classList.toggle('on',b.getAttribute('data-view')===v)});
+    show($('v-reservas'),v==='reservas');show($('v-salud'),v==='salud');
+    if(v==='salud')loadHealth();
+  }
+  $('nav').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-view]');if(!b||b.classList.contains('soon'))return;
+    setView(b.getAttribute('data-view'));
+  });
 
   $('filters').addEventListener('click',function(e){
     var b=e.target.closest('button[data-f]');if(!b)return;
@@ -135,20 +185,13 @@
   });
 
   function loadHealth(){
-    var box=$('salud-view');box.innerHTML='<p class="muted">Revisando…</p>';
+    var box=$('salud-body');box.innerHTML='<p class="muted">Revisando…</p>';
     fetch('/api/admin/health',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
       box.innerHTML='<p class="muted">Revisado: '+esc(new Date(d.checkedAt).toLocaleString('es-PR'))+'</p>'+d.checks.map(function(c){
         return '<div class="card"><div class="row"><strong>'+esc(c.name)+'</strong><span class="badge '+(c.ok?'aprobada':'rechazada')+'">'+(c.ok?'OK':'Revisar')+'</span></div><p class="muted" style="margin:6px 0 0">'+esc(c.detail)+'</p></div>';
       }).join('');
     }).catch(function(){box.innerHTML='<p class="err">No se pudo revisar la salud del sitio.</p>'});
   }
-  $('tabs').addEventListener('click',function(e){
-    var b=e.target.closest('button[data-tab]');if(!b)return;
-    [].forEach.call($('tabs').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});
-    var salud=b.getAttribute('data-tab')==='salud';
-    show($('reservas-view'),!salud);show($('salud-view'),salud);
-    if(salud)loadHealth();
-  });
 
   load();
 })();

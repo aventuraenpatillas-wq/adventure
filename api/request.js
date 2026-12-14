@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const { put } = require('@vercel/blob');
 const { limited } = require('../lib/ratelimit');
 const { runFlow } = require('../lib/mail');
+const { tokenFor, code } = require('../lib/clientlink');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).end();
@@ -45,5 +46,5 @@ module.exports = async (req, res) => {
   for (const flow of ['recibida', 'aviso_admin']) {
     try { await runFlow(flow, item); } catch (e) { console.error('mail', flow, e && e.message); }
   }
-  res.status(200).json({ ok: true, id });
+  res.status(200).json({ ok: true, id, code: code(id), link: '/mi-reserva.html?r=' + id + '&t=' + tokenFor(id) });
 };

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mi reserva | Adventure and Water Sports</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0B2530;--ink:#0F172A;--mut:#4A6570;--line:#E3EAED;--soft:#F4F8F9;--yel:#F7B733;--grn:#2E9E5B;--red:#D9534F}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft);-webkit-font-smoothing:antialiased}
+  header{background:var(--navy);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header img{height:64px;width:auto;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+  header a.back{color:#E3EEEF;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px}
+  .hero{background:linear-gradient(160deg,#0B2530 0%,#0E3A44 60%,#145A52 100%);color:#FFFFFF;padding:34px 20px 80px;text-align:center}
+  .hero h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,5vw,40px);margin:0 0 6px;letter-spacing:-.02em}
+  .hero p{margin:0;color:#CFE3E6}
+  main{max-width:760px;margin:-56px auto 40px;padding:0 16px;display:grid;gap:14px}
+  .card{background:#FFFFFF;border-radius:20px;padding:22px;box-shadow:0 1px 2px rgba(11,37,48,.06),0 14px 34px rgba(11,37,48,.08)}
+  .card h2{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;margin:0 0 12px}
+  label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
+  input,textarea{padding:12px 14px;border:1px solid #C9D6DB;border-radius:12px;font:15px Inter,system-ui,sans-serif;color:var(--ink);width:100%}
+  input:focus,textarea:focus{outline:none;border-color:#7FA3AD;box-shadow:0 0 0 3px rgba(247,183,51,.25)}
+  .btn{border:0;border-radius:999px;padding:12px 20px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .primary{background:linear-gradient(135deg,#F7B733 0%,#C7C443 50%,#4CAF6A 100%);color:var(--navy)}
+  .dark{background:var(--navy);color:var(--yel)}
+  .ghost{background:var(--soft);color:var(--navy);border:1px solid var(--line)}
+  .wa{background:#25D366;color:#FFFFFF}
+  .danger{background:#FFFFFF;color:var(--red);border:1px solid #F1C7C6}
+  .err{color:var(--red);font-size:14px;min-height:18px;margin:8px 0 0}
+  .ok{color:var(--grn);font-size:14px;margin:8px 0 0}
+  .hidden{display:none!important}
+  .status{display:flex;align-items:center;gap:14px}
+  .status .ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 auto}
+  .status h2{margin:0}
+  .status p{margin:4px 0 0;color:var(--mut)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:20px}
+  .step{text-align:center;font-size:12px;font-weight:600;color:#93A6AD}
+  .step i{display:block;height:6px;border-radius:999px;background:#E3EAED;margin-bottom:8px}
+  .step.done{color:var(--navy)}.step.done i{background:linear-gradient(90deg,#F7B733,#4CAF6A)}
+  .rows{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px}
+  .rows dt{color:var(--mut);font-weight:600}
+  .rows dd{margin:0;font-weight:600}
+  .code{font-family:ui-monospace,Menlo,monospace;background:var(--soft);border-radius:8px;padding:2px 8px;letter-spacing:.04em}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  ul.bring{margin:0;padding-left:20px;line-height:1.9}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .notice{background:#FFF6DD;border-radius:14px;padding:12px 14px;font-size:14px;color:#6B4D00}
+  footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 16px 40px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr}.actions .btn{flex:1 1 100%}.steps{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="/" aria-label="Volver al inicio"><img src="/img/logo-sm.webp" alt="Adventure and Water Sports"></a>
+  <a class="back" href="/#tours">Ver tours</a>
+</header>
+<section class="hero"><h1 id="h-title">Mi reserva</h1><p id="h-sub">Consulta el estado de tu tour, el pago y cómo llegar.</p></section>
+
+<main>
+  <!-- Buscar -->
+  <section class="card" id="lookup">
+    <h2>Busca tu reserva</h2>
+    <p style="margin:0 0 14px;color:var(--mut)">Escribe el código que te dimos al reservar y el correo que usaste.</p>
+    <form id="lookup-form" style="display:grid;gap:12px">
+      <label>Código de reserva<input id="lk-code" required autocomplete="off" placeholder="Ej.: MJ4K2X9A1B2C3D"></label>
+      <label>Correo<input id="lk-email" type="email" required autocomplete="email" placeholder="tu@correo.com"></label>
+      <button class="btn primary" type="submit" id="lk-btn">Ver mi reserva</button>
+      <p class="err" id="lk-err"></p>
+    </form>
+    <p style="margin:6px 0 0;font-size:14px;color:var(--mut)">¿No tienes el código? <a href="https://wa.me/17877104297?text=Hola%2C%20necesito%20ayuda%20con%20mi%20reserva" style="color:#0A7A5E;font-weight:700">Escríbenos por WhatsApp</a>.</p>
+  </section>
+
+  <p class="card hidden" id="loading" style="text-align:center;color:var(--mut)">Cargando tu reserva…</p>
+
+  <!-- Reserva -->
+  <div id="view" class="hidden" style="display:grid;gap:14px">
+    <section class="card">
+      <div class="status"><span class="ic" id="st-ic"></span><div><h2 id="st-title"></h2><p id="st-text"></p></div></div>
+      <div class="steps" id="steps"></div>
+      <div class="notice hidden" id="pending-req" style="margin-top:16px"></div>
+    </section>
+
+    <section class="card">
+      <h2>Detalles</h2>
+      <dl class="rows">
+        <dt>Tour</dt><dd id="d-tour"></dd>
+        <dt>Fecha</dt><dd id="d-date"></dd>
+        <dt>Hora</dt><dd id="d-time"></dd>
+        <dt>Personas</dt><dd id="d-guests"></dd>
+        <dt>Código</dt><dd><span class="code" id="d-code"></span></dd>
+      </dl>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Pago</h2>
+        <p id="pay-state" style="margin:0 0 8px;font-weight:700"></p>
+        <p id="pay-info" style="margin:0;color:var(--mut);font-size:14px"></p>
+        <p style="margin:8px 0 0;color:var(--mut);font-size:13px">Precios más IVU 11.5%.</p>
+      </section>
+      <section class="card">
+        <h2>Punto de encuentro</h2>
+        <p style="margin:0 0 12px">Villa Pesquera, El Bajo, Patillas, Puerto Rico. Llega 15 minutos antes.</p>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/?q=place_id:ChIJUz-7B9usHIwRxagO3rviHkA">📍 Abrir en Google Maps</a>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Qué traer</h2>
+      <ul class="bring"><li>Traje de baño y ropa que se pueda mojar</li><li>Toalla y una muda de ropa</li><li>Bloqueador solar biodegradable</li><li>Agua</li><li>Gafas de sol y gorra</li></ul>
+    </section>
+
+    <section class="card">
+      <h2>¿Necesitas algo?</h2>
+      <div class="actions">
+        <button class="btn dark" type="button" id="ics">📅 Agregar a mi calendario</button>
+        <a class="btn wa" id="wa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <button class="btn ghost" type="button" id="open-change">✎ Pedir un cambio</button>
+        <button class="btn danger" type="button" id="open-cancel">Cancelar reserva</button>
+      </div>
+      <form id="change-form" class="hidden" style="display:grid;gap:10px;margin-top:16px">
+        <label>¿Qué quieres cambiar?<textarea id="ch-msg" rows="3" maxlength="600" placeholder="Ej.: cambiar al sábado 20, o somos 4 personas en vez de 3"></textarea></label>
+        <button class="btn primary" type="submit">Enviar pedido</button>
+      </form>
+      <p class="err" id="act-err"></p><p class="ok" id="act-ok"></p>
+    </section>
+  </div>
+</main>
+<footer>Adventure and Water Sports · Patillas, Puerto Rico · WhatsApp 787-710-4297</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var params=new URLSearchParams(location.search),R=params.get('r'),T=params.get('t'),B=null;
+  function show(id,on){$(id).classList.toggle('hidden',!on)}
+  function fmtDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return d||'';var x=new Date(d+'T12:00:00');var s=x.toLocaleDateString('es-PR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1)}
+  function post(body){return fetch('/api/public/booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})})}
+
+  function render(b){
+    B=b;show('lookup',false);show('loading',false);show('view',true);
+    $('h-title').textContent='¡Hola, '+(b.name||'aventurero')+'!';$('h-sub').textContent=b.tour+' · '+fmtDate(b.date);
+    var past=b.date<new Date().toISOString().slice(0,10);
+    var S={
+      pendiente:['⏳','#FFF6DD','Estamos revisando tu solicitud','Te confirmamos muy pronto por WhatsApp o correo.'],
+      aprobada:['✅','#E3F6EA',past?'¡Gracias por venir!':'¡Tu reserva está confirmada!',past?'Esperamos verte otra vez pronto.':(b.paid?'Todo listo. ¡Nos vemos en el agua!':'Solo falta el pago para dejar todo listo.')],
+      rechazada:['💬','#FDE7E7','No tenemos espacio para esa fecha','Escríbenos por WhatsApp y te ayudamos a buscar otra fecha u otro tour.']
+    }[b.status]||['ℹ️','#EEF3F5',b.status,''];
+    $('st-ic').textContent=S[0];$('st-ic').style.background=S[1];$('st-title').textContent=S[2];$('st-text').textContent=S[3];
+    var lvl=b.status==='rechazada'?1:b.status==='pendiente'?1:(b.paid?(past?4:3):2);
+    $('steps').innerHTML=['Solicitud enviada','Confirmada','Pagada','¡Aventura!'].map(function(t,i){return '<div class="step'+(i<lvl?' done':'')+'"><i></i>'+t+'</div>'}).join('');
+    show('steps',b.status!=='rechazada');
+    $('d-tour').textContent=b.tour;$('d-date').textContent=fmtDate(b.date);$('d-time').textContent=b.time||'Por confirmar';$('d-guests').textContent=b.guests;$('d-code').textContent=b.code;
+    $('pay-state').textContent=b.paid?'✔ Pagada'+(b.amount!=null?' · $'+b.amount:''):(b.status==='aprobada'?'Pendiente de pago':'Se paga cuando confirmemos tu reserva');
+    $('pay-state').style.color=b.paid?'#2E9E5B':'#8A6100';
+    $('pay-info').textContent=b.paid?'¡Gracias!':(b.paymentInfo||'Te enviamos las instrucciones de pago por WhatsApp.');
+    $('wa').href='https://wa.me/17877104297?text='+encodeURIComponent('Hola, tengo una pregunta sobre mi reserva '+b.code+' ('+b.tour+', '+b.date+').');
+    var active=b.status!=='rechazada'&&!past;
+    show('open-change',active);show('open-cancel',active);show('ics',b.status!=='rechazada');
+    if(b.clientRequest){$('pending-req').textContent='Recibimos tu pedido de '+b.clientRequest.type+'. Te contestamos pronto.';show('pending-req',true)}else show('pending-req',false);
+  }
+
+  function load(){
+    show('lookup',false);show('loading',true);
+    fetch('/api/public/booking?r='+encodeURIComponent(R)+'&t='+encodeURIComponent(T)).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})})
+      .then(function(j){render(j.booking)})
+      .catch(function(e){show('loading',false);show('lookup',true);$('lk-err').textContent=(e.message||'No se pudo abrir el enlace')+'. Búscala con tu código y correo.'});
+  }
+
+  $('lookup-form').addEventListener('submit',function(e){
+    e.preventDefault();$('lk-err').textContent='';$('lk-btn').disabled=true;
+    post({action:'lookup',code:$('lk-code').value,email:$('lk-email').value}).then(function(j){
+      R=j.r;T=j.t;history.replaceState(null,'','?r='+R+'&t='+T);load();
+    }).catch(function(e){$('lk-err').textContent=e.message}).finally(function(){$('lk-btn').disabled=false});
+  });
+
+  $('open-change').addEventListener('click',function(){$('change-form').classList.toggle('hidden');$('ch-msg').focus()});
+  $('change-form').addEventListener('submit',function(e){
+    e.preventDefault();$('act-err').textContent='';$('act-ok').textContent='';
+    post({action:'change',r:R,t:T,message:$('ch-msg').value}).then(function(j){render(j.booking);$('change-form').classList.add('hidden');$('ch-msg').value='';$('act-ok').textContent='Pedido enviado. Te contestamos pronto.'}).catch(function(e){$('act-err').textContent=e.message});
+  });
+  $('open-cancel').addEventListener('click',function(){
+    if(!confirm('¿Quieres pedir la cancelación de tu reserva? Te contestaremos para confirmarla.'))return;
+    var why=prompt('¿Algo que debamos saber? (opcional)')||'';
+    post({action:'cancel',r:R,t:T,message:why}).then(function(j){render(j.booking);$('act-ok').textContent='Pedido de cancelación enviado. Te contestamos pronto.'}).catch(function(e){$('act-err').textContent=e.message});
+  });
+  $('ics').addEventListener('click',function(){
+    if(!B)return;var d=B.date.replace(/-/g,''),n=new Date(B.date+'T12:00:00');n.setDate(n.getDate()+1);
+    var d2=n.getFullYear()+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0');
+    var esc=function(s){return String(s).replace(/[\\;,]/g,function(c){return '\\'+c}).replace(/\n/g,'\\n')};
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Adventure and Water Sports//Mi reserva//ES','BEGIN:VEVENT','UID:'+B.code+'@adventureandwatersports.com',
+      'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+d2,
+      'SUMMARY:'+esc(B.tour+' · Adventure and Water Sports'),'LOCATION:'+esc('Villa Pesquera, El Bajo, Patillas, Puerto Rico'),
+      'DESCRIPTION:'+esc('Hora: '+(B.time||'por confirmar')+'. Personas: '+B.guests+'. Código: '+B.code+'. Llega 15 minutos antes. WhatsApp 787-710-4297.\n'+location.href),
+      'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='mi-reserva-'+B.code+'.ics';document.body.appendChild(a);a.click();a.remove();
+  });
+
+  if(R&&T)load();
+})();
+</script>
+</body>
+</html>

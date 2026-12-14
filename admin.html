@@ -183,6 +183,7 @@
   .res-client{display:flex;align-items:center;gap:10px}
   .av2{width:36px;height:36px;border-radius:50%;background:var(--side);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
   .res-note{margin:10px 0 0;font-size:13px;background:var(--soft);border-radius:10px;padding:8px 11px}
+  .res-note.creq{background:#EAF2FF;border-left:3px solid #3B82F6}
   .res-note.admin{background:#FFF8E6;border-left:3px solid var(--acc)}
   .paybox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;background:var(--soft);border-top:1px solid var(--line)}
   .res-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line)}
@@ -321,6 +322,7 @@
         <button type="button" data-f="aprobada">Aprobadas</button>
         <button type="button" data-f="rechazada">Rechazadas</button>
         <button type="button" data-f="sinpago">Aprobadas sin pagar</button>
+        <button type="button" data-f="pedidos">Pedidos de clientes</button>
         <button type="button" data-f="todas">Todas</button>
         <span class="muted" id="res-count" style="margin-left:auto;align-self:center;font-size:13px"></span>
       </div>
@@ -477,7 +479,7 @@
   function cap(s){s=String(s==null?'':s);return s.charAt(0).toUpperCase()+s.slice(1)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function waNumber(phone){var d=String(phone||'').replace(/\D/g,'');if(d.length===10)d='1'+d;return d}
-  function waText(it){return 'Hola '+it.name+', recibimos tu solicitud de '+it.tour+' para el '+it.date+(it.time?' ('+it.time+')':'')+' para '+it.guests+' persona(s). Te confirmamos la reserva y te enviamos el enlace de pago.'}
+  function waText(it){return 'Hola '+it.name+', recibimos tu solicitud de '+it.tour+' para el '+it.date+(it.time?' ('+it.time+')':'')+' para '+it.guests+' persona(s). Te confirmamos la reserva y te enviamos el enlace de pago.'+(it.clientLink?' Puedes ver tu reserva aquí: '+it.clientLink:'')}
 
   function renderStats(){
     var c={pendiente:0,aprobada:0,rechazada:0};
@@ -491,7 +493,8 @@
   }
 
   function matches(it){
-    if(filter==='sinpago'){if(it.status!=='aprobada'||it.paid)return false}
+    if(filter==='pedidos'){if(!(it.clientRequest&&!it.clientRequest.resolvedAt))return false}
+    else if(filter==='sinpago'){if(it.status!=='aprobada'||it.paid)return false}
     else if(filter!=='todas'&&it.status!==filter)return false;
     if(srcF==='web'&&srcOf(it)!=='web')return false;
     if(srcF==='manual'&&srcOf(it)==='web')return false;
@@ -553,11 +556,12 @@
         '<div class="res-body"><div class="res-client"><span class="av2">'+esc(String(it.name||'?').charAt(0).toUpperCase())+'</span><div><strong>'+esc(it.name)+'</strong><div class="muted" style="font-size:13px">'+esc(it.phone)+(it.email?' · '+esc(it.email):'')+'</div></div></div>'+
         (it.notes?'<p class="res-note"><b>Cliente:</b> '+esc(it.notes)+'</p>':'')+
         (it.adminNote?'<p class="res-note admin"><b>Nota interna:</b> '+esc(it.adminNote)+'</p>':'')+
-        '<p class="muted" style="font-size:12px;margin:8px 0 0">Recibida '+esc(new Date(it.createdAt).toLocaleString('es-PR'))+(it.updatedAt?' · actualizada '+esc(new Date(it.updatedAt).toLocaleString('es-PR')):'')+'</p></div>'+
+        (it.clientRequest&&!it.clientRequest.resolvedAt?'<div class="res-note creq"><b>El cliente pidió '+esc(it.clientRequest.type)+'</b> · '+esc(new Date(it.clientRequest.at).toLocaleString('es-PR'))+(it.clientRequest.message?'<br>“'+esc(it.clientRequest.message)+'”':'')+'<br><button class="btn no" type="button" data-resolve="'+esc(it.id)+'" style="margin-top:8px">✓ Marcar como atendido</button></div>':'')+
+        '<p class="muted" style="font-size:12px;margin:8px 0 0">Código <b>'+esc(it.code||'')+'</b> · Recibida '+esc(new Date(it.createdAt).toLocaleString('es-PR'))+(it.updatedAt?' · actualizada '+esc(new Date(it.updatedAt).toLocaleString('es-PR')):'')+'</p></div>'+
         (it.status==='aprobada'?'<div class="paybox"><span class="muted" style="font-size:13px;font-weight:600">Pago</span><input class="amt" type="number" min="0" step="0.01" placeholder="Monto $" data-amt="'+esc(it.id)+'" value="'+(it.amount!=null?esc(it.amount):'')+'"><button class="btn '+(it.paid?'no':'ok')+'" data-paid="'+esc(it.id)+'" data-val="'+(it.paid?'0':'1')+'" type="button">'+(it.paid?'Desmarcar pago':'💵 Marcar pagada')+'</button></div>':'')+
         '<div class="res-actions"><div class="grp">'+actions+'<button class="btn no" data-edit="'+esc(it.id)+'" type="button">✎ Editar</button></div>'+
         '<div class="grp"><a class="btn no" href="tel:'+esc(String(it.phone||'').replace(/[^\d+]/g,''))+'">📞 Llamar</a>'+(it.email?'<a class="btn no" href="mailto:'+esc(it.email)+'?subject='+encodeURIComponent('Tu reserva: '+it.tour)+'">✉ Correo</a>':'')+
-        '<button class="btn no" data-mail="'+esc(it.id)+'" type="button">✉ Preparar correo</button><button class="btn no" data-copy="'+esc(it.id)+'" type="button">⧉ Copiar</button><a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a></div></div></article>';
+        '<button class="btn no" data-mail="'+esc(it.id)+'" type="button">✉ Preparar correo</button><button class="btn no" data-copy="'+esc(it.id)+'" type="button">⧉ Copiar</button><button class="btn no" data-link="'+esc(it.id)+'" type="button">🔗 Enlace cliente</button><a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a></div></div></article>';
     }).join('');
   }
 
@@ -607,9 +611,15 @@
   $('list').addEventListener('click',function(e){
     var ed=e.target.closest('button[data-edit]');
     if(ed){var it=items.filter(function(x){return x.id===ed.getAttribute('data-edit')})[0];if(it)openBk(it);return}
+    var lk=e.target.closest('button[data-link]');
+    if(lk){var L=items.filter(function(x){return x.id===lk.getAttribute('data-link')})[0];if(!L||!L.clientLink)return;
+      (navigator.clipboard?navigator.clipboard.writeText(L.clientLink):Promise.reject()).then(function(){toast('Enlace copiado: pégalo en WhatsApp')}).catch(function(){prompt('Copia el enlace:',L.clientLink)});return}
+    var rs=e.target.closest('button[data-resolve]');
+    if(rs){rs.disabled=true;var R=items.filter(function(x){return x.id===rs.getAttribute('data-resolve')})[0];
+      fetch('/api/admin/update',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({id:R.id,status:R.status,resolveClientRequest:true})}).then(function(r){if(!r.ok)throw 0;toast('Pedido atendido');load()}).catch(function(){rs.disabled=false;toast('No se pudo guardar')});return}
     var cp=e.target.closest('button[data-copy]');
     if(cp){var c=items.filter(function(x){return x.id===cp.getAttribute('data-copy')})[0];if(!c)return;
-      var txt=c.tour+'\n'+c.date+(c.time?' '+c.time:'')+' · '+c.guests+' persona(s)\n'+c.name+' · '+c.phone+(c.email?' · '+c.email:'')+(c.notes?'\nNotas: '+c.notes:'');
+      var txt='Código '+(c.code||'')+' · '+c.tour+'\n'+c.date+(c.time?' '+c.time:'')+' · '+c.guests+' persona(s)\n'+c.name+' · '+c.phone+(c.email?' · '+c.email:'')+(c.notes?'\nNotas: '+c.notes:'');
       (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){toast('Datos copiados')}).catch(function(){prompt('Copia los datos:',txt)});}
   });
 

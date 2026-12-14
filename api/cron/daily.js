@@ -1,6 +1,7 @@
 // Tarea diaria (Vercel Cron): recordatorio el día antes, mensaje el día del tour y gracias el día después.
 const { list, get, put } = require('@vercel/blob');
 const { runFlow } = require('../../lib/mail');
+const { safeEqual } = require('../../lib/auth');
 
 // Fecha en Puerto Rico (UTC-4, sin horario de verano)
 function prDate(offsetDays) {
@@ -10,7 +11,8 @@ function prDate(offsetDays) {
 module.exports = async (req, res) => {
   const secret = process.env.CRON_SECRET;
   const auth = req.headers.authorization || '';
-  const ok = secret ? auth === 'Bearer ' + secret : /vercel-cron/i.test(req.headers['user-agent'] || '');
+  // Sin CRON_SECRET no se ejecuta: el User-Agent lo puede escribir cualquiera.
+  const ok = !!secret && safeEqual(auth, 'Bearer ' + secret);
   if (!ok) return res.status(401).json({ error: 'No autorizado' });
 
   const plan = { [prDate(1)]: 'recordatorio', [prDate(0)]: 'dia_del_tour', [prDate(-1)]: 'gracias' };

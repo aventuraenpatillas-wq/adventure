@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de reservas | Adventure and Water Sports</title>
+<style>
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F4F7F8;color:#0B2530}
+  header{background:#0B2530;color:#F7B733;padding:16px 20px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  header button{background:transparent;color:#FFFFFF;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;cursor:pointer}
+  main{max-width:960px;margin:0 auto;padding:20px}
+  .card{background:#FFFFFF;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(11,37,48,.06),0 8px 24px rgba(11,37,48,.06)}
+  .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+  .badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;text-transform:uppercase}
+  .pendiente{background:#FFF1C2;color:#7A5A00}.aprobada{background:#DDF3E4;color:#0A5A2E}.rechazada{background:#F8DADA;color:#7A1F1F}
+  .btn{border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}
+  .ok{background:#4CAF6A;color:#FFFFFF}.no{background:#E0E7EA;color:#0B2530}.wa{background:#25D366;color:#FFFFFF}
+  .muted{color:#4A6570;font-size:14px}
+  input,select{padding:10px;border:1px solid #C9D6DB;border-radius:10px;font-size:15px}
+  .login{max-width:360px;margin:80px auto;display:grid;gap:12px}
+  .hidden{display:none}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .filters button{border:1px solid #C9D6DB;background:#FFFFFF;border-radius:999px;padding:6px 14px;cursor:pointer}
+  .filters button.on{background:#0B2530;color:#F7B733;border-color:#0B2530}
+  .err{color:#B00020;font-size:14px;min-height:18px}
+</style>
+</head>
+<body>
+<header>
+  <span>Panel de reservas · Adventure and Water Sports</span>
+  <button id="logout" class="hidden" type="button">Salir</button>
+</header>
+
+<main>
+  <section id="login-box" class="login">
+    <h1 style="margin:0;font-size:24px">Entrar</h1>
+    <input id="pass" type="password" placeholder="Contraseña del panel" autocomplete="current-password">
+    <button id="login-btn" class="btn ok" type="button">Entrar</button>
+    <div id="login-err" class="err"></div>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="filters" id="filters">
+      <button type="button" data-f="pendiente" class="on">Pendientes</button>
+      <button type="button" data-f="aprobada">Aprobadas</button>
+      <button type="button" data-f="rechazada">Rechazadas</button>
+      <button type="button" data-f="todas">Todas</button>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var items=[], filter='pendiente';
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function waNumber(phone){
+    var d=String(phone||'').replace(/\D/g,'');
+    if(d.length===10) d='1'+d;
+    return d;
+  }
+  function waText(it){
+    return 'Hola '+it.name+', recibimos tu solicitud de '+it.tour+' para el '+it.date+(it.time?' ('+it.time+')':'')+' para '+it.guests+' persona(s). Te confirmamos la reserva y te enviamos el enlace de pago.';
+  }
+  function show(el,on){el.classList.toggle('hidden',!on)}
+
+  function render(){
+    var list=$('list');
+    var shown=items.filter(function(it){return filter==='todas'||it.status===filter});
+    if(!shown.length){list.innerHTML='<p class="muted">No hay solicitudes en esta vista.</p>';return}
+    list.innerHTML=shown.map(function(it){
+      var wa='https://wa.me/'+waNumber(it.phone)+'?text='+encodeURIComponent(waText(it));
+      var actions=it.status==='pendiente'
+        ? '<button class="btn ok" data-act="aprobada" data-id="'+esc(it.id)+'" type="button">Aprobar</button> <button class="btn no" data-act="rechazada" data-id="'+esc(it.id)+'" type="button">Rechazar</button>'
+        : '<button class="btn no" data-act="pendiente" data-id="'+esc(it.id)+'" type="button">Volver a pendiente</button>';
+      return '<article class="card">'+
+        '<div class="row"><strong style="font-size:18px">'+esc(it.tour)+'</strong><span class="badge '+esc(it.status)+'">'+esc(it.status)+'</span></div>'+
+        '<p class="muted" style="margin:8px 0">'+esc(it.date)+(it.time?' · '+esc(it.time):'')+' · '+esc(it.guests)+' persona(s)</p>'+
+        '<p style="margin:0 0 4px"><strong>'+esc(it.name)+'</strong> · '+esc(it.phone)+' · '+esc(it.email)+'</p>'+
+        (it.notes?'<p class="muted" style="margin:6px 0">Notas: '+esc(it.notes)+'</p>':'')+
+        '<p class="muted" style="font-size:12px">Recibida: '+esc(new Date(it.createdAt).toLocaleString('es-PR'))+'</p>'+
+        '<div class="row" style="margin-top:10px">'+
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">'+actions+'</div>'+
+          '<a class="btn wa" target="_blank" rel="noopener" href="'+wa+'">WhatsApp al cliente</a>'+
+        '</div></article>';
+    }).join('');
+  }
+
+  function load(){
+    fetch('/api/admin/requests',{credentials:'same-origin'}).then(function(r){
+      if(r.status===401){show($('login-box'),true);show($('panel'),false);show($('logout'),false);return null}
+      return r.json();
+    }).then(function(d){
+      if(!d)return;
+      items=d.items||[];
+      show($('login-box'),false);show($('panel'),true);show($('logout'),true);
+      render();
+    });
+  }
+
+  $('login-btn').onclick=function(){
+    $('login-err').textContent='';
+    fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pass').value})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(x){
+        if(!x.ok){$('login-err').textContent=x.j.error||'Error';return}
+        $('pass').value='';load();
+      });
+  };
+  $('pass').addEventListener('keydown',function(e){if(e.key==='Enter')$('login-btn').click()});
+  $('logout').onclick=function(){document.cookie='adm=; Max-Age=0; path=/; secure; samesite=strict';location.reload()};
+
+  $('filters').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-f]');if(!b)return;
+    filter=b.getAttribute('data-f');
+    [].forEach.call($('filters').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});
+    render();
+  });
+
+  $('list').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-act]');if(!b)return;
+    b.disabled=true;
+    fetch('/api/admin/update',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({id:b.getAttribute('data-id'),status:b.getAttribute('data-act')})})
+      .then(function(r){if(!r.ok)throw new Error('fail');return load()})
+      .catch(function(){b.disabled=false;alert('No se pudo guardar. Intenta de nuevo.')});
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

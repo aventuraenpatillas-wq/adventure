@@ -13,7 +13,7 @@ admPlugin(function (A) {
   A.addSection(
     '<section id="v-hoy" class="hidden">' +
     '<div class="pagehead"><div><h1>Hoja del día</h1><p class="sub">Quién viene, a qué tour, cuánto falta por cobrar y quién guía. Marca la llegada de cada grupo.</p></div>' +
-    '<div class="acts"><button class="btn no" id="hoy-print" type="button">🖨 Imprimir</button><button class="btn no" id="hoy-cancel" type="button" style="color:var(--red)">⛈ Cancelar el día</button></div></div>' +
+    '<div class="acts"><button class="btn ok" id="hoy-add" type="button">＋ Reserva</button><button class="btn no" id="hoy-print" type="button">🖨 Imprimir</button><button class="btn no" id="hoy-cancel" type="button" style="color:var(--red)">⛈ Cancelar el día</button></div></div>' +
     '<div class="wx-strip" id="wx-strip"></div>' +
     '<div class="dayhead"><button class="ghost" id="hoy-prev" type="button">‹</button><input type="date" id="hoy-date"><button class="ghost" id="hoy-next" type="button">›</button><button class="ghost" id="hoy-today" type="button">Hoy</button><button class="ghost" id="hoy-tom" type="button">Mañana</button><strong id="hoy-title"></strong></div>' +
     '<div id="hoy-alert"></div><div class="stats" id="hoy-stats"></div><div id="hoy-list"></div></section>' +
@@ -91,6 +91,7 @@ admPlugin(function (A) {
     }).join('');
   }
   function go(d) { dayDate = d; renderHoy(); }
+  $('hoy-add').addEventListener('click', function () { if (A.newBkOn) A.newBkOn($('hoy-date').value || null); });
   $('hoy-date').addEventListener('change', function () { if (this.value) go(this.value); });
   $('hoy-prev').addEventListener('click', function () { var d = new Date(dayDate + 'T12:00:00'); d.setDate(d.getDate() - 1); go(d.toISOString().slice(0, 10)); });
   $('hoy-next').addEventListener('click', function () { var d = new Date(dayDate + 'T12:00:00'); d.setDate(d.getDate() + 1); go(d.toISOString().slice(0, 10)); });

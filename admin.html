@@ -464,8 +464,9 @@
     </section>
 
     <section id="v-calendario" class="hidden">
-      <h1>Calendario</h1>
-      <p class="sub">Las solicitudes por día. Toca un día para ver sus tours.</p>
+      <div class="pagehead"><div><h1>Calendario</h1>
+      <p class="sub">Las solicitudes por día. Toca un día para ver sus tours o agregar una reserva.</p></div>
+      <div class="acts"><button class="btn ok" id="cal-new" type="button">＋ Nueva reserva</button></div></div>
       <div class="calhead"><button type="button" id="cal-prev">‹</button><strong id="cal-title"></strong><button type="button" id="cal-next">›</button></div>
       <div class="stat" style="padding:12px"><div class="cal" id="cal-grid"></div></div>
       <div class="dayitems" id="cal-day"></div>
@@ -474,7 +475,7 @@
     <section id="v-crm" class="hidden">
       <div class="pagehead"><div><h1>Clientes</h1>
       <p class="sub">Todos tus clientes con su historial: reservas, pagos, facturas, correos y notas. Toca uno para ver su ficha.</p></div>
-      <div class="acts"><button class="btn no" id="crm-export" type="button">⇩ Exportar CSV</button></div></div>
+      <div class="acts"><button class="btn no" id="crm-export" type="button">⇩ Exportar CSV</button><button class="btn ok" id="crm-new" type="button">＋ Nuevo cliente</button></div></div>
       <div class="stats" id="crm-kpis"></div>
       <div class="toolbar"><input id="crm-search" type="search" placeholder="Buscar por nombre, correo, teléfono o etiqueta">
         <select id="crm-sort"><option value="reciente">Actividad reciente</option><option value="gasto">Más cobrado</option><option value="reservas">Más reservas</option><option value="proxima">Próxima salida</option><option value="nombre">Nombre</option></select></div>
@@ -674,6 +675,12 @@
     <div class="modal-foot"><span class="err" id="fx-err"></span><button class="btn ok" id="fx-save" type="submit">Guardar factura</button></div>
   </form>
 </div>
+<div id="nc-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="nc-title"><form class="modal-card" id="nc-form" autocomplete="off">
+  <div class="modal-head"><h3 id="nc-title">Nuevo cliente</h3><button class="x" type="button" id="nc-close" aria-label="Cerrar">×</button></div>
+  <div class="modal-body"><label>Nombre<input id="nc-name" maxlength="100" required></label><label>Correo<input id="nc-email" type="email" maxlength="160" required placeholder="cliente@correo.com"></label>
+  <label>Teléfono<input id="nc-phone" type="tel" maxlength="30" placeholder="787-555-0000"></label><label>Estado<select id="nc-status"><option value="nuevo">Nuevo</option><option value="contactado">Contactado</option><option value="cliente">Cliente</option><option value="inactivo">Inactivo</option></select></label>
+  <label class="full">Etiquetas<input id="nc-tags" maxlength="200" placeholder="Familia, Local, Grupo"></label><label class="full">Nota<input id="nc-note" maxlength="500" placeholder="De dónde viene, qué le interesa…"></label></div>
+  <div class="modal-foot"><span class="err" id="nc-err"></span><button class="btn ok" type="submit">Guardar cliente</button></div></form></div>
 <div id="cl-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-label="Ficha del cliente">
   <div class="drawer-card"><button class="x" type="button" id="cl-close" aria-label="Cerrar" style="position:absolute;top:14px;right:14px">×</button><div id="cl-body"></div></div>
 </div>
@@ -960,11 +967,15 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
     if(!calSel){$('cal-day').innerHTML='<p class="muted">Toca un día del calendario para ver sus solicitudes.</p>';return}
     var list=items.filter(function(it){return it.date===calSel}).sort(function(a,b){return String(a.time||'').localeCompare(String(b.time||''))});
     var d=new Date(calSel+'T12:00:00').toLocaleDateString('es-PR',{weekday:'long',day:'numeric',month:'long'});
-    $('cal-day').innerHTML='<h3 style="margin:0 0 10px;text-transform:capitalize">'+esc(d)+'</h3>'+(list.length?list.map(function(it){
+    $('cal-day').innerHTML='<div class="row" style="margin:0 0 10px"><h3 style="margin:0;text-transform:capitalize">'+esc(d)+'</h3><button class="btn ok" type="button" data-caladd="'+esc(calSel)+'">＋ Reserva este día</button></div>'+(list.length?list.map(function(it){
       return '<div class="card" style="margin-bottom:10px"><div class="row"><strong>'+esc(it.tour)+'</strong><span class="badge '+esc(it.status)+'">'+esc(cap(it.status))+'</span></div>'+
         '<p class="muted" style="margin:6px 0 0">'+esc(it.time||'Sin preferencia')+' · '+esc(it.guests)+' persona(s) · '+esc(it.name)+' · '+esc(it.phone)+'</p></div>';
     }).join(''):'<p class="muted">No hay solicitudes este día.</p>');
   }
+  function newBkOn(day){openBk(null);if(day)$('bk-date').value=day}
+  A.newBkOn=newBkOn;
+  $('cal-new').addEventListener('click',function(){newBkOn(calSel&&calSel>=todayKey()?calSel:null)});
+  $('cal-day').addEventListener('click',function(e){var b=e.target.closest('[data-caladd]');if(b)newBkOn(b.getAttribute('data-caladd'))});
   $('cal-prev').addEventListener('click',function(){calCur=new Date(calCur.getFullYear(),calCur.getMonth()-1,1);renderCal()});
   $('cal-next').addEventListener('click',function(){calCur=new Date(calCur.getFullYear(),calCur.getMonth()+1,1);renderCal()});
   $('cal-grid').addEventListener('click',function(e){
@@ -989,6 +1000,9 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
       if((it.createdAt||'')>c.last){c.last=it.createdAt||'';c.name=it.name;c.phone=it.phone}
       if(it.status==='aprobada'&&it.date>=tk&&(!c.next||it.date<c.next))c.next=it.date;
     });
+    Object.keys(crmData).forEach(function(k){var cr=crmData[k];if(!cr||!cr.manual)return;var c=map[k];
+      if(!c){map[k]={key:k,name:cr.name||k,phone:cr.phone||'',reqs:[],paid:0,guests:0,first:cr.createdAt||'',last:cr.createdAt||'',next:''};return}
+      if(!c.phone&&cr.phone)c.phone=cr.phone});
     clients=Object.keys(map).map(function(k){var c=map[k],cr=crmData[k]||{};c.status=cr.status||'nuevo';c.tags=cr.tags||[];c.reviewed=!!cr.reviewed;c.reviewAskedAt=cr.reviewAskedAt||'';c.came=c.reqs.some(function(it){return it.status==='aprobada'&&it.date<todayKey()});c.notes=cr.notes||[];c.followUp=cr.followUp||'';c.count=c.reqs.length;return c});
     var spends=clients.map(function(c){return c.paid}).sort(function(a,b){return b-a}),vipMin=spends.length>=5?spends[Math.floor(spends.length*0.1)]:Infinity;
     clients.forEach(function(c){c.vip=c.paid>0&&c.paid>=vipMin});
@@ -1055,6 +1069,18 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
       '<div class="cl-sec"><span class="lbl">Historial</span><div class="tl">'+(ev.length?ev.map(function(x){return '<div class="tl-i"><span class="tl-ic">'+x.ic+'</span><div><strong>'+esc(x.t)+'</strong>'+(x.s?'<div class="muted" style="font-size:13px">'+esc(x.s)+'</div>':'')+'<div class="muted" style="font-size:11px">'+esc(x.at?new Date(x.at).toLocaleString('es-PR',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'')+
         (x.link?' · <a href="'+esc(x.link)+'" target="_blank" rel="noopener">ver</a>':'')+(x.note?' · <button type="button" class="linkbtn" data-delnote="'+esc(x.note)+'">borrar</button>':'')+'</div></div></div>'}).join(''):'<p class="muted">Sin actividad.</p>')+'</div></div>';
   }
+  function closeNc(){$('nc-modal').classList.add('hidden')}
+  $('crm-new').addEventListener('click',function(){$('nc-form').reset();$('nc-err').textContent='';$('nc-modal').classList.remove('hidden');$('nc-name').focus()});
+  $('nc-close').addEventListener('click',closeNc);
+  $('nc-modal').addEventListener('click',function(e){if(e.target===$('nc-modal'))closeNc()});
+  $('nc-form').addEventListener('submit',function(e){
+    e.preventDefault();var key=$('nc-email').value.trim().toLowerCase();
+    if(clients.some(function(c){return c.key===key})){$('nc-err').textContent='Ese cliente ya existe.';return}
+    var tags=$('nc-tags').value.split(',').map(function(t){return t.trim()}).filter(Boolean);
+    api('/api/admin/crm',{key:key,create:true,name:$('nc-name').value.trim(),phone:$('nc-phone').value.trim(),status:$('nc-status').value,tags:tags,note:$('nc-note').value.trim()})
+      .then(function(r){crmData[key]=r.client;closeNc();toast('Cliente agregado');renderCrm();crmKey=key;renderClient();$('cl-drawer').classList.remove('hidden')})
+      .catch(function(err){$('nc-err').textContent=err.message});
+  });
   $('cl-close').addEventListener('click',function(){$('cl-drawer').classList.add('hidden');crmKey=null});
   $('cl-drawer').addEventListener('click',function(e){if(e.target===$('cl-drawer')){$('cl-drawer').classList.add('hidden');crmKey=null}});
   $('cl-body').addEventListener('change',function(e){

@@ -4,6 +4,7 @@ const { get, put } = require('@vercel/blob');
 const { validToken } = require('../../lib/clientlink');
 const { limited } = require('../../lib/ratelimit');
 const W = require('../../lib/waiver');
+const { tourEn } = require('../../lib/tourname');
 
 const ID = /^[a-z0-9]{8,40}$/;
 async function readItem(id) {
@@ -24,8 +25,8 @@ module.exports = async (req, res) => {
 
   if (req.method === 'GET') {
     return res.status(200).json({
-      booking: { tour: item.tour, date: item.date, guests: item.guests, name: item.name },
-      waiver: { title: text.title, body: text.body, version: text.version },
+      booking: { tour: item.tour, tourEn: await tourEn(item.tour), date: item.date, guests: item.guests, name: item.name },
+      waiver: { title: text.title, body: text.body, titleEn: text.titleEn, bodyEn: text.bodyEn, version: text.version },
       signed: signed ? { at: signed.signedAt, by: signed.signer, participants: signed.participants.map((p) => p.name) } : null,
     });
   }
@@ -43,10 +44,12 @@ module.exports = async (req, res) => {
   const sig = String(b.signature || '');
   if (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(sig) || sig.length < 1500) return res.status(400).json({ error: 'Falta tu firma' });
   if (sig.length > 400000) return res.status(400).json({ error: 'La firma es muy grande; bórrala y firma otra vez' });
+  const en = b.lang === 'en' && !!text.bodyEn;
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
   const rec = {
     requestId: r, signer, participants, email: s(b.email, 120), phone: s(b.phone, 40),
-    signedAt: new Date().toISOString(), textVersion: text.version, title: text.title, text: text.body,
+    signedAt: new Date().toISOString(), textVersion: text.version, lang: en ? 'en' : 'es',
+    title: en ? text.titleEn : text.title, text: en ? text.bodyEn : text.body,
     signature: sig, ipHash: crypto.createHash('sha256').update(ip).digest('hex').slice(0, 24), userAgent: s(req.headers['user-agent'], 200),
   };
   await W.saveSigned(r, rec);

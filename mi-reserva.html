@@ -59,7 +59,7 @@
 <body>
 <header>
   <a href="/" aria-label="Volver al inicio"><img src="/img/logo-sm.webp" alt="Adventure and Water Sports"></a>
-  <a class="back" href="/#tours">Ver tours</a>
+  <span style="display:flex;gap:8px"><a href="#" class="back" data-lang-toggle onclick="return toggleLang()">English</a><a class="back" href="/#tours">Ver tours</a></span>
 </header>
 <section class="hero"><h1 id="h-title">Mi reserva</h1><p id="h-sub">Consulta el estado de tu tour, el pago y cómo llegar.</p></section>
 
@@ -141,12 +141,14 @@
   var $=function(id){return document.getElementById(id)};
   var params=new URLSearchParams(location.search),R=params.get('r'),T=params.get('t'),B=null;
   function show(id,on){$(id).classList.toggle('hidden',!on)}
-  function fmtDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return d||'';var x=new Date(d+'T12:00:00');var s=x.toLocaleDateString('es-PR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1)}
+  function L(){return window.getLang&&window.getLang()==='en'?'en':'es'}
+  function tname(b){return L()==='en'&&b.tourEn?b.tourEn:b.tour}
+  function fmtDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return d||'';var x=new Date(d+'T12:00:00');var s=x.toLocaleDateString(L()==='en'?'en-US':'es-PR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1)}
   function post(body){return fetch('/api/public/booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Error');return j})})}
 
   function render(b){
     B=b;show('lookup',false);show('loading',false);show('view',true);
-    $('h-title').textContent='¡Hola, '+(b.name||'aventurero')+'!';$('h-sub').textContent=b.tour+' · '+fmtDate(b.date);
+    $('h-title').textContent='¡Hola, '+(b.name||'aventurero')+'!';$('h-sub').textContent=tname(b)+' · '+fmtDate(b.date);
     var past=b.date<new Date().toISOString().slice(0,10);
     var S={
       pendiente:['⏳','#FFF6DD','Estamos revisando tu solicitud','Te confirmamos muy pronto por WhatsApp o correo.'],
@@ -157,7 +159,7 @@
     var lvl=b.status==='rechazada'?1:b.status==='pendiente'?1:(b.paid?(past?4:3):2);
     $('steps').innerHTML=['Solicitud enviada','Confirmada','Pagada','¡Aventura!'].map(function(t,i){return '<div class="step'+(i<lvl?' done':'')+'"><i></i>'+t+'</div>'}).join('');
     show('steps',b.status!=='rechazada');
-    $('d-tour').textContent=b.tour;$('d-date').textContent=fmtDate(b.date);$('d-time').textContent=b.time||'Por confirmar';$('d-guests').textContent=b.guests;$('d-code').textContent=b.code;
+    $('d-tour').textContent=tname(b);$('d-date').textContent=fmtDate(b.date);$('d-time').textContent=b.time||'Por confirmar';$('d-guests').textContent=b.guests;$('d-code').textContent=b.code;
     $('pay-state').textContent=b.paid?'✔ Pagada'+(b.amount!=null?' · $'+b.amount:''):(b.status==='aprobada'?'Pendiente de pago':'Se paga cuando confirmemos tu reserva');
     $('pay-state').style.color=b.paid?'#2E9E5B':'#8A6100';
     $('pay-info').textContent=b.paid?'¡Gracias!':(b.paymentInfo||'Te enviamos las instrucciones de pago por WhatsApp.');
@@ -188,8 +190,8 @@
     post({action:'change',r:R,t:T,message:$('ch-msg').value}).then(function(j){render(j.booking);$('change-form').classList.add('hidden');$('ch-msg').value='';$('act-ok').textContent='Pedido enviado. Te contestamos pronto.'}).catch(function(e){$('act-err').textContent=e.message});
   });
   $('open-cancel').addEventListener('click',function(){
-    if(!confirm('¿Quieres pedir la cancelación de tu reserva? Te contestaremos para confirmarla.'))return;
-    var why=prompt('¿Algo que debamos saber? (opcional)')||'';
+    var TT=window.T||function(x){return x};if(!confirm(TT('¿Quieres pedir la cancelación de tu reserva? Te contestaremos para confirmarla.')))return;
+    var why=prompt(TT('¿Algo que debamos saber? (opcional)'))||'';
     post({action:'cancel',r:R,t:T,message:why}).then(function(j){render(j.booking);$('act-ok').textContent='Pedido de cancelación enviado. Te contestamos pronto.'}).catch(function(e){$('act-err').textContent=e.message});
   });
   $('ics').addEventListener('click',function(){
@@ -204,8 +206,20 @@
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='mi-reserva-'+B.code+'.ics';document.body.appendChild(a);a.click();a.remove();
   });
 
+  document.addEventListener('langchange',function(){if(B)render(B)});
   if(R&&T)load();
 })();
 </script>
+<script>
+var EN={"Mi reserva | Adventure and Water Sports": "My booking | Adventure and Water Sports", "Volver al inicio": "Back to home", "Ver tours": "See tours", "Mi reserva": "My booking", "Consulta el estado de tu tour, el pago y cómo llegar.": "Check your tour status, payment and how to get there.", "Busca tu reserva": "Find your booking", "Escribe el código que te dimos al reservar y el correo que usaste.": "Enter the code we gave you when you booked and the email you used.", "Código de reserva": "Booking code", "Ej.: MJ4K2X9A1B2C3D": "E.g.: MJ4K2X9A1B2C3D", "Correo": "Email", "tu@correo.com": "you@email.com", "Ver mi reserva": "View my booking", "¿No tienes el código?": "Don't have the code?", "Escríbenos por WhatsApp": "Message us on WhatsApp", "Cargando tu reserva…": "Loading your booking…", "Detalles": "Details", "Tour": "Tour", "Fecha": "Date", "Hora": "Time", "Personas": "Guests", "Código": "Code", "Pago": "Payment", "Precios más IVU 11.5%.": "Prices plus 11.5% sales tax (IVU).", "Punto de encuentro": "Meeting point", "Villa Pesquera, El Bajo, Patillas, Puerto Rico. Llega 15 minutos antes.": "Villa Pesquera, El Bajo, Patillas, Puerto Rico. Arrive 15 minutes early.", "📍 Abrir en Google Maps": "📍 Open in Google Maps", "Qué traer": "What to bring", "Traje de baño y ropa que se pueda mojar": "Swimsuit and clothes that can get wet", "Toalla y una muda de ropa": "Towel and a change of clothes", "Bloqueador solar biodegradable": "Reef-safe biodegradable sunscreen", "Agua": "Water", "Gafas de sol y gorra": "Sunglasses and a hat", "¿Necesitas algo?": "Need anything?", "📅 Agregar a mi calendario": "📅 Add to my calendar", "✍ Firmar exención": "✍ Sign the waiver", "✅ Exención firmada": "✅ Waiver signed", "✎ Pedir un cambio": "✎ Request a change", "Cancelar reserva": "Cancel booking", "¿Qué quieres cambiar?": "What would you like to change?", "Ej.: cambiar al sábado 20, o somos 4 personas en vez de 3": "E.g.: move to Saturday the 20th, or we are 4 people instead of 3", "Enviar pedido": "Send request", "Estamos revisando tu solicitud": "We're reviewing your request", "Te confirmamos muy pronto por WhatsApp o correo.": "We'll confirm very soon by WhatsApp or email.", "¡Gracias por venir!": "Thanks for coming!", "¡Tu reserva está confirmada!": "Your booking is confirmed!", "Esperamos verte otra vez pronto.": "We hope to see you again soon.", "Todo listo. ¡Nos vemos en el agua!": "All set. See you on the water!", "Solo falta el pago para dejar todo listo.": "Only the payment is left to get everything ready.", "No tenemos espacio para esa fecha": "We don't have space on that date", "Escríbenos por WhatsApp y te ayudamos a buscar otra fecha u otro tour.": "Message us on WhatsApp and we'll help you find another date or tour.", "Solicitud enviada": "Request sent", "Confirmada": "Confirmed", "Pagada": "Paid", "¡Aventura!": "Adventure!", "Por confirmar": "To be confirmed", "Pendiente de pago": "Payment pending", "Se paga cuando confirmemos tu reserva": "You pay once we confirm your booking", "¡Gracias!": "Thank you!", "Te enviamos las instrucciones de pago por WhatsApp.": "We'll send you payment instructions on WhatsApp.", "Pedido enviado. Te contestamos pronto.": "Request sent. We'll get back to you soon.", "Pedido de cancelación enviado. Te contestamos pronto.": "Cancellation request sent. We'll get back to you soon.", "¿Quieres pedir la cancelación de tu reserva? Te contestaremos para confirmarla.": "Do you want to request a cancellation? We'll reply to confirm it.", "¿Algo que debamos saber? (opcional)": "Anything we should know? (optional)", "Acción no válida": "Invalid action", "Cuéntanos qué quieres cambiar.": "Tell us what you'd like to change.", "Demasiados intentos. Espera unos minutos o escríbenos por WhatsApp.": "Too many attempts. Wait a few minutes or message us on WhatsApp.", "Demasiados intentos. Espera unos minutos.": "Too many attempts. Please wait a few minutes.", "Demasiados pedidos. Escríbenos por WhatsApp.": "Too many requests. Message us on WhatsApp.", "Enlace no válido o vencido": "Invalid or expired link", "Enlace no válido": "Invalid link", "Esta solicitud ya no está activa.": "This request is no longer active.", "No encontramos una reserva con ese código y correo.": "We couldn't find a booking with that code and email.", "Reserva no encontrada": "Booking not found", "No se pudo abrir el enlace": "Couldn't open the link", "pendiente": "pending", "aprobada": "approved", "rechazada": "declined", "cancelada": "cancelled"};
+var TITLE_EN="My booking | Adventure and Water Sports";
+var EN_RX=[
+ [/^¡Hola, (.+)!$/,function(m){return 'Hi, '+(m[1]==='aventurero'?'adventurer':m[1])+'!'}],
+ [/^✔ Pagada( · \$.+)?$/,function(m){return '✔ Paid'+(m[1]||'')}],
+ [/^Recibimos tu pedido de (cambio|cancelación)\. Te contestamos pronto\.$/,function(m){return 'We got your '+(m[1]==='cambio'?'change':'cancellation')+' request. We\'ll get back to you soon.'}],
+ [/^(.+)\. Búscala con tu código y correo\.$/,function(m,T){return T(m[1])+'. Look it up with your code and email.'}]
+];
+</script>
+<script src="/i18n.js"></script>
 </body>
 </html>

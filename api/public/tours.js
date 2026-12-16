@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
   if (req.query && req.query.img) {
     const pk = String(req.query.img);
     const o = overrides[pk];
-    if (!/^\d{1,12}$/.test(pk) || !o || !o.photoV) return res.status(404).end();
+    if (!/^(\d{1,12}|c[0-9a-f]{10})$/.test(pk) || !o || !o.photoV) return res.status(404).end();
     const ext = o.photoType === 'png' ? 'png' : o.photoType === 'webp' ? 'webp' : 'jpg';
     const r = await get('tours/photos/' + pk + '.' + ext, { access: 'private' }).catch(() => null);
     if (!r || r.statusCode !== 200) return res.status(404).end();
@@ -25,6 +25,8 @@ module.exports = async (req, res) => {
     pub[pk] = {
       name: o.name, description: o.description, duration: o.duration, category: o.category,
       price: o.price, priceNote: o.priceNote, hidden: o.hidden, featured: o.featured, order: o.order,
+      nameEn: o.nameEn || undefined, descriptionEn: o.descriptionEn || undefined, durationEn: o.durationEn || undefined,
+      custom: o.custom || undefined, fhUrl: o.custom ? o.fhUrl || undefined : undefined,
       photo: o.photoV ? '/api/public/tours?img=' + pk + '&v=' + o.photoV : undefined,
     };
   });

@@ -42,7 +42,8 @@ module.exports = async (req, res) => {
 
   // Cupo por día del tour (si lo pusiste en el panel)
   const ov = await readJson('config/tours.json', {});
-  const t = catalog.find((c) => c.name === r.tour || (ov[c.pk] && ov[c.pk].name === r.tour));
+  const t = catalog.find((c) => c.name === r.tour || (ov[c.pk] && ov[c.pk].name === r.tour))
+    || Object.keys(ov).filter((k) => ov[k] && ov[k].custom && ov[k].name === r.tour).map((k) => ({ pk: k }))[0];
   const cap = t && ov[t.pk] && ov[t.pk].capacity;
   if (cap) {
     let used = 0, cursor;

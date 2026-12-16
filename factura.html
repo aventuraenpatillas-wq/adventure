@@ -46,7 +46,7 @@
 </style>
 </head>
 <body>
-<div class="bar hidden" id="bar"><a class="wa" id="wa" target="_blank" rel="noopener" href="#">WhatsApp</a><button class="print" type="button" onclick="window.print()">🖨 Imprimir o guardar PDF</button></div>
+<div class="bar hidden" id="bar"><a class="wa" id="wa" target="_blank" rel="noopener" href="#">WhatsApp</a><a href="#" class="wa" data-lang-toggle onclick="return toggleLang()" style="background:#FFFFFF;color:#0B2530;border:1px solid #D9E4E7">English</a><button class="print" type="button" onclick="window.print()">🖨 Imprimir o guardar PDF</button></div>
 <main class="sheet hidden" id="sheet">
   <div class="head"><img src="/img/logo-sm.webp" alt="Adventure and Water Sports"><div class="ttl"><h1>Factura</h1><div class="num" id="num"></div><span class="stamp" id="stamp"></span></div></div>
   <div class="body">
@@ -67,10 +67,18 @@
   var $=function(id){return document.getElementById(id)};
   var q=new URLSearchParams(location.search);
   function money(n){return '$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
-  function fdate(d){if(!d)return '';var x=new Date(d+'T12:00:00');return x.toLocaleDateString('es-PR',{day:'numeric',month:'long',year:'numeric'})}
+  function loc(){return window.getLang&&window.getLang()==='en'?'en-US':'es-PR'}
+  function fdate(d){if(!d)return '';var x=new Date(d+'T12:00:00');return x.toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})}
   function lines(el,arr){el.textContent='';arr.filter(Boolean).forEach(function(t,i){if(i)el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(t))})}
   function strong(el,first,rest){el.textContent='';var b=document.createElement('strong');b.textContent=first;el.appendChild(b);rest.filter(Boolean).forEach(function(t){el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(t))})}
-  fetch('/api/public/invoice?i='+encodeURIComponent(q.get('i')||'')+'&t='+encodeURIComponent(q.get('t')||'')).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})}).then(function(d){
+  var DATA=null;
+  document.addEventListener('langchange',function(){if(DATA)render(DATA)});
+  function render(d){
+    DATA=d;$('rows').textContent='';$('tot').textContent='';
+    draw(d);
+  }
+  fetch('/api/public/invoice?i='+encodeURIComponent(q.get('i')||'')+'&t='+encodeURIComponent(q.get('t')||'')).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})}).then(render).catch(function(){$('err').classList.remove('hidden')});
+  function draw(d){
     var x=d.invoice,b=d.business;
     document.title='Factura '+x.number+' | '+b.name;
     $('num').textContent=x.number;
@@ -78,7 +86,7 @@
     $('stamp').textContent=st;$('stamp').className='stamp '+x.status;
     strong($('from'),b.name,[b.address,b.phone?'Tel. '+b.phone:'',b.email,b.taxId?'Reg. comerciante: '+b.taxId:'']);
     strong($('to'),x.client.name||'',[x.client.address,x.client.email,x.client.phone]);
-    lines($('meta'),['Fecha: '+fdate(x.date),x.dueDate?'Vence: '+fdate(x.dueDate):'',x.status==='pagada'&&x.paidAt?'Pagada: '+new Date(x.paidAt).toLocaleDateString('es-PR',{day:'numeric',month:'long',year:'numeric'}):'',x.method?'Método: '+x.method.charAt(0).toUpperCase()+x.method.slice(1):'']);
+    lines($('meta'),['Fecha: '+fdate(x.date),x.dueDate?'Vence: '+fdate(x.dueDate):'',x.status==='pagada'&&x.paidAt?'Pagada: '+new Date(x.paidAt).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'}):'',x.method?'Método: '+x.method.charAt(0).toUpperCase()+x.method.slice(1):'']);
     var tb=$('rows');x.items.forEach(function(it){var tr=document.createElement('tr');[[it.desc,''],[String(it.qty),'r'],[money(it.price),'r'],[money(it.qty*it.price),'r']].forEach(function(c){var td=document.createElement('td');td.textContent=c[0];if(c[1])td.className=c[1];tr.appendChild(td)});tb.appendChild(tr)});
     var t=$('tot');function row(k,v,cls){var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;if(cls){dt.className=cls;dd.className=cls}t.appendChild(dt);t.appendChild(dd)}
     row('Subtotal',money(x.subtotal));if(x.discount>0)row('Descuento','−'+money(x.discount));if(x.taxable)row('IVU ('+x.ivuRate+'%)',money(x.ivu));row('Total',money(x.total),'grand');
@@ -86,8 +94,18 @@
     $('thanks').textContent=b.footer||'';
     $('wa').href='https://wa.me/17877104297?text='+encodeURIComponent('Hola, tengo una pregunta sobre la factura '+x.number+'.');
     $('sheet').classList.remove('hidden');$('bar').classList.remove('hidden');
-  }).catch(function(){$('err').classList.remove('hidden')});
+  }
 })();
 </script>
+<script>
+var EN={"🖨 Imprimir o guardar PDF": "🖨 Print or save as PDF", "Factura": "Invoice", "De": "From", "Para": "Bill to", "Detalles": "Details", "Descripción": "Description", "Cant.": "Qty", "Precio": "Price", "Importe": "Amount", "No pudimos abrir esta factura": "We couldn't open this invoice", "El enlace no es válido. Escríbenos por WhatsApp al 787-710-4297 y te la enviamos de nuevo.": "The link isn't valid. Message us on WhatsApp at 787-710-4297 and we'll send it again.", "Pagada": "Paid", "Pendiente de pago": "Payment pending", "Anulada": "Void", "Subtotal": "Subtotal", "Descuento": "Discount", "Total": "Total"};
+var EN_RX=[
+ [/^Fecha: (.+)$/,function(m){return 'Date: '+m[1]}],[/^Vence: (.+)$/,function(m){return 'Due: '+m[1]}],[/^Pagada: (.+)$/,function(m){return 'Paid: '+m[1]}],
+ [/^Método: (.+)$/,function(m){var x={Efectivo:'Cash',Tarjeta:'Card',Transferencia:'Bank transfer',Cheque:'Check',Otro:'Other'}[m[1]];return 'Method: '+(x||m[1])}],
+ [/^Tel\. (.+)$/,function(m){return 'Phone '+m[1]}],[/^Reg\. comerciante: (.+)$/,function(m){return 'Merchant reg.: '+m[1]}],
+ [/^IVU \((.+)%\)$/,function(m){return 'Sales tax / IVU ('+m[1]+'%)'}],[/^Factura (\S+) \| (.+)$/,function(m){return 'Invoice '+m[1]+' | '+m[2]}]
+];
+</script>
+<script src="/i18n.js"></script>
 </body>
 </html>

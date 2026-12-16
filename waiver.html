@@ -45,13 +45,13 @@
 </style>
 </head>
 <body>
-<header><a href="/" aria-label="Inicio" style="border:0;padding:0"><img src="/img/logo-sm.webp" alt="Adventure and Water Sports"></a><a href="/mi-reserva.html" id="back">Mi reserva</a></header>
+<header><a href="/" aria-label="Inicio" style="border:0;padding:0"><img src="/img/logo-sm.webp" alt="Adventure and Water Sports"></a><span style="display:flex;gap:8px"><a href="#" data-lang-toggle onclick="return toggleLang()">English</a><a href="/mi-reserva.html" id="back">Mi reserva</a></span></header>
 <main>
   <section class="card"><h1 id="w-title">Exención de responsabilidad</h1><p class="sub" id="w-sub">Cargando…</p></section>
   <section class="card hidden" id="err-card"><h2>No pudimos abrir este enlace</h2><p class="sub">Escríbenos por WhatsApp al 787-710-4297 y te lo enviamos de nuevo.</p></section>
   <section class="card done hidden" id="done-card"><div class="ic">✅</div><h2>¡Exención firmada!</h2><p class="sub" id="done-txt"></p><p style="margin-top:16px"><a class="btn ghost" id="done-back" href="/mi-reserva.html">Ver mi reserva</a></p></section>
   <form id="wform" class="hidden" style="display:grid;gap:14px">
-    <section class="card"><h2>Lee con calma</h2><div class="text" id="w-body"></div></section>
+    <section class="card"><h2>Lee con calma</h2><div class="text" id="w-body" data-noi18n></div></section>
     <section class="card">
       <h2>Participantes</h2>
       <p class="sub" style="margin:-6px 0 12px">Escribe el nombre completo de cada persona que va al tour. Marca a los menores de 18 años.</p>
@@ -74,7 +74,12 @@
   var $=function(id){return document.getElementById(id)};
   var q=new URLSearchParams(location.search),R=q.get('r')||'',T=q.get('t')||'',back='/mi-reserva.html?r='+encodeURIComponent(R)+'&t='+encodeURIComponent(T);
   $('back').href=back;$('done-back').href=back;
-  function fdate(d){var x=new Date(d+'T12:00:00');return x.toLocaleDateString('es-PR',{weekday:'long',day:'numeric',month:'long'})}
+  function L(){return window.getLang&&window.getLang()==='en'?'en':'es'}
+  function loc(){return L()==='en'?'en-US':'es-PR'}
+  var D=null;
+  function showText(){if(!D)return;var en=L()==='en'&&D.waiver.bodyEn;$('w-title').textContent=en?(D.waiver.titleEn||D.waiver.title):D.waiver.title;$('w-body').textContent=en?D.waiver.bodyEn:D.waiver.body;
+    $('w-sub').textContent=(L()==='en'&&D.booking.tourEn?D.booking.tourEn:D.booking.tour)+' · '+fdate(D.booking.date)+' · '+D.booking.guests+' persona(s)'}
+  function fdate(d){var x=new Date(d+'T12:00:00');return x.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'})}
   function prow(name,minor){var d=document.createElement('div');d.className='prow';
     var i=document.createElement('input');i.type='text';i.maxLength=120;i.placeholder='Nombre y apellido';i.value=name||'';i.setAttribute('data-p','');
     var l=document.createElement('label');l.className='mn';var c=document.createElement('input');c.type='checkbox';c.checked=!!minor;c.setAttribute('data-m','');l.appendChild(c);l.appendChild(document.createTextNode('Menor'));
@@ -92,15 +97,14 @@
   $('sig-clear').onclick=function(){fit()};
 
   fetch('/api/public/waiver?r='+encodeURIComponent(R)+'&t='+encodeURIComponent(T)).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})}).then(function(d){
-    $('w-title').textContent=d.waiver.title;
-    $('w-sub').textContent=d.booking.tour+' · '+fdate(d.booking.date)+' · '+d.booking.guests+' persona(s)';
-    if(d.signed){$('done-card').classList.remove('hidden');$('done-txt').textContent='Firmada por '+d.signed.by+' el '+new Date(d.signed.at).toLocaleString('es-PR')+' para: '+d.signed.participants.join(', ')+'.';return}
-    $('w-body').textContent=d.waiver.body;
+    D=d;showText();
+    if(d.signed){$('done-card').classList.remove('hidden');$('done-txt').textContent=(L()==='en'?'Signed by '+d.signed.by+' on '+new Date(d.signed.at).toLocaleString('en-US')+' for: ':'Firmada por '+d.signed.by+' el '+new Date(d.signed.at).toLocaleString('es-PR')+' para: ')+d.signed.participants.join(', ')+'.';return}
     $('signer').value=d.booking.name||'';
     prow(d.booking.name||'',false);for(var i=1;i<Math.min(d.booking.guests||1,20);i++)prow('',false);
     $('wform').classList.remove('hidden');fit();window.addEventListener('resize',function(){if(!drawn)fit()});
   }).catch(function(){$('w-sub').textContent='';$('err-card').classList.remove('hidden')});
 
+  document.addEventListener('langchange',showText);
   $('wform').addEventListener('submit',function(e){
     e.preventDefault();$('ferr').textContent='';
     var ps=[].map.call($('plist').children,function(r){return {name:r.querySelector('[data-p]').value.trim(),minor:r.querySelector('[data-m]').checked}}).filter(function(p){return p.name});
@@ -108,12 +112,20 @@
     if(!drawn){$('ferr').textContent='Falta tu firma.';return}
     if(!$('accept').checked){$('ferr').textContent='Marca que aceptas los términos.';return}
     $('send').disabled=true;$('send').textContent='Guardando…';
-    fetch('/api/public/waiver',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({r:R,t:T,signer:$('signer').value,phone:$('phone').value,participants:ps,accept:true,signature:cv.toDataURL('image/png')})})
+    fetch('/api/public/waiver',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({r:R,t:T,signer:$('signer').value,phone:$('phone').value,participants:ps,accept:true,lang:(L()==='en'&&D&&D.waiver.bodyEn)?'en':'es',signature:cv.toDataURL('image/png')})})
       .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})})
-      .then(function(j){$('wform').classList.add('hidden');$('done-card').classList.remove('hidden');$('done-txt').textContent='¡Gracias! Quedó guardada el '+new Date(j.at).toLocaleString('es-PR')+'. Nos vemos en la aventura.';window.scrollTo(0,0)})
+      .then(function(j){$('wform').classList.add('hidden');$('done-card').classList.remove('hidden');$('done-txt').textContent=L()==='en'?'Thank you! Saved on '+new Date(j.at).toLocaleString('en-US')+'. See you on the adventure.':'¡Gracias! Quedó guardada el '+new Date(j.at).toLocaleString('es-PR')+'. Nos vemos en la aventura.';window.scrollTo(0,0)})
       .catch(function(er){$('ferr').textContent=er.message||'No se pudo guardar.';$('send').disabled=false;$('send').textContent='Firmar'});
   });
 })();
 </script>
+<script>
+var EN={"Exención de responsabilidad | Adventure and Water Sports": "Liability waiver | Adventure and Water Sports", "Inicio": "Home", "Mi reserva": "My booking", "Exención de responsabilidad": "Liability waiver", "Cargando…": "Loading…", "No pudimos abrir este enlace": "We couldn't open this link", "Escríbenos por WhatsApp al 787-710-4297 y te lo enviamos de nuevo.": "Message us on WhatsApp at 787-710-4297 and we'll send it again.", "¡Exención firmada!": "Waiver signed!", "Ver mi reserva": "View my booking", "Lee con calma": "Read carefully", "Participantes": "Participants", "Escribe el nombre completo de cada persona que va al tour. Marca a los menores de 18 años.": "Write the full name of each person going on the tour. Check the ones under 18.", "＋ Agregar persona": "＋ Add person", "Tu firma": "Your signature", "Tu nombre completo": "Your full name", "Teléfono (opcional)": "Phone (optional)", "Espacio para firmar": "Signature area", "Firma aquí con el dedo o el mouse": "Sign here with your finger or mouse", "Borrar firma": "Clear signature", "Leí y acepto la exención de responsabilidad, en mi nombre y en el de las personas que anoté.": "I have read and accept the liability waiver, on my behalf and on behalf of the people I listed.", "Firmar": "Sign", "Guardando…": "Saving…", "Nombre y apellido": "First and last name", "Menor": "Minor", "Quitar": "Remove", "Escribe el nombre de cada participante.": "Write the name of each participant.", "Falta tu firma.": "Your signature is missing.", "Marca que aceptas los términos.": "Check that you accept the terms.", "No se pudo guardar.": "Couldn't save.", "Debes aceptar los términos": "You must accept the terms", "Demasiados intentos. Espera unos minutos.": "Too many attempts. Please wait a few minutes.", "Enlace no válido": "Invalid link", "Escribe el nombre de cada participante": "Write the name of each participant", "Escribe tu nombre completo": "Write your full name", "Falta tu firma": "Your signature is missing", "La firma es muy grande; bórrala y firma otra vez": "The signature is too large; clear it and sign again", "Reserva no encontrada": "Booking not found"};
+var TITLE_EN="Liability waiver | Adventure and Water Sports";
+var EN_RX=[
+ [/^(.+) · (\d+) persona\(s\)$/,function(m){return m[1]+' · '+m[2]+' guest(s)'}]
+];
+</script>
+<script src="/i18n.js"></script>
 </body>
 </html>

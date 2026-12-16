@@ -3,6 +3,7 @@ const { get, put } = require('@vercel/blob');
 const { limited } = require('../../lib/ratelimit');
 const { tokenFor, validToken, code } = require('../../lib/clientlink');
 const { loadConfig, runFlow } = require('../../lib/mail');
+const { tourEn } = require('../../lib/tourname');
 
 const ID = /^[a-z0-9]{8,40}$/;
 async function readItem(id) {
@@ -13,9 +14,9 @@ function sameOrigin(req) {
   if (!req.headers.origin) return true;
   try { return new URL(req.headers.origin).host === req.headers.host; } catch (e) { return false; }
 }
-function publicView(it, settings) {
+async function publicView(it, settings) {
   return {
-    code: code(it.id), tour: it.tour, date: it.date, time: it.time || '', guests: it.guests,
+    code: code(it.id), tour: it.tour, tourEn: await tourEn(it.tour), date: it.date, time: it.time || '', guests: it.guests,
     name: (it.name || '').split(' ')[0], status: it.status, paid: !!it.paid, amount: it.paid ? it.amount : null,
     notes: it.notes || '', paymentInfo: settings.paymentInfo || '',
     waiverSigned: !!it.waiverSignedAt,
@@ -45,7 +46,7 @@ module.exports = async (req, res) => {
     if (!ID.test(r) || !validToken(r, t)) return res.status(404).json({ error: 'Enlace no válido o vencido' });
     const it = await readItem(r);
     if (!it) return res.status(404).json({ error: 'Reserva no encontrada' });
-    return res.status(200).json({ booking: publicView(it, settings) });
+    return res.status(200).json({ booking: await publicView(it, settings) });
   }
   if (req.method !== 'POST') return res.status(405).end();
   if (!sameOrigin(req)) return res.status(403).json({ error: 'Origen no permitido' });
@@ -89,7 +90,7 @@ module.exports = async (req, res) => {
     try {
       await runFlow('aviso_admin', { ...it, notes: 'PEDIDO DEL CLIENTE (' + it.clientRequest.type + '): ' + (msg || '—') }, { force: true });
     } catch (e) { console.error('mail', e && e.message); }
-    return res.status(200).json({ ok: true, booking: publicView(it, settings) });
+    return res.status(200).json({ ok: true, booking: await publicView(it, settings) });
   }
   res.status(400).json({ error: 'Acción no válida' });
 };

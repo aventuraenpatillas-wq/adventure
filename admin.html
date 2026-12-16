@@ -537,8 +537,8 @@
 
     <section id="v-tours" class="hidden">
       <div class="pagehead"><div><h1>Tours</h1>
-      <p class="sub">Edita foto, nombre, precio, descripción y orden de cada tour. Lo que guardes se ve en la web en un minuto.</p></div>
-      <div class="acts"><a class="btn no" href="/#tours" target="_blank" rel="noopener">↗ Ver tours en la web</a></div></div>
+      <p class="sub">Edita foto, nombre, precio, descripción y orden de cada tour, o crea tours nuevos. Lo que guardes se ve en la web en un minuto.</p></div>
+      <div class="acts"><a class="btn no" href="/#tours" target="_blank" rel="noopener">↗ Ver tours en la web</a><button class="btn ok" type="button" id="tour-new">＋ Nuevo tour</button></div></div>
       <div class="stats" id="tours-stats"></div>
       <div class="toolbar"><input id="tour-search" type="search" placeholder="Buscar por nombre, descripción o categoría"></div>
       <div class="chips" id="tour-filters"><button type="button" data-tf="todos" class="on">Todos</button><button type="button" data-tf="visibles">Visibles</button><button type="button" data-tf="ocultos">Ocultos</button><button type="button" data-tf="destacados">Destacados</button><button type="button" data-tf="sinprecio">Sin precio</button></div>
@@ -638,6 +638,11 @@
         <label>Categoría<input id="te-cat" type="text" maxlength="30" list="te-cats" placeholder="Agua"><datalist id="te-cats"><option>Agua</option><option>Islas</option><option>Tierra</option><option>Noche</option><option>Privado</option></datalist></label>
         <label>Orden en la web<input id="te-order" type="number" min="1" max="999"></label>
         <label>Cupo por día (personas)<input id="te-cap" type="number" min="1" max="1000" placeholder="Sin límite"></label>
+        <label class="full hidden" id="te-fhurl-l">Enlace de FareHarbor (opcional)<input id="te-fhurl" type="url" maxlength="300" placeholder="https://fareharbor.com/embeds/book/adventureandwatersports-patillas/items/…"></label>
+        <div class="full te-en"><span class="lbl">En inglés <span class="muted" style="font-weight:500">· lo ven los clientes que usan el sitio en inglés</span></span></div>
+        <label class="full">Name (English)<input id="te-name-en" type="text" maxlength="120" placeholder="Si lo dejas vacío, se usa la traducción del sitio"></label>
+        <label class="full">Description (English)<textarea id="te-desc-en" rows="3" maxlength="600"></textarea></label>
+        <label>Duration (English)<input id="te-dur-en" type="text" maxlength="40" placeholder="2 h"></label>
         <div class="te-toggles"><label class="switch"><input id="te-vis" type="checkbox"> Visible en la web</label><label class="switch"><input id="te-feat" type="checkbox"> ★ Destacado</label></div>
       </div>
       <div class="te-side"><span class="lbl">Vista previa</span><div id="te-preview"></div><a class="muted" id="te-fh" target="_blank" rel="noopener" style="font-size:13px">Ver este tour en FareHarbor ↗</a></div>
@@ -1111,6 +1116,7 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
     api('/api/admin/tours').then(function(d){tours=d.tours||[];tourNames=tours.map(function(t){return t.name});renderTours()}).catch(function(e){toast(e.message)});
   }
   function renderTours(){
+    tourNames=tours.map(function(t){return t.name});$('bk-tour').innerHTML=tourNames.map(function(n){return '<option>'+esc(n)+'</option>'}).join('');
     var vis=tours.filter(function(t){return !t.hidden}).length,feat=tours.filter(function(t){return t.featured}).length,priced=tours.filter(function(t){return t.price!=null}).length;
     $('tours-stats').innerHTML='<div class="stat"><b>'+tours.length+'</b><span>Tours</span></div><div class="stat"><b style="color:var(--grn)">'+vis+'</b><span>Visibles en la web</span></div><div class="stat"><b>'+(tours.length-vis)+'</b><span>Ocultos</span></div><div class="stat"><b>'+feat+'</b><span>Destacados</span></div><div class="stat"><b>'+priced+'</b><span>Con precio visible</span></div>';
     var list=tours.filter(function(t){
@@ -1120,7 +1126,7 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
     $('tours-list').innerHTML=list.length?list.map(function(t,i){
       return '<article class="tcard'+(t.hidden?' off':'')+'" data-pk="'+esc(t.pk)+'">'+
         '<div class="tc-img"><img src="'+esc(t.photoUrl)+'" alt="" loading="lazy">'+
-          (t.aiImage?'<span class="tc-chip">Foto IA</span>':'')+(t.featured?'<span class="tc-chip feat">★ Destacado</span>':'')+
+          (t.custom?'<span class="tc-chip">Propio</span>':'')+(t.aiImage?'<span class="tc-chip">Foto IA</span>':'')+(t.featured?'<span class="tc-chip feat">★ Destacado</span>':'')+
           (t.hidden?'<span class="tc-hidden">Oculto en la web</span>':'')+
           (t.price!=null?'<span class="tc-price">$'+esc(t.price)+'</span>':'')+'</div>'+
         '<div class="tc-body"><div class="tc-num">#'+esc(t.order||i+1)+(t.category?' · '+esc(t.category):'')+(t.duration?' · '+esc(t.duration):'')+'</div>'+
@@ -1143,7 +1149,7 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
   $('tour-search').addEventListener('input',function(e){tourQ=e.target.value.trim().toLowerCase();renderTours()});
   $('tour-filters').addEventListener('click',function(e){var b=e.target.closest('button[data-tf]');if(!b)return;tourF=b.getAttribute('data-tf');[].forEach.call($('tour-filters').querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});renderTours()});
 
-  function teVal(){return {name:$('te-name').value,price:$('te-price').value,priceNote:$('te-pnote').value,description:$('te-desc').value,duration:$('te-dur').value,category:$('te-cat').value,order:$('te-order').value,capacity:$('te-cap').value,hidden:!$('te-vis').checked,featured:$('te-feat').checked}}
+  function teVal(){return {nameEn:$('te-name-en').value,descriptionEn:$('te-desc-en').value,durationEn:$('te-dur-en').value,fhUrl:$('te-fhurl').value,name:$('te-name').value,price:$('te-price').value,priceNote:$('te-pnote').value,description:$('te-desc').value,duration:$('te-dur').value,category:$('te-cat').value,order:$('te-order').value,capacity:$('te-cap').value,hidden:!$('te-vis').checked,featured:$('te-feat').checked}}
   function tePreview(){
     var v=teVal(),img=tePhoto||teCur.photoUrl;
     $('te-count').textContent=v.description.length+'/600';
@@ -1153,19 +1159,23 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
       (teCur.aiImage&&!tePhoto?'<span class="pv-ai">Imagen referencial generada con IA</span>':'')+'</div>'+
       '<div class="pv-body"><h4>'+esc(v.name||'Nombre del tour')+'</h4><p>'+esc(v.description||'Descripción del tour…')+'</p>'+
       (v.duration?'<span class="pv-dur">🕑 '+esc(v.duration)+'</span>':'')+
-      '<span class="pv-btn g">Reservar con FareHarbor</span><span class="pv-btn d">Reservar directo</span></div></div>'+
+      (!teCur.custom||v.fhUrl?'<span class="pv-btn g">Reservar con FareHarbor</span>':'')+'<span class="pv-btn d">Reservar directo</span></div></div>'+
       (v.hidden?'<p class="muted" style="text-align:center;font-size:13px">Este tour está oculto: no se ve en la web.</p>':'');
   }
   function openTourEditor(t){
     teCur=t;tePhoto=null;$('te-err').textContent='';$('te-file').value='';
-    $('te-title').textContent=t.name;$('te-fh').href='https://fareharbor.com/embeds/book/adventureandwatersports-patillas/items/'+t.pk+'/?full-items=yes';
+    var cu=!!t.custom;$('te-title').textContent=t.pk?t.name:'Nuevo tour';
+    if(cu){$('te-fh').classList.toggle('hidden',!t.fhUrl);if(t.fhUrl)$('te-fh').href=t.fhUrl}else{$('te-fh').classList.remove('hidden');$('te-fh').href='https://fareharbor.com/embeds/book/adventureandwatersports-patillas/items/'+t.pk+'/?full-items=yes'}
+    $('te-fhurl-l').classList.toggle('hidden',!cu);$('te-fhurl').value=t.fhUrl||'';
+    $('te-name-en').value=t.nameEn||'';$('te-desc-en').value=t.descriptionEn||'';$('te-dur-en').value=t.durationEn||'';
+    $('te-reset').textContent=cu?'Borrar tour':'Restablecer';$('te-reset').classList.toggle('hidden',cu&&!t.pk);$('te-save').textContent=t.pk?'Guardar cambios':'Crear tour';
     $('te-name').value=t.name||'';$('te-price').value=t.price!=null?t.price:'';$('te-pnote').value=t.priceNote||'';$('te-desc').value=t.description||'';
     $('te-dur').value=t.duration||'';$('te-cat').value=t.category||'';$('te-order').value=t.order||'';$('te-cap').value=t.capacity||'';$('te-vis').checked=!t.hidden;$('te-feat').checked=!!t.featured;
-    $('te-orig').textContent='Original: '+t.original.name+(t.original.price!=null?' · $'+t.original.price:'');
+    $('te-orig').textContent=cu?'Tour propio · se reserva directo'+(t.fhUrl?' o en FareHarbor':''):'Original: '+t.original.name+(t.original.price!=null?' · $'+t.original.price:'');
     $('te-resetphoto').classList.toggle('hidden',!t.photoV);
     tePreview();$('te-modal').classList.remove('hidden');
   }
-  ['te-name','te-price','te-pnote','te-desc','te-dur','te-cat','te-order','te-vis','te-feat'].forEach(function(id){$(id).addEventListener('input',tePreview);$(id).addEventListener('change',tePreview)});
+  ['te-name','te-price','te-pnote','te-desc','te-dur','te-cat','te-order','te-vis','te-feat','te-fhurl'].forEach(function(id){$(id).addEventListener('input',tePreview);$(id).addEventListener('change',tePreview)});
   function shrink(file){
     return new Promise(function(ok,bad){
       if(!/^image\//.test(file.type))return bad(new Error('Escoge un archivo de imagen'));
@@ -1178,15 +1188,26 @@ window.admPlugin=function(f){if(A.ready)f(A);else A.queue.push(f)};
   $('te-file').addEventListener('change',function(){var f=this.files[0];if(!f)return;shrink(f).then(function(d){tePhoto=d;tePreview();toast('Foto lista: toca Guardar para subirla')}).catch(function(e){$('te-err').textContent=e.message})});
   $('te-pick').addEventListener('click',function(){$('te-file').click()});
   $('te-resetphoto').addEventListener('click',function(){if(!confirm('¿Volver a la foto original de este tour?'))return;tourPost({pk:teCur.pk,action:'resetPhoto'},'Foto original restaurada').then(function(){teCur=tours.filter(function(x){return x.pk===teCur.pk})[0];openTourEditor(teCur)})});
-  $('te-reset').addEventListener('click',function(){if(!confirm('¿Borrar todos tus cambios de este tour y volver a como estaba en FareHarbor y el sitio?'))return;tourPost({pk:teCur.pk,action:'reset'},'Tour restablecido').then(function(){$('te-modal').classList.add('hidden')})});
+  $('te-reset').addEventListener('click',function(){
+    if(teCur.custom){if(!teCur.pk||!confirm('¿Borrar el tour “'+teCur.name+'”? Deja de verse en la web. Las reservas que ya tiene no se borran.'))return;
+      tourPost({pk:teCur.pk,action:'delete'},'Tour borrado').then(function(){$('te-modal').classList.add('hidden')}).catch(function(er){$('te-err').textContent=er.message});return}
+    if(!confirm('¿Borrar todos tus cambios de este tour y volver a como estaba en FareHarbor y el sitio?'))return;tourPost({pk:teCur.pk,action:'reset'},'Tour restablecido').then(function(){$('te-modal').classList.add('hidden')})});
+  $('tour-new').addEventListener('click',function(){openTourEditor({pk:null,custom:true,name:'',description:'',duration:'',category:'',price:null,priceNote:'',order:'',hidden:false,featured:false,photoUrl:'/img/cc58d81b.jpg',original:null})});
   $('te-close').addEventListener('click',function(){$('te-modal').classList.add('hidden')});
   $('te-modal').addEventListener('click',function(e){if(e.target===$('te-modal'))$('te-modal').classList.add('hidden')});
   $('te-form').addEventListener('submit',function(e){
     e.preventDefault();$('te-err').textContent='';var b=$('te-save');b.disabled=true;b.textContent='Guardando…';
-    var body=teVal();body.pk=teCur.pk;
-    var step=tePhoto?api('/api/admin/tours',{pk:teCur.pk,action:'photo',image:tePhoto}):Promise.resolve();
-    step.then(function(){return tourPost(body,'Tour guardado. En la web en 1 minuto.')}).then(function(){$('te-modal').classList.add('hidden')})
-      .catch(function(er){$('te-err').textContent=er.message}).finally(function(){b.disabled=false;b.textContent='Guardar cambios'});
+    var body=teVal(),isNew=!teCur.pk,label=isNew?'Crear tour':'Guardar cambios';
+    if(!teCur.custom)delete body.fhUrl;
+    var go;
+    if(isNew){body.action='create';if(body.order==='')delete body.order;
+      go=api('/api/admin/tours',body).then(function(d){teCur.pk=d.pk;tours=d.tours||tours;
+        return tePhoto?api('/api/admin/tours',{pk:d.pk,action:'photo',image:tePhoto}).then(function(x){tours=x.tours||tours}):null}).then(function(){renderTours();tourNames=tours.map(function(t){return t.name});toast('Tour creado. En la web en 1 minuto.')});
+    }else{body.pk=teCur.pk;
+      var step=tePhoto?api('/api/admin/tours',{pk:teCur.pk,action:'photo',image:tePhoto}):Promise.resolve();
+      go=step.then(function(){return tourPost(body,'Tour guardado. En la web en 1 minuto.')}).then(function(){tourNames=tours.map(function(t){return t.name})});}
+    go.then(function(){$('te-modal').classList.add('hidden')})
+      .catch(function(er){$('te-err').textContent=er.message}).finally(function(){b.disabled=false;b.textContent=teCur.pk?'Guardar cambios':label});
   });
 
 

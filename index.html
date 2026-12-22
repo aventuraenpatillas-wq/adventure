@@ -529,7 +529,7 @@ function cerrarMenu(){document.getElementById('menuMovil').hidden=true;}
   function lg(){return window.getLang&&window.getLang()==='en'?'en-US':'es-PR'}
   function mark(){var v=dIn.value;[].forEach.call(box.children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-d')===v?'true':'false')})}
   function draw(){
-    box.textContent='';var L=lg(),wd=new Intl.DateTimeFormat(L,{weekday:'short',timeZone:'UTC'}),mo=new Intl.DateTimeFormat(L,{month:'short',timeZone:'UTC'}),lab=new Intl.DateTimeFormat(L,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+    box.textContent='';box.setAttribute('aria-label',lg()==='en-US'?'Available dates':'Fechas disponibles');var L=lg(),wd=new Intl.DateTimeFormat(L,{weekday:'short',timeZone:'UTC'}),mo=new Intl.DateTimeFormat(L,{month:'short',timeZone:'UTC'}),lab=new Intl.DateTimeFormat(L,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
     shown.forEach(function(k){
       var x=new Date(k+'T12:00:00Z'),b=document.createElement('button');b.type='button';b.className='dm-day';b.setAttribute('data-d',k);
       var isFull=!!full[k];b.disabled=isFull;

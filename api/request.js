@@ -8,6 +8,8 @@ const { limited } = require('../lib/ratelimit');
 const { runFlow } = require('../lib/mail');
 const { tokenFor, code } = require('../lib/clientlink');
 
+const { firstBookable } = require('../lib/dayspots');
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).end();
   if (req.headers.origin) {
@@ -38,6 +40,9 @@ module.exports = async (req, res) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date) || isNaN(Date.parse(r.date))) return res.status(400).json({ error: 'Fecha inválida' });
   const days = (Date.parse(r.date) - Date.now()) / 86400000;
   if (days < -2 || days > 730) return res.status(400).json({ error: 'Fecha inválida' });
+  // Todas las reservas con 24 horas de anticipación: el cliente escoge mañana o tarde (no una hora exacta),
+  // así que el primer día válido es pasado mañana en hora de Puerto Rico.
+  if (r.date < firstBookable()) return res.status(400).json({ error: 'Reservamos con 24 horas de anticipación. Escoge otra fecha o escríbenos por WhatsApp.' });
   if (!/^\S+@\S+\.\S+$/.test(r.email)) return res.status(400).json({ error: 'Correo inválido' });
 
   // Cupo por día del tour (si lo pusiste en el panel)

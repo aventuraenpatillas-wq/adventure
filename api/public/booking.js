@@ -41,6 +41,17 @@ module.exports = async (req, res) => {
     if (!list.includes(email)) { list.push(email); await writeJson('config/unsubscribed.json', list); }
     return res.status(200).send(page('Listo. Ya no te enviaremos promociones. Seguirás recibiendo los correos de tus reservas.'));
   }
+  // Fechas disponibles de un tour para el formulario de reserva directa (solo días llenos, sin datos de clientes)
+  if (req.method === 'GET' && req.query.dates) {
+    if (await limited(req, 'dates', 40, 600)) return res.status(429).json({ error: 'Demasiados intentos. Espera unos minutos.' });
+    const { firstBookable, plusDays, fullDays } = require('../../lib/dayspots');
+    const tour = String(req.query.dates).trim().slice(0, 120);
+    const from = firstBookable(), to = plusDays(from, 60);
+    let full = [];
+    try { full = await fullDays(tour, from, to); } catch (e) { console.error('dates', e && e.message); }
+    res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=60');
+    return res.status(200).json({ from, to, full });
+  }
   if (req.method === 'GET') {
     const r = String(req.query.r || ''), t = String(req.query.t || '');
     if (!ID.test(r) || !validToken(r, t)) return res.status(404).json({ error: 'Enlace no válido o vencido' });
